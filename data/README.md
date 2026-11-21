@@ -191,9 +191,9 @@ Report results per phase rather than as a single end-to-end score. Each phase is
 
 ## Licensing Information
 
-The scenario files, `papers.csv`, and the perturbation sets in this folder are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). If you use them, please cite SciDataBench as described in [Citation](#citation).
+The scenario files, `papers.csv`, and the perturbation sets in this folder are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). If you use them, please cite SciDataBench and the sources as described in [Citation](#citation).
 
-This license covers the benchmark files only. **Data downloaded from the platforms** (for example with `build_gold.py` or by running the benchmark) is not part of this dataset and remains under each platform's own terms. If you publish work that uses that data, attribute it according to the platform's citation guidelines:
+This license covers the benchmark files only. **Data downloaded from the platforms** (for example with `build_gold.py` or by running the benchmark) is not part of this dataset and remains under each platform's own terms. If you use that data, attribute it according to the platform's citation guidelines:
 
 | Platform | Citation and use guidelines |
 |---|---|
@@ -208,7 +208,7 @@ The code in the repository (`harness/`, `grading/`, `executor/`, `scripts/`) is 
 
 ## Citation
 
-If you use SciDataBench, please cite the repository, as below, and cite the source papers of any scenarios you report on individually (see `papers.csv`) and attribute any platform data you publish as described in [Licensing Information](#licensing-information).
+If you use SciDataBench, please cite the repository, as below, and cite the source papers of any scenarios you report on individually (see `papers.csv`) and attribute any platform data you use as described in [Licensing Information](#licensing-information).
 
 **BibTeX:**
 

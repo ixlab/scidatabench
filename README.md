@@ -32,14 +32,15 @@ all, listed in [PAPERS.md](PAPERS.md). There are two scenario sets:
   Ecological Observatory Network (NEON), the Global Biodiversity Information
   Facility (GBIF), the U.S. Geological Survey (USGS) Water Data, and the U.S.
   Environmental Protection Agency Air Quality System (EPA AQS), all four
-  phases ([list](PAPERS.md#scidatabench)).
+  phases (see the full list in the [PAPERS file](PAPERS.md#scidatabench)).
 - **SciDataBench-Onboard** — 210 scenarios from **210 papers** on eleven
   other platforms (Argo, American Community Survey (ACS), Coupled Model
   Intercomparison Project Phase 6 (CMIP6), Ensembl, iNaturalist, Materials
   Project, National Oceanic and Atmospheric Administration Global Historical
   Climatology Network (NOAA GHCN), Ocean Biodiversity Information System
   (OBIS), PANGAEA, USGS Earthquake Catalog, VizieR), phases 1 and 2
-  ([list](PAPERS.md#scidatabench-onboard)).
+  (see the full list in the
+  [PAPERS file](PAPERS.md#scidatabench-onboard)).
 
 The scenario files and their fields are described in the
 [dataset card](data/README.md).
@@ -257,7 +258,7 @@ supplementary/ supplementary material for the paper
 
 If you use SciDataBench, please cite the repository, as below, and cite the
 source papers of any scenarios you report on individually (see
-[PAPERS.md](PAPERS.md)) and attribute any platform data you publish as
+[PAPERS.md](PAPERS.md)) and attribute any platform data you use as
 described in the [dataset card](data/README.md#licensing-information).
 
 ```bibtex

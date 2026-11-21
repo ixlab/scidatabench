@@ -26,7 +26,7 @@
     }
   ],
   "upload_type": "software",
-  "description": "Data agents that acquire and analyze data on a user's behalf are becoming part of research workflows, including acquiring data from the scientific platforms that publish it. These platforms are reached through live APIs that require identifiers the user does not know and follow conventions that are rarely fully documented. Existing data agent benchmarks skip this step, beginning with the data already in hand. We introduce SciDataBench, a benchmark of scenarios drawn from 245 published papers over four scientific data platforms. Each paper's analysis uses only one platform's API, so its reported finding serves as ground truth. Each scenario is decomposed into four phases, from resolving the identifiers a call requires to computing the headline result, and retrieval is graded on the records a call returns, since a platform often offers several routes to the same data. A platform's conventions are shared by every request to it, so they can be written down once by a separate agent as a skill and reused, a step we term onboarding. SciDataBench-Onboard measures it with 210 scenarios on eleven further platforms. Against eight models and a human reference, we find that agents are limited by the platform rather than the model. On retrieval, the best model passes 46.5% of scenarios where the human reaches 86.9%, and most failures return the wrong table without raising an error. Once the data is in hand, token use grows with the number of repositories a platform serves, without a matching gain in accuracy. Onboarding lowers cost in every configuration we test, but its effect on retrieval depends on who writes the skill rather than who reads it. A skill written by the stronger of two models lifts retrieval by up to 10 points, while one written by the weaker leaves every reader worse off than no skill at all, by up to 18 points.",
+  "description": "<p>SciDataBench is a benchmark for evaluating whether language agents can acquire the right data from live scientific data APIs on a researcher's behalf. Each scenario is built from a published paper whose analysis uses only one platform's API, so the paper's reported result serves as the answer key. Each scenario walks an agent through four phases: identifier discovery, retrieval, preprocessing, and research-question answering.</p><p>The release contains three scenario sets: SciDataBench, 245 scenarios on the National Ecological Observatory Network (NEON), the Global Biodiversity Information Facility (GBIF), U.S. Geological Survey (USGS) Water Data, and the U.S. Environmental Protection Agency Air Quality System (EPA AQS), covering all four phases; SciDataBench-Onboard, 210 scenarios on eleven further platforms (Argo, American Community Survey, Coupled Model Intercomparison Project Phase 6 (CMIP6), Ensembl, iNaturalist, Materials Project, National Oceanic and Atmospheric Administration Global Historical Climatology Network (NOAA GHCN), Ocean Biodiversity Information System (OBIS), PANGAEA, USGS Earthquake Catalog, and VizieR), covering phases 1 and 2; and perturbation sets that rephrase SciDataBench requests to test robustness to wording. The release also includes the evaluation harness, graders, platform guides, and records of the data snapshot used in the paper.</p><p>The scenario files do not contain observational data from the platforms. Data downloaded from the platforms when running the benchmark remains under each platform's own terms; if you use it, please attribute it according to each platform's citation guidelines. Please also cite the source papers of any scenarios you report on individually (listed in PAPERS.md). See the dataset card (data/README.md) for scenario fields, creation process, and attribution details.</p><p>License: the code (harness/, grading/, executor/, scripts/) is released under MIT; the benchmark data (data/, snapshots/), platform guides (skills/), and supplementary material (supplementary/) are released under CC BY 4.0.</p>",
   "keywords": [
     "imageomics",
     "benchmark",
@@ -43,5 +43,21 @@
       "id": "021nxhr62::2118240"
     }
   ],
-  "references": []
+  "references": [
+    "National Ecological Observatory Network (NEON), operated by Battelle for the U.S. National Science Foundation. https://www.neonscience.org",
+    "GBIF: The Global Biodiversity Information Facility. https://www.gbif.org",
+    "U.S. Geological Survey. USGS Water Data for the Nation. https://waterdata.usgs.gov",
+    "U.S. Environmental Protection Agency. Air Quality System (AQS). https://www.epa.gov/aqs",
+    "Argo. Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE. https://doi.org/10.17882/42182",
+    "U.S. Census Bureau. American Community Survey (ACS). https://www.census.gov/programs-surveys/acs",
+    "Coupled Model Intercomparison Project Phase 6 (CMIP6). World Climate Research Programme. https://wcrp-cmip.org",
+    "Ensembl. https://www.ensembl.org",
+    "iNaturalist. https://www.inaturalist.org",
+    "Materials Project. https://materialsproject.org",
+    "NOAA National Centers for Environmental Information. Global Historical Climatology Network (GHCN). https://www.ncei.noaa.gov",
+    "Ocean Biodiversity Information System (OBIS). Intergovernmental Oceanographic Commission of UNESCO. https://obis.org",
+    "PANGAEA: Data Publisher for Earth & Environmental Science. https://www.pangaea.de",
+    "U.S. Geological Survey, Earthquake Hazards Program. ANSS Comprehensive Earthquake Catalog (ComCat). https://earthquake.usgs.gov/earthquakes/search/",
+    "VizieR catalogue access tool, CDS, Strasbourg, France. https://vizier.cds.unistra.fr"
+  ]
 }
