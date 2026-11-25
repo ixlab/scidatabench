@@ -44,20 +44,20 @@
     }
   ],
   "references": [
-    "National Ecological Observatory Network (NEON), operated by Battelle for the U.S. National Science Foundation. https://www.neonscience.org",
-    "GBIF: The Global Biodiversity Information Facility. https://www.gbif.org",
-    "U.S. Geological Survey. USGS Water Data for the Nation. https://waterdata.usgs.gov",
-    "U.S. Environmental Protection Agency. Air Quality System (AQS). https://www.epa.gov/aqs",
-    "Argo. Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE. https://doi.org/10.17882/42182",
-    "U.S. Census Bureau. American Community Survey (ACS). https://www.census.gov/programs-surveys/acs",
-    "Coupled Model Intercomparison Project Phase 6 (CMIP6). World Climate Research Programme. https://wcrp-cmip.org",
-    "Ensembl. https://www.ensembl.org",
-    "iNaturalist. https://www.inaturalist.org",
-    "Materials Project. https://materialsproject.org",
-    "NOAA National Centers for Environmental Information. Global Historical Climatology Network (GHCN). https://www.ncei.noaa.gov",
-    "Ocean Biodiversity Information System (OBIS). Intergovernmental Oceanographic Commission of UNESCO. https://obis.org",
-    "PANGAEA: Data Publisher for Earth & Environmental Science. https://www.pangaea.de",
-    "U.S. Geological Survey, Earthquake Hazards Program. ANSS Comprehensive Earthquake Catalog (ComCat). https://earthquake.usgs.gov/earthquakes/search/",
-    "VizieR catalogue access tool, CDS, Strasbourg, France. https://vizier.cds.unistra.fr"
+    "Argo. (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC) [Data set]. SEANOE. Retrieved August 9, 2026, from https://doi.org/10.17882/42182",
+    "CDS. (n.d.). VizieR catalogue service [Data set]. Centre de Données astronomiques de Strasbourg. Retrieved August 9, 2026, from https://vizier.cds.unistra.fr",
+    "Ensembl. (n.d.). Ensembl REST API [Data set]. EMBL-EBI. Retrieved August 22, 2026, from https://rest.ensembl.org",
+    "GBIF.org. (n.d.). GBIF occurrence data [Data set]. Global Biodiversity Information Facility. Retrieved June 27, 2026, from https://www.gbif.org",
+    "iNaturalist. (n.d.). iNaturalist observation data [Data set]. Retrieved August 9, 2026, from https://www.inaturalist.org",
+    "Materials Project. (n.d.). Materials Project database [Data set]. Lawrence Berkeley National Laboratory. Retrieved August 22, 2026, from https://materialsproject.org",
+    "Menne, M. J., Durre, I., Korzeniewski, B., McNeill, S., Thomas, K., Yin, X., Anthony, S., Ray, R., Vose, R. S., Gleason, B. E., & Houston, T. G. (2012). Global Historical Climatology Network - Daily (GHCN-Daily), Version 3 [Data set]. NOAA National Climatic Data Center. Retrieved August 10, 2026, from https://doi.org/10.7289/V5D21VHZ",
+    "National Ecological Observatory Network. (n.d.). NEON data portal [Data set]. Battelle. Retrieved September 5, 2026, from https://data.neonscience.org",
+    "OBIS. (2026). Ocean Biodiversity Information System [Data set]. Intergovernmental Oceanographic Commission of UNESCO. Retrieved August 22, 2026, from https://obis.org",
+    "PANGAEA. (n.d.). PANGAEA: Data publisher for earth & environmental science [Data set]. Retrieved August 10, 2026, from https://www.pangaea.de",
+    "U.S. Census Bureau. (n.d.). American Community Survey 5-year estimates [Data set]. Retrieved August 10, 2026, from https://www.census.gov/data/developers/data-sets/acs-5year.html",
+    "U.S. Environmental Protection Agency. (n.d.). Air Quality System (AQS) [Data set]. Retrieved September 5, 2026, from https://www.epa.gov/aqs",
+    "U.S. Geological Survey. (n.d.). USGS water data for the nation [Data set]. Retrieved September 5, 2026, from https://waterdata.usgs.gov",
+    "U.S. Geological Survey, Earthquake Hazards Program. (2017). Advanced National Seismic System (ANSS) comprehensive catalog of earthquake events and products [Data set]. Retrieved August 10, 2026, from https://doi.org/10.5066/F7MS3QZH",
+    "World Climate Research Programme. (n.d.). Coupled Model Intercomparison Project Phase 6 (CMIP6) [Data set]. Earth System Grid Federation. Retrieved August 9, 2026, from https://wcrp-cmip.org"
   ]
 }
