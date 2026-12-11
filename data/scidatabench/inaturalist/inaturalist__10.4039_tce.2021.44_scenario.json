@@ -68,5 +68,25 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the elm observations retrieved for the Quebec search area, report the number of distinct observers (iNaturalist user IDs).",
+    "expected": {
+      "quebec_observers": 341
+    },
+    "unit": "observers"
+  },
+  "phase_4": {
+    "user_prompt": "How many elm observations from April to November of 2018 to 2020 does the retrieved Quebec search area contain? Comment briefly on how useful such observations are for detecting the feeding damage.",
+    "expected": 1281,
+    "unit": "observations",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "Only a handful of the more than 1,000 elm observations in each search area showed zigzag feeding tracks (2 of 1,281 in Quebec and 1 of 1,951 in Virginia), so iNaturalist photographs were a sparse but useful early-detection source."
+    }
   }
 }

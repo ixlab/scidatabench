@@ -36,5 +36,26 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the monsoon proxy record from the offshore sediment core retrieved in the previous step, convert its ages from thousands of years to years BP. Compute (1) the mean of the planktonic foraminiferal oxygen-isotope difference (the southeast summer monsoon proxy, in per mil) for samples aged 4000 to 8000 years BP, and (2) the mean ratio of terrestrial lithics to carbonate (the northwest winter monsoon proxy) for samples aged 0 to 4000 years BP, ignoring missing values. Report an object with keys 'se_monsoon_8k_4k_permil' and 'nw_monsoon_4k_0k_ratio'.",
+    "expected": {
+      "se_monsoon_8k_4k_permil": -0.4168,
+      "nw_monsoon_4k_0k_ratio": 7.4767
+    },
+    "unit": "per mil; ratio"
+  },
+  "phase_4": {
+    "user_prompt": "Now use the 20 radiocarbon-dated samples from the five lagoon sediment cores. Convert their median calibrated ages to years cal BP, sort them, and find the largest gap between consecutive ages, which marks an interruption of lagoon infilling. How long was this interruption, in years? Also explain how the timing of the interruption and of the renewed infilling relates to the relative sea-level reconstruction and to the two monsoon proxies.",
+    "expected": 1400,
+    "unit": "years",
+    "checkpoint": {
+      "enabled": true,
+      "reference_conclusion": "Lagoon infill started around 6900 years cal BP with flank-derived sediment in the northwest and was interrupted between about 5800 and 4400 years cal BP, when relative sea level stood about 0.5 m above present and the southeast monsoon was weakening. Infill resumed in the southeast from 4400 years cal BP as sea level fell, and in the northwest only around 3200 years cal BP, after the northwest monsoon had intensified from 4000 years BP and a reef flat had developed as a sediment source; the island nucleus formed after about 3000 years cal BP.",
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Figure 3"
+    }
   }
 }

@@ -28,5 +28,26 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the daily precipitation record retrieved for Philadelphia International Airport, keep the days in June, July and August from 1992 through 2018 and drop the days with zero precipitation (PRCP is stored in tenths of a millimetre). Report the number of summer wet days and their mean precipitation in millimetres as a dictionary with the keys `summer_wet_days` and `mean_wet_day_precipitation_mm`.",
+    "expected": {
+      "summer_wet_days": 788,
+      "mean_wet_day_precipitation_mm": 10.81
+    },
+    "unit": "days; mm"
+  },
+  "phase_4": {
+    "user_prompt": "Using the same summer wet days, sort the daily precipitation values in ascending order and locate the 95th-percentile rank, taken as round(0.95 x (n - 1)) on a zero-based index. Adjust the value at that rank by averaging the 11 ranked values centred on it, that is the value itself together with the five values immediately below and the five immediately above it. Report this adjusted 95th-percentile summer wet-day precipitation in millimetres and comment briefly on how it compares with the plain 95th percentile.",
+    "expected": 41.125,
+    "unit": "mm",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "The present-day 95th-percentile summer wet day at Philadelphia International Airport over 1992 to 2018 is about 41 mm, the observed reference against which projected design storms for green infrastructure are scaled."
+    }
   }
 }

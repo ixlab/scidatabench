@@ -38,5 +38,23 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the retrieved research-grade observations of Popillia japonica in Quebec, count the observations made from 2003 to 2022 that were uploaded to iNaturalist on or before 3 April 2023.",
+    "expected": 1796,
+    "unit": "observations"
+  },
+  "phase_4": {
+    "user_prompt": "How many research-grade observations of Istocheta aldrichi in Quebec were uploaded to iNaturalist on or before 3 April 2023? Describe briefly how the records of the beetle and its parasitoid are distributed across years.",
+    "expected": 167,
+    "unit": "observations",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "Japanese beetle records in Quebec begin in 2003 and rise steeply in recent years, and the parasitoid Istocheta aldrichi appears from 2014 within the beetle's range in southern Quebec."
+    }
   }
 }

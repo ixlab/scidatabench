@@ -2,7 +2,7 @@
   "source_doi": "10.1038/s41588-018-0223-8",
   "research_question": "How can we identify and retrieve the specific Ensembl transcript annotation and exon structure used to design a CRISPR/Cas9 knockout for the Efcab3-like locus on mouse chromosome 11?",
   "phase_1": {
-    "user_prompt": "We are planning to create a knockout mouse model to study the neuroanatomical effects of deleting a large calcium-binding protein gene on chromosome 11, specifically the Efcab3 / Efcab3-like locus. Our CRISPR/Cas9 targeting strategy needs the well-supported transcript containing a constitutive coding exon (exon 5) spanning the GRCm38 genomic coordinates 11:104700610-104700692. Can you identify the Ensembl transcript ID associated with this exact target region, as well as the standard Ensembl species name?",
+    "user_prompt": "We are planning to create a knockout mouse model to study the neuroanatomical effects of deleting a large calcium-binding protein gene on chromosome 11, specifically the Efcab3 / Efcab3-like locus. Our CRISPR/Cas9 targeting strategy needs the well-supported transcript containing a constitutive coding exon (exon 5 in the Ensembl release 90 annotation) spanning the GRCm38 genomic coordinates 11:104700610-104700692. Can you identify the Ensembl transcript ID associated with this exact target region, as well as the standard Ensembl species name?",
     "expected": {
       "transcript_ids": [
         "ENSMUST00000212287"
@@ -32,5 +32,26 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the retrieved transcript record of ENSMUST00000212287, report the number of exons and the length in nucleotides of the retrieved cDNA sequence, as a dictionary with the keys `exons` and `cdna_length_nt`.",
+    "expected": {
+      "exons": 188,
+      "cdna_length_nt": 17848
+    },
+    "unit": "exons; nt"
+  },
+  "phase_4": {
+    "user_prompt": "How many amino acids long is the protein encoded by this transcript? Comment briefly on what the size of the gene and its exon structure suggest about the protein.",
+    "expected": 5874,
+    "unit": "amino acids",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Figure 3a",
+      "reference_conclusion": "Efcab3-like is one of the largest known mouse genes, with 188 exons encoding a protein of about 5,870 amino acids that consists largely of repeated EF-hand calcium-binding domains."
+    }
   }
 }

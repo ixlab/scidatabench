@@ -96,5 +96,26 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the observations retrieved for the six groups, count the plant (Plantae) observations made in each calendar month of the project period, using the observation date and keeping all quality grades. Which month had the most plant observations, and how many plant observations were made in that month?",
+    "expected": {
+      "month": "2022-03",
+      "plant_observations": 1671
+    },
+    "unit": "month (YYYY-MM); observations"
+  },
+  "phase_4": {
+    "user_prompt": "How many distinct plant species were recorded in the study area during the project period (1 September 2020 to 31 December 2022)? Count validated and non-validated observations alike, count each species once, and count observations identified below species level (subspecies, varieties) under their species. Observations identified only to genus or a higher rank do not add a species. Also describe which of the six groups contributed the most species and what the plant record suggests about the effect of the project's organised activities.",
+    "expected": 530,
+    "unit": "species",
+    "checkpoint": {
+      "enabled": true,
+      "reference_conclusion": "Plants dominate the species list of the campus project, with about 530 plant species against about 231 insect species. Plant recording was boosted by formal-education activities (Ecology classes generated almost 1600 plant observations in March 2022), BioBlitzes and targeted campaigns (e.g. orchids). Over the project period more than 1000 species were recorded on and around the campus, 716 of them new for the area. Plants are one of the six groups (with arachnids, fungi, insects, mammals and molluscs) whose species count more than doubled compared with the two years before the project.",
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Fig. 3; Discussion p. 9"
+    }
   }
 }

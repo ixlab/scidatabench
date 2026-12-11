@@ -47,39 +47,7 @@
    "format": "json",
    "ensembl_release": "116",
    "endpoint": "/homology/id/danio_rerio/ENSDARG00000102773"
-  },
-  {
-   "idx": 2,
-   "module": "ensembl_rest",
-   "function": "lookup_id",
-   "kwargs": {
-    "id": "ENSDARG00000075917",
-    "expand": 1
-   },
-   "status": "success",
-   "downloaded_at": "2026-08-09T01:41:58.297215+00:00",
-   "rows": 1,
-   "format": "json",
-   "ensembl_release": "116",
-   "endpoint": "/lookup/id/ENSDARG00000075917"
-  },
-  {
-   "idx": 3,
-   "module": "ensembl_rest",
-   "function": "homology_id",
-   "kwargs": {
-    "species": "danio_rerio",
-    "id": "ENSDARG00000075917",
-    "target_species": "homo_sapiens",
-    "type": "orthologues",
-    "sequence": "protein"
-   },
-   "status": "success",
-   "downloaded_at": "2026-08-09T01:41:59.755225+00:00",
-   "rows": 1,
-   "format": "json",
-   "ensembl_release": "116",
-   "endpoint": "/homology/id/danio_rerio/ENSDARG00000075917"
   }
- ]
+ ],
+ "_subset_of_release": "calls 0 and 1 of the release snapshot; calls 2 and 3 fetched ENSDARG00000075917, which now resolves to cfap74"
 }

@@ -10,24 +10,113 @@
     }
   },
   "phase_2": {
-    "user_prompt": "Using the NOAA GHCND platform, retrieve the historical daily precipitation (PRCP) data for stations located within the Lake Champlain Basin (which spans parts of Vermont, New Hampshire, New York, and Quebec) for the period from January 1, 1976 to December 31, 2005. Please filter the results to retain only those stations that have at least 70% data completeness over this 30-year period.",
+    "user_prompt": "Using the NOAA GHCND platform, retrieve the historical daily precipitation (PRCP) data for stations located within the Lake Champlain Basin (which spans parts of Vermont, New Hampshire, New York, and Quebec) for the period from January 1, 1976 to December 31, 2005. Please filter the results to retain only those stations that have at least 70% data completeness over this 30-year period. Use the stations inside 43.2-45.3 N and 74.4-71.3 W.",
     "expected": [
       {
         "module": "noaa_ncei",
         "function": "access_data",
         "kwargs": {
           "dataset": "daily-summaries",
-          "stations": "USW00014742",
+          "stations": "CAN07014290,CAN07020840,CAN07021840,CAN07022320,CAN07022720,CAN07023075,CAN07023240,CAN07024440,CAN07025745,CAN07026040,CAN07026734,CAN07026836",
           "startDate": "1976-01-01",
           "endDate": "2005-12-31",
-          "dataTypes": "TMAX,TMIN,PRCP",
+          "dataTypes": "PRCP",
           "format": "json"
-        },
-        "resolved_from_point": [
-          44.5,
-          -73.3
-        ]
+        }
+      },
+      {
+        "module": "noaa_ncei",
+        "function": "access_data",
+        "kwargs": {
+          "dataset": "daily-summaries",
+          "stations": "CAN07026916,CAN07027520,CAN07027540,CAN07028292,CAN07028680,USC00270681,USC00271647,USC00272023,USC00273415,USC00273530,USC00273850,USC00274329",
+          "startDate": "1976-01-01",
+          "endDate": "2005-12-31",
+          "dataTypes": "PRCP",
+          "format": "json"
+        }
+      },
+      {
+        "module": "noaa_ncei",
+        "function": "access_data",
+        "kwargs": {
+          "dataset": "daily-summaries",
+          "stations": "USC00274480,USC00274556,USC00275500,USC00275629,USC00275868,USC00276234,USC00276945,USC00278612,USC00301401,USC00301708,USC00301966,USC00302554",
+          "startDate": "1976-01-01",
+          "endDate": "2005-12-31",
+          "dataTypes": "PRCP",
+          "format": "json"
+        }
+      },
+      {
+        "module": "noaa_ncei",
+        "function": "access_data",
+        "kwargs": {
+          "dataset": "daily-summaries",
+          "stations": "USC00302574,USC00303284,USC00303970,USC00304102,USC00304555,USC00304996,USC00305714,USC00305925,USC00306538,USC00306957,USC00309389,USC00430661",
+          "startDate": "1976-01-01",
+          "endDate": "2005-12-31",
+          "dataTypes": "PRCP",
+          "format": "json"
+        }
+      },
+      {
+        "module": "noaa_ncei",
+        "function": "access_data",
+        "kwargs": {
+          "dataset": "daily-summaries",
+          "stations": "USC00431213,USC00431243,USC00431360,USC00431433,USC00431580,USC00432769,USC00433341,USC00434747,USC00435416,USC00435542,USC00436335,USC00436893",
+          "startDate": "1976-01-01",
+          "endDate": "2005-12-31",
+          "dataTypes": "PRCP",
+          "format": "json"
+        }
+      },
+      {
+        "module": "noaa_ncei",
+        "function": "access_data",
+        "kwargs": {
+          "dataset": "daily-summaries",
+          "stations": "USC00436995,USC00437032,USC00437054,USC00437098,USC00437607,USC00437612,USC00437646,USC00438556,USC00439099,USW00014742,USW00014745,USW00014750",
+          "startDate": "1976-01-01",
+          "endDate": "2005-12-31",
+          "dataTypes": "PRCP",
+          "format": "json"
+        }
+      },
+      {
+        "module": "noaa_ncei",
+        "function": "access_data",
+        "kwargs": {
+          "dataset": "daily-summaries",
+          "stations": "USW00014755,USW00094705,USW00094765",
+          "startDate": "1976-01-01",
+          "endDate": "2005-12-31",
+          "dataTypes": "PRCP",
+          "format": "json"
+        }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the station records retrieved, build a basin-mean daily precipitation series for 1976 to 2005 by averaging all available station values on each day (PRCP is stored in tenths of a millimetre), and drop 29 February so that each year has 365 days. Report the number of stations and the 90th percentile of the basin-mean daily series in millimetres, as a dictionary with the keys `n_stations` and `basin_mean_p90_mm`.",
+    "expected": {
+      "n_stations": 75,
+      "basin_mean_p90_mm": 8.35
+    },
+    "unit": "stations; mm"
+  },
+  "phase_4": {
+    "user_prompt": "Define a wet day as a day on which the basin-mean precipitation is at least 0.1 mm. Count the wet days in each year from 1976 to 2005 and report the median of the 30 annual counts. Also describe briefly the median annual total precipitation on wet days and the mean intensity, total divided by wet days.",
+    "expected": 289.5,
+    "unit": "days/year",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Appendix D, Table 3",
+      "reference_conclusion": "Basin-mean observed precipitation over 1976 to 2005 has a median of about 290 wet days per year, about 1,030 mm of wet-day precipitation and a simple intensity of about 3.6 mm per wet day. Averaging stations first makes nearly every day wet, so these indices describe the basin rather than any single gauge."
+    }
   }
 }

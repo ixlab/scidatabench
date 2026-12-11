@@ -1,13 +1,11 @@
 {
  "scenario_file": "matproj__10.1021_acs.chemmater.9b04614_scenario.json",
  "platform": "matproj",
- "downloaded_at": "2026-08-10T22:37:17.514028+00:00",
  "package_versions": {
   "argopy": "1.4.0",
   "intake_esgf": "2026.6.4",
   "pyinaturalist": "?",
   "astroquery": "0.4.11",
-  "pysradb": "2.5.1",
   "pyobis": "1.6.1",
   "pangaeapy": "?",
   "obspy": "1.5.0",
@@ -20,13 +18,15 @@
    "module": "mp_api",
    "function": "materials/piezoelectric",
    "kwargs": {
-    "material_ids": "mp-33319,mp-557873,mp-19241,mp-776952,mp-675634,mp-675531,mp-764144,mp-676400,mp-13108,mp-755018,mp-1079416,mp-1025567,mp-1014244,mp-938,mp-765135,mp-18786,mp-690526,mp-1224247"
+    "material_ids": "mp-33319,mp-557873,mp-19241,mp-776952,mp-675634,mp-675531,mp-764144,mp-676400,mp-13108,mp-755018,mp-1079416,mp-1025567,mp-1014244,mp-938,mp-765135,mp-18786,mp-690526,mp-1224247",
+    "_fields": "material_id,formula_pretty,e_ij_max,max_direction,total,ionic,electronic"
    },
    "status": "success",
-   "downloaded_at": "2026-08-10T22:37:17.514028+00:00",
+   "downloaded_at": "2026-11-28T06:23:38.026170+00:00",
    "rows": 12,
    "format": "parquet",
    "endpoint": "materials/piezoelectric"
   }
- ]
+ ],
+ "downloaded_at": "2026-11-28T06:23:38.026170+00:00"
 }

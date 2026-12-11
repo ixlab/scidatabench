@@ -470,5 +470,164 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the daily maximum temperature records retrieved for the 35 stations, keep the days from 1 January 1980 to 31 December 2018 (TMAX is stored in tenths of a degree Celsius). For each station, compute the 95th percentile of its daily maximum temperature over that period, and the mean annual number of extreme heat days, where an extreme heat day is a day whose maximum temperature is at or above the station's 95th percentile (divide the count by the 39 years). Return a dictionary keyed by GHCN station ID whose values have the keys `p95_tmax_c` and `extreme_heat_days_per_year`.",
+    "expected": {
+      "USC00170814": {
+        "p95_tmax_c": 26.82,
+        "extreme_heat_days_per_year": 18.15
+      },
+      "USC00171628": {
+        "p95_tmax_c": 29.4,
+        "extreme_heat_days_per_year": 19.51
+      },
+      "USC00172765": {
+        "p95_tmax_c": 28.9,
+        "extreme_heat_days_per_year": 19.51
+      },
+      "USC00173046": {
+        "p95_tmax_c": 29.4,
+        "extreme_heat_days_per_year": 18.95
+      },
+      "USC00190120": {
+        "p95_tmax_c": 31.1,
+        "extreme_heat_days_per_year": 20.38
+      },
+      "USC00190736": {
+        "p95_tmax_c": 30.0,
+        "extreme_heat_days_per_year": 22.56
+      },
+      "USC00196783": {
+        "p95_tmax_c": 30.6,
+        "extreme_heat_days_per_year": 21.46
+      },
+      "USC00198757": {
+        "p95_tmax_c": 31.1,
+        "extreme_heat_days_per_year": 20.21
+      },
+      "USC00272999": {
+        "p95_tmax_c": 26.1,
+        "extreme_heat_days_per_year": 22.31
+      },
+      "USC00300183": {
+        "p95_tmax_c": 29.4,
+        "extreme_heat_days_per_year": 19.28
+      },
+      "USC00300443": {
+        "p95_tmax_c": 30.0,
+        "extreme_heat_days_per_year": 18.79
+      },
+      "USC00301752": {
+        "p95_tmax_c": 28.9,
+        "extreme_heat_days_per_year": 21.08
+      },
+      "USC00301966": {
+        "p95_tmax_c": 28.3,
+        "extreme_heat_days_per_year": 19.13
+      },
+      "USC00302610": {
+        "p95_tmax_c": 31.1,
+        "extreme_heat_days_per_year": 19.64
+      },
+      "USC00303184": {
+        "p95_tmax_c": 29.4,
+        "extreme_heat_days_per_year": 21.74
+      },
+      "USC00304102": {
+        "p95_tmax_c": 26.1,
+        "extreme_heat_days_per_year": 21.95
+      },
+      "USC00304912": {
+        "p95_tmax_c": 28.3,
+        "extreme_heat_days_per_year": 21.51
+      },
+      "USC00305426": {
+        "p95_tmax_c": 30.0,
+        "extreme_heat_days_per_year": 19.51
+      },
+      "USC00306085": {
+        "p95_tmax_c": 30.0,
+        "extreme_heat_days_per_year": 18.95
+      },
+      "USC00306314": {
+        "p95_tmax_c": 29.4,
+        "extreme_heat_days_per_year": 18.72
+      },
+      "USC00306774": {
+        "p95_tmax_c": 31.1,
+        "extreme_heat_days_per_year": 22.03
+      },
+      "USC00307484": {
+        "p95_tmax_c": 31.1,
+        "extreme_heat_days_per_year": 19.46
+      },
+      "USC00309000": {
+        "p95_tmax_c": 29.4,
+        "extreme_heat_days_per_year": 19.13
+      },
+      "USC00374266": {
+        "p95_tmax_c": 30.0,
+        "extreme_heat_days_per_year": 23.18
+      },
+      "USC00437054": {
+        "p95_tmax_c": 29.4,
+        "extreme_heat_days_per_year": 23.67
+      },
+      "USC00437607": {
+        "p95_tmax_c": 29.4,
+        "extreme_heat_days_per_year": 22.97
+      },
+      "USW00004725": {
+        "p95_tmax_c": 28.3,
+        "extreme_heat_days_per_year": 22.59
+      },
+      "USW00014733": {
+        "p95_tmax_c": 29.4,
+        "extreme_heat_days_per_year": 19.28
+      },
+      "USW00014735": {
+        "p95_tmax_c": 30.6,
+        "extreme_heat_days_per_year": 21.97
+      },
+      "USW00014742": {
+        "p95_tmax_c": 30.0,
+        "extreme_heat_days_per_year": 21.33
+      },
+      "USW00014764": {
+        "p95_tmax_c": 28.9,
+        "extreme_heat_days_per_year": 20.87
+      },
+      "USW00014765": {
+        "p95_tmax_c": 30.6,
+        "extreme_heat_days_per_year": 22.74
+      },
+      "USW00014768": {
+        "p95_tmax_c": 30.0,
+        "extreme_heat_days_per_year": 22.33
+      },
+      "USW00014771": {
+        "p95_tmax_c": 30.6,
+        "extreme_heat_days_per_year": 20.62
+      },
+      "USW00094728": {
+        "p95_tmax_c": 31.7,
+        "extreme_heat_days_per_year": 22.51
+      }
+    },
+    "unit": "degC; days per year"
+  },
+  "phase_4": {
+    "user_prompt": "Using the station thresholds from the previous step, define a station heat wave event as a run of three or more consecutive calendar days on which the station's maximum temperature is at or above its threshold. A regional heat wave day is any calendar date on which at least one of the 35 stations is inside a heat wave event. How many regional heat wave days occurred between 1 January 1980 and 31 December 2018? Also describe briefly how often heat wave days are shared by several stations and in which months they occur.",
+    "expected": 1693,
+    "unit": "days",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Table 2",
+      "reference_conclusion": "Across the 35 Northeast stations the mean 95th-percentile maximum temperature is about 29.6 C. Stations average about 2.8 heat wave events per year with a mean duration of about 4.3 days. About 20% of regional heat wave days occur at a single station while more than half involve five or more stations, and all regional heat wave days fall between April and September."
+    }
   }
 }

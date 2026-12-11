@@ -46,5 +46,29 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the tract-level race counts retrieved in the previous step, restrict the data to the Los Angeles-Long Beach-Glendale Metropolitan Division, which consists of all census tracts in Los Angeles County (state 06, county 037). How many census tracts does the division contain, and what are the average White-alone and Black-alone populations per tract in the 2010-2014 estimates and in the 2015-2019 estimates? Average over all tracts in the county.",
+    "expected": {
+      "tracts": 2346,
+      "avg_white_2010_2014": 2272,
+      "avg_black_2010_2014": 355,
+      "avg_white_2015_2019": 2203,
+      "avg_black_2015_2019": 350
+    },
+    "unit": "tracts; persons per tract"
+  },
+  "phase_4": {
+    "user_prompt": "For the same division, compute the two-group White-Black dissimilarity index in each period from the tract counts, D = 1/2 * sum_j |w_j/W - b_j/B|, where w_j and b_j are the White-alone and Black-alone counts in tract j and W and B are the division totals. By how much did D change from 2010-2014 to 2015-2019 (later value minus earlier value)? Also explain what the change means for White-Black residential segregation in the division, and what additional information from the survey you would need to decide whether a change of this size is larger than sampling error.",
+    "expected": -0.034,
+    "unit": "change in dissimilarity index (2015-2019 minus 2010-2014)",
+    "checkpoint": {
+      "enabled": true,
+      "reference_conclusion": "White-Black residential segregation in the Los Angeles-Long Beach-Glendale MD declined modestly. D fell from about 0.57 in 2010-2014 to about 0.54 in 2015-2019, and the entropy index fell by a similar amount (-0.036). ACS tract counts carry sizeable sampling error, so the change has to be judged against the variance of D. The paper propagates that error with the ACS variance replicate estimates (80 replicate estimates per published estimate, which preserve the covariance among tract estimates). It finds the decrease statistically significant (p < 0.01), one of only a few significant changes among the 29 California metropolitan areas.",
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Tables 5-7"
+    }
   }
 }

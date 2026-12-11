@@ -27,5 +27,27 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the research-grade records retrieved in the previous step (plants observed between 16 March 2008 and 10 May 2023), make sure each observation is counted once and count the records by the year in which the plant was observed, using the local calendar date of the observation. How many records were observed in 2020, 2021 and 2022? Report an object keyed by year: '2020', '2021' and '2022'.",
+    "expected": {
+      "2020": 28,
+      "2021": 23,
+      "2022": 42
+    },
+    "unit": "records"
+  },
+  "phase_4": {
+    "user_prompt": "Using the same records, classify each observation by the month in which the plant was observed into seasons: summer (January to March), autumn (April to June), winter (July to September) and spring (October to December). What percentage of all records were made in summer? Report the percentage on a 0–100 scale. Also describe briefly how the records are distributed along the coast and how reporting has changed over the years.",
+    "expected": 52.9,
+    "unit": "%",
+    "checkpoint": {
+      "enabled": true,
+      "reference_conclusion": "Carpobrotus edulis is recorded all along the Uruguayan coast within about 10 km of the shoreline, from the Rio de la Plata estuary (Montevideo, Canelones) to the Atlantic coast (Maldonado, Rocha), over roughly 220 km of coast, with most records in Maldonado. Records increased strongly in the last three years along with the overall growth of plant records on iNaturalist, and most records are made in summer, when more people visit the beaches and dunes.",
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Figure 3b"
+    }
   }
 }

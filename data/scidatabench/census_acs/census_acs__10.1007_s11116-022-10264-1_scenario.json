@@ -58,5 +58,26 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Merge the retrieved tract-level tables for Los Angeles and Orange counties on state, county and tract. Report the total number of tracts and the number of tracts with a valid median home value (B25077_001E, where negative values are Census missing-data codes). Return a dictionary with the keys `tracts` and `tracts_with_median_home_value`.",
+    "expected": {
+      "tracts": 2929,
+      "tracts_with_median_home_value": 2827
+    },
+    "unit": "tracts"
+  },
+  "phase_4": {
+    "user_prompt": "For every tract with at least one housing unit, compute the vacancy rate as vacant housing units (B25002_003E) divided by total housing units (B25002_001E), times 100. What is the mean tract vacancy rate in percent across the two counties? Also report the median and comment briefly on how vacancy is distributed across tracts.",
+    "expected": 5.65,
+    "unit": "%",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "Tract vacancy in Los Angeles and Orange counties averaged about 5.6% in 2013 to 2017, with a median below the mean and a right-skewed tail of high-vacancy tracts, a housing-market control in the commute-distance models."
+    }
   }
 }

@@ -18,22 +18,63 @@
     "expected": [
       {
         "module": "ensembl_rest",
-        "function": "overlap_region",
+        "function": "variation_id",
         "kwargs": {
           "species": "homo_sapiens",
-          "region": "4:99304971-99321659",
-          "feature": "variation"
+          "id": "rs1229984",
+          "pops": 1
         }
       },
       {
         "module": "ensembl_rest",
-        "function": "overlap_region",
+        "function": "variation_id",
         "kwargs": {
           "species": "homo_sapiens",
-          "region": "4:99336093-99382896",
-          "feature": "variation"
+          "id": "rs2066702",
+          "pops": 1
+        }
+      },
+      {
+        "module": "ensembl_rest",
+        "function": "variation_id",
+        "kwargs": {
+          "species": "homo_sapiens",
+          "id": "rs1693482",
+          "pops": 1
+        }
+      },
+      {
+        "module": "ensembl_rest",
+        "function": "variation_id",
+        "kwargs": {
+          "species": "homo_sapiens",
+          "id": "rs698",
+          "pops": 1
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the four variant records retrieved, use the 1000 Genomes Project phase 3 population frequencies. For each variant report the frequency, in percent, of the following allele in the combined 1000 Genomes sample (ALL), rs1229984 T, rs2066702 A, rs1693482 T and rs698 C. Return a dictionary keyed by rsID.",
+    "expected": {
+      "rs1229984": 15.85,
+      "rs2066702": 5.31,
+      "rs1693482": 21.43,
+      "rs698": 21.43
+    },
+    "unit": "%"
+  },
+  "phase_4": {
+    "user_prompt": "What is the frequency, in percent, of the rs1229984 T allele in the 1000 Genomes phase 3 East Asian super-population (EAS)? Comment briefly on how this allele and the other three variants are distributed across the African, American, East Asian, European and South Asian super-populations.",
+    "expected": 69.7,
+    "unit": "%",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Table 5",
+      "reference_conclusion": "The ADH1B rs1229984 T allele is common in East Asians (about 70%) and rare elsewhere, rs2066702 A is largely African (about 19%), and the ADH1C variants rs1693482 T and rs698 C are most frequent in Europeans (about 40%)."
+    }
   }
 }

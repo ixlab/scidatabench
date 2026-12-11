@@ -26,5 +26,23 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the verifiable Green Iguana records retrieved in the previous step, reconstruct the dataset as it stood on 8 December 2021: keep only observations that had been uploaded to the platform on or before 8 December 2021 and that lie in the contiguous United States (excluding Alaska, Hawaii and offshore territories). How many observations does this dataset contain?",
+    "expected": 5929,
+    "unit": "observations"
+  },
+  "phase_4": {
+    "user_prompt": "Using that dataset, decide for each observation whether it was made in Florida, using the observation's coordinates or the place assignments the platform attaches to each record. How many of the observations were made in Florida? Also describe where else in the mainland United States Green Iguanas have been reported and whether those reports suggest established populations outside Florida.",
+    "expected": 5905,
+    "unit": "observations",
+    "checkpoint": {
+      "enabled": true,
+      "reference_conclusion": "Almost all verified mainland observations (99.6%) come from the established populations in Florida, with annual numbers rising sharply from 2016 onward as more people used the platform. Outside Florida there are only scattered single reports from 11 other states, most from southern California and the rest from Texas, Arizona, Colorado, Mississippi, Illinois, Pennsylvania, Maryland, Virginia, North Carolina and South Carolina, mostly adults in suburbs and urban parks, consistent with released or escaped pets rather than established populations.",
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Figure 4"
+    }
   }
 }

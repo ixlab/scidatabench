@@ -52,5 +52,30 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "The airborne electromagnetic (HEM) sea-ice thickness collection you retrieved contains several helicopter flights. On which calendar dates were these flights made? List the dates in chronological order.",
+    "expected": [
+      "2013-06-19",
+      "2013-06-20",
+      "2013-06-21",
+      "2013-07-07",
+      "2013-08-02",
+      "2013-08-04"
+    ],
+    "unit": "dates"
+  },
+  "phase_4": {
+    "user_prompt": "For the four HEM flights over first-year ice in June-July 2013 (19, 20 and 21 June and 7 July), compute the mean total (snow plus ice) thickness of each flight, then average the four flight means. Report the result in metres to two decimals. Also say how the four flights compare (thinnest and thickest) and why such flight-averaged HEM data suit validating a coarse-resolution satellite thickness product.",
+    "expected": 0.83,
+    "unit": "m",
+    "checkpoint": {
+      "enabled": true,
+      "reference_conclusion": "The four flight averages range from about 0.52 m on 19 June (thinnest, near the prime meridian) to about 1.33 m on 7 July (thickest, about 9 W), with an overall mean near 0.83 m (sd about 0.32 m). HEM flights span hundreds of kilometres and so resolve sub-footprint variability within the 35-40 km SMOS footprint. Averaging whole flights gives a representative reference, against which SMOS v3.2 shows only a few centimetres of bias (MD about 3 cm, RMSD about 10 cm, R about 0.99).",
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Table 2; Sect. 5.1; Fig. 2"
+    }
   }
 }

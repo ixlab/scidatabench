@@ -25,5 +25,28 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "In the radio measurement table retrieved from the Catalogue of Radio Stars (all records below 3 GHz), count how many records are flux detections and how many are upper limits, and report the lowest and highest observing frequency in MHz. Return a dictionary with the keys `detection_records`, `upper_limit_records`, `min_freq_mhz` and `max_freq_mhz`.",
+    "expected": {
+      "detection_records": 634,
+      "upper_limit_records": 926,
+      "min_freq_mhz": 38.0,
+      "max_freq_mhz": 2730.0
+    },
+    "unit": "records; MHz"
+  },
+  "phase_4": {
+    "user_prompt": "How many distinct stars in the retrieved catalogue table have at least one radio detection (not an upper limit) at a frequency below 3 GHz? Identify stars by the catalogue sequence number. Also state how many distinct stars have any record below 3 GHz, detections and upper limits together.",
+    "expected": 228,
+    "unit": "stars",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "Only about a fifth of the stars detected at radio wavelengths in the Catalogue of Radio Stars (228 of 1,042) were detected below 3 GHz, so the historical low-frequency sample is small. Counting upper limits as detections would inflate it several-fold."
+    }
   }
 }

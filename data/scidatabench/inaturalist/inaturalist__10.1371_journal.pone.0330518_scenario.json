@@ -24,5 +24,23 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the citizen science observations retrieved in the previous step, prepare the dataset to analyze the invasion up to February 9, 2025. Filter the records to retain only observations submitted to the platform on or before February 9, 2025, that have a valid observation date and geographic coordinates, and exclude any records marked as captive or spam. How many total observations remain in this filtered dataset?",
+    "expected": 515,
+    "unit": "observations"
+  },
+  "phase_4": {
+    "user_prompt": "Using the filtered observations from the previous step, count the observations by the calendar year in which the slug was observed. How many observations were made in 2024? Also summarize how the number of observations per year has changed since the first record and list the Brazilian states (and the Federal District) where the species has been recorded.",
+    "expected": 215,
+    "unit": "observations",
+    "checkpoint": {
+      "enabled": true,
+      "reference_conclusion": "Observations of Meghimatium pictum on iNaturalist in Brazil start with a single record in 2008 and stay in the single digits per year until about 2018, then rise steeply, with a marked surge in 2023 and 2024 (the peak year). The species is recorded in the Federal District and the states of Minas Gerais, Espírito Santo, Rio de Janeiro, São Paulo, Paraná, Santa Catarina and Rio Grande do Sul, mostly within the Atlantic Forest region.",
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Figure 3"
+    }
   }
 }

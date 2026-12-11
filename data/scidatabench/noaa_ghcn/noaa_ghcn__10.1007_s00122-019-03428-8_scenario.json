@@ -128,5 +128,31 @@
         ]
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "For each of the seven station records retrieved, report the last calendar date (YYYY-MM-DD) on which the station has any non-missing value of TMAX, TMIN or PRCP. Return a dictionary keyed by GHCN station ID.",
+    "expected": {
+      "GMM00010261": "2003-08-16",
+      "GMM00010356": "2003-08-16",
+      "GMM00010444": "2003-08-16",
+      "GMW00034046": "1967-12-31",
+      "GMW00034178": "2023-12-31",
+      "SPE00120260": "2023-12-31",
+      "SPE00120395": "2023-12-31"
+    },
+    "unit": "date"
+  },
+  "phase_4": {
+    "user_prompt": "Using the retrieved record of the station nearest the Tomeza trial site in Spain (GHCN SPE00120395, Pontevedra), compute the mean daily air temperature over the 2018 growing season from 1 May to 31 October, taking each day's mean as the average of TMAX and TMIN. Report it in degrees Celsius and say briefly whether the retrieved stations can describe the 2017 and 2018 seasons at all seven sites.",
+    "expected": 19.0,
+    "unit": "degC",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "Tomeza in 2018 was the warmest environment of the trial series (a seasonal mean of about 19 C), but several of the German stations returned by this retrieval stopped reporting in 2003 or 1967, so they cannot characterize the 2017 and 2018 seasons."
+    }
   }
 }

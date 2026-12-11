@@ -28,5 +28,26 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the ship's continuous meteorological record retrieved (PANGAEA.886302), take the measurements from 13:58:01 to 15:58:01 UTC on 10 June 2017, the two hours centred on the Sentinel-2A overpass at 14:58:01 UTC. Report the mean air temperature in degrees Celsius and the mean relative humidity in percent as a dictionary with the keys `air_temperature_c` and `relative_humidity_pct`.",
+    "expected": {
+      "air_temperature_c": 0.6,
+      "relative_humidity_pct": 88.7
+    },
+    "unit": "degC; %"
+  },
+  "phase_4": {
+    "user_prompt": "Over the same two-hour window, what was the mean visibility recorded by the ship's weather station, in kilometres? Comment briefly on whether the conditions were suitable for atmospheric correction of the scene.",
+    "expected": 65.0,
+    "unit": "km",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "Visibility at the time of the overpass was high, around 65 km, with near-freezing air and high humidity, so the aerosol load was low and the scene was suitable for evaluating atmospheric correction over sea ice."
+    }
   }
 }

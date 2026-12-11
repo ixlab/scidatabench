@@ -24,5 +24,23 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the float profiles retrieved in the previous step, prepare the upper-ocean temperature profiles for the period when the float was close to the Java coast. Keep only good-quality measurements (quality flag 1) in the upper 300 dbar, treat 1 dbar as 1 m, and interpolate each profile's temperature onto a regular 1 m vertical grid using Akima spline interpolation. For every profile from 13 July 2008 through the end of the float's record (its last profile, on 21 September 2008, included), find the depth of the 22 °C isotherm on the interpolated grid. What is the mean depth of the 22 °C isotherm across these profiles, in meters?",
+    "expected": 55.4,
+    "unit": "m"
+  },
+  "phase_4": {
+    "user_prompt": "Using the same 1 m interpolated temperature profiles, quantify the coastal upwelling event of August 2008. Take the depth of the 22 °C isotherm in the profile of 2 August 2008 and in the profile of 22 August 2008, and divide the upward displacement of the isotherm (the decrease in its depth) by the time elapsed between the two profiles. Report this average upward movement rate in m/day, positive upward. Also describe briefly how the vertical temperature and salinity structure and the barrier layer evolved from July to September 2008.",
+    "expected": 2.53,
+    "unit": "m/day",
+    "checkpoint": {
+      "enabled": true,
+      "reference_conclusion": "While the float was within about 90 km of the southern coast of Java (13 July to 21 September 2008) it observed two intraseasonal coastal upwelling events, in July and August. The thermocline shoaled strongly (the 20 °C and 22 °C isotherms rose by more than 90 m in July, and in August cooler water upwelled further, with the 23 °C isotherm likely outcropping), high-salinity subsurface water extended upward in both events, and no barrier layer was present from June to September because density was controlled by the vertical temperature gradient.",
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Figure 6b"
+    }
   }
 }

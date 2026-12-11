@@ -23,5 +23,26 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the Na-Ba-B-O compounds retrieved, report the number of compounds and how many of them have a band gap above 4 eV, as a dictionary with the keys `n_compounds` and `n_gap_above_4ev`.",
+    "expected": {
+      "n_compounds": 4,
+      "n_gap_above_4ev": 2
+    },
+    "unit": "compounds"
+  },
+  "phase_4": {
+    "user_prompt": "What band gap, in eV, does Materials Project report for NaBaB9O15 (reduced formula BaNa(B3O5)3)? Comment briefly on why a wide band gap matters for a phosphor host.",
+    "expected": 5.5,
+    "unit": "eV",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "NaBaB9O15 has the widest computed band gap of the Na-Ba-B-O compounds (about 5.5 eV at the PBE level), which together with a high Debye temperature makes it a promising rigid host for Eu2+ luminescence."
+    }
   }
 }

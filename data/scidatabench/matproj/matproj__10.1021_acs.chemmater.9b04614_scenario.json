@@ -36,9 +36,31 @@
         "module": "mp_api",
         "function": "materials/piezoelectric",
         "kwargs": {
-          "material_ids": "mp-33319,mp-557873,mp-19241,mp-776952,mp-675634,mp-675531,mp-764144,mp-676400,mp-13108,mp-755018,mp-1079416,mp-1025567,mp-1014244,mp-938,mp-765135,mp-18786,mp-690526,mp-1224247"
+          "material_ids": "mp-33319,mp-557873,mp-19241,mp-776952,mp-675634,mp-675531,mp-764144,mp-676400,mp-13108,mp-755018,mp-1079416,mp-1025567,mp-1014244,mp-938,mp-765135,mp-18786,mp-690526,mp-1224247",
+          "_fields": "material_id,formula_pretty,e_ij_max,max_direction,total,ionic,electronic"
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the piezoelectric records retrieved, report how many materials have data and how many of them have a maximum piezoelectric modulus |e_ij| above 10 C/m2, as a dictionary with the keys `n_materials` and `n_eij_above_10`.",
+    "expected": {
+      "n_materials": 12,
+      "n_eij_above_10": 6
+    },
+    "unit": "materials"
+  },
+  "phase_4": {
+    "user_prompt": "Which retrieved material has the largest maximum piezoelectric modulus |e_ij|, and what is that modulus in C/m2? Comment briefly on what kinds of compounds dominate the top of the ranking.",
+    "expected": 83.84,
+    "unit": "C/m2",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Table 1",
+      "reference_conclusion": "Pr3NF6 has by far the largest computed piezoelectric modulus among the Materials Project candidates (about 84 C/m2), and several of the top-ranked compounds are ordered versions of materials that are disordered in experiment, which motivates testing how sensitive the response is to disorder."
+    }
   }
 }

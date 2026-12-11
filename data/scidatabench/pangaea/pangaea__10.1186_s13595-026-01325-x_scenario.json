@@ -2,15 +2,16 @@
   "source_doi": "10.1186/s13595-026-01325-x",
   "research_question": "Investigate the impact of early spring warming (such as driven by the 2024 ENSO event) on the spring phenology of temperate deciduous trees and shrubs in Southeastern Wisconsin.",
   "phase_1": {
-    "user_prompt": "We want to compare phenology differences between native and non-native shrubs and trees in response to short-term temperature anomalies. Please search PANGAEA to find the dataset identifier for the in situ spring phenology observations of temperate deciduous shrubs and trees collected by Alison Donnelly at Downer Woods, Wisconsin.",
+    "user_prompt": "We want to compare phenology differences between native and non-native shrubs and trees in response to short-term temperature anomalies. Please search PANGAEA to find the dataset identifiers of the in situ spring phenology observations of temperate deciduous shrubs and trees collected by Alison Donnelly at Downer Woods, Wisconsin. The observations from 2017 onward are split across more than one dataset, and we need all of them up to 2025.",
     "expected": {
       "dataset_ids": [
-        "10.1594/PANGAEA.984342"
+        "10.1594/PANGAEA.984342",
+        "10.1594/PANGAEA.967456"
       ]
     }
   },
   "phase_2": {
-    "user_prompt": "Now that you've identified the dataset from Downer Woods, please download the actual tabular data into a pandas DataFrame so we can look at the budburst, leaf-out, and full-leaf out transition dates.",
+    "user_prompt": "Now that you've identified the Downer Woods spring phenology datasets, please download the tabular data of both into pandas DataFrames so we can look at the budburst, leaf-out, and full-leaf out transition dates across all years.",
     "expected": [
       {
         "module": "pangaeapy",
@@ -18,7 +19,36 @@
         "kwargs": {
           "id": "10.1594/PANGAEA.984342"
         }
+      },
+      {
+        "module": "pangaeapy",
+        "function": "PanDataSet",
+        "kwargs": {
+          "id": "10.1594/PANGAEA.967456"
+        }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the two spring phenology tables retrieved, keep the observations of 2024 and assign each individual to one of three groups, native shrubs, non-native shrubs and trees, using the vegetation category and the native or non-native description. Report the mean budburst start day of year in 2024 for each group as a dictionary with the keys `native_shrubs`, `nonnative_shrubs` and `trees`.",
+    "expected": {
+      "native_shrubs": 75.7,
+      "nonnative_shrubs": 81.8,
+      "trees": 98.3
+    },
+    "unit": "day of year"
+  },
+  "phase_4": {
+    "user_prompt": "Compare 2024 with the 2018 to 2023 baseline. Combine both tables, discard the 2019 tree observations (they were withdrawn for observer error, and no observations exist for 2022), and pool all individual observations of the three groups. How many days earlier was the mean budburst start in 2024 than the mean of the baseline years? Comment briefly on whether the advance is similar across the three groups.",
+    "expected": 17,
+    "unit": "days",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "Budburst in the warm ENSO spring of 2024 came about 17 days earlier than the 2018 to 2023 mean when all groups are pooled, with similar advances for native shrubs, non-native shrubs and trees (about 20, 17 and 18 days)."
+    }
   }
 }

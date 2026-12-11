@@ -36,5 +36,26 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the Ny-Alesund radiation record retrieved, take the measurements on 6 June 2017 (UTC) and compute hourly means of downward shortwave radiation over clock hours, labelling each hour by its start (the values from 08:00 to 08:59 form hour 8). Report the UTC hour (0 to 23) at which the hourly mean is highest and that hourly mean in W m-2, as a dictionary with the keys `swd_max_hour_utc` and `swd_max_hourly_mean_w_m2`.",
+    "expected": {
+      "swd_max_hour_utc": 8,
+      "swd_max_hourly_mean_w_m2": 509.4
+    },
+    "unit": "hour; W/m2"
+  },
+  "phase_4": {
+    "user_prompt": "What was the maximum downward longwave radiation observed at Ny-Alesund on 6 June 2017, using the values at the record's native time resolution, in W m-2? Comment briefly on how downward shortwave and longwave radiation changed as the moist air mass arrived.",
+    "expected": 340,
+    "unit": "W/m2",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "As the atmospheric river reached Ny-Alesund on 6 June 2017, downward shortwave radiation dropped sharply within a few hours while downward longwave radiation rose by about 100 W m-2 to a maximum of about 340 W m-2 near the peak of integrated water vapour."
+    }
   }
 }

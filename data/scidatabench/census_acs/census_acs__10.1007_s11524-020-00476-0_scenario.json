@@ -2,7 +2,7 @@
   "source_doi": "10.1007/s11524-020-00476-0",
   "research_question": "To what degree did emergency school meal distribution strategies provide equitable meal access, particularly in relation to high poverty, high minority, and youth populations, during the COVID-19 pandemic in large urban school districts?",
   "phase_1": {
-    "user_prompt": "We want to study emergency school meal access during COVID-19 in four large urban school districts: Chicago Public Schools, Houston Independent School District, Los Angeles Unified School District, and New York City Department of Education. We need to collect demographic data from the 2014-2018 American Community Survey 5-year estimates at the census tract level. Specifically, we need to extract data that allows us to calculate: percent minority (all non-White, including Hispanic), percent poverty level (households with income in the past 12 months below poverty level divided by total households), and the total population of children ages 5-19. Can you identify the relevant ACS detailed tables, the geographic level, the 2-digit state FIPS codes, and the 5-digit county FIPS codes covering the primary counties for these school districts? (Note: New York City includes all five boroughs).",
+    "user_prompt": "We want to study emergency school meal access during COVID-19 in four large urban school districts: Chicago Public Schools, Houston Independent School District, Los Angeles Unified School District, and New York City Department of Education. We need to collect demographic data from the 2014-2018 American Community Survey 5-year estimates at the census tract level. Specifically, we need to extract data that allows us to calculate: percent minority (residents who do not identify as White alone, regardless of Hispanic origin), percent poverty level (households with income in the past 12 months below poverty level divided by total households), and the total population aged 19 or younger. Can you identify the relevant ACS detailed tables, the geographic level, the 2-digit state FIPS codes, and the 5-digit county FIPS codes covering the primary counties for these school districts? (Note: New York City includes all five boroughs).",
     "expected": {
       "tables": [
         "B01001",
@@ -166,5 +166,26 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the New York City tables retrieved (Bronx, Kings, New York, Queens and Richmond counties), report the number of census tracts and the number of tracts with a nonzero total population (B01001_001E), as a dictionary with the keys `nyc_tracts` and `nyc_tracts_with_population`.",
+    "expected": {
+      "nyc_tracts": 2167,
+      "nyc_tracts_with_population": 2123
+    },
+    "unit": "tracts"
+  },
+  "phase_4": {
+    "user_prompt": "For each New York City tract with a nonzero total population, compute the population aged 19 years or younger from table B01001 by adding the male and female groups under 5, 5 to 9, 10 to 14, 15 to 17, and 18 and 19 years. What is the median of this youth population across the tracts? Comment briefly on how the youth population varies across the five boroughs.",
+    "expected": 779,
+    "unit": "persons",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "The median New York City tract has roughly 780 residents aged 19 or younger, the threshold above which tracts were treated as high-youth areas when assessing emergency meal-site access."
+    }
   }
 }

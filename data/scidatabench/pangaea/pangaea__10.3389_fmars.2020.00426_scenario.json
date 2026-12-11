@@ -68,5 +68,26 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the PS94 benthic dataset retrieved (PANGAEA.907889), average the replicate measurements at each station and take the station's water depth from the elevation column. Classify stations shallower than 500 m as shelf and the others as deep sea. Report the mean diffusive oxygen uptake (DOU) of the shelf stations and of the deep-sea stations, averaging station means, as a dictionary with the keys `shelf` and `deep_sea`.",
+    "expected": {
+      "shelf": 0.593,
+      "deep_sea": 0.235
+    },
+    "unit": "mmol O2 m-2 d-1"
+  },
+  "phase_4": {
+    "user_prompt": "Using the same station means and habitat classes, what is the mean total oxygen uptake (TOU) of the deep-sea stations that have a TOU measurement, in mmol O2 m-2 d-1? Comment briefly on how benthic oxygen uptake differs between shelf and deep-sea habitats.",
+    "expected": 0.88,
+    "unit": "mmol O2 m-2 d-1",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Table 4",
+      "reference_conclusion": "Benthic oxygen uptake was several times higher on the Barents Sea shelf than in the central Arctic deep sea (DOU about 0.59 against 0.23 and TOU about 2.5 against 0.9 mmol O2 m-2 d-1), reflecting the larger supply of fresh phytodetritus to shelf sediments."
+    }
   }
 }

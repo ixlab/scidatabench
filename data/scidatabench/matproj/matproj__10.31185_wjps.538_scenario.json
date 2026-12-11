@@ -26,5 +26,23 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the oxide materials dataset retrieved in the previous step, prepare the input feature table for predicting material density. Parse each material's chemical formula to extract the stoichiometric atom count of every constituent element per formula unit, and combine those elemental composition counts with the electronic band gap as predictor variables. Handle any missing predictor values using median imputation and standardize the band gap feature to zero mean and unit variance. How many total predictor features (distinct elemental count features plus the band gap feature) are in the resulting processed feature matrix? Report a single dimensionless count.",
+    "expected": 88,
+    "unit": "features"
+  },
+  "phase_4": {
+    "user_prompt": "Now evaluate how accurately a non-linear tree ensemble predicts oxide nanomaterial density from the processed elemental composition and standardized band gap features prepared in the previous step. Split the dataset randomly into 80% for training and 20% for testing using a fixed random seed of 42. Train a random forest regression model with 300 unpruned trees (no maximum depth limit, a minimum of 2 samples required to split an internal node, a minimum of 1 sample per leaf node, and a random seed of 42) to predict material density in g/cm³. Evaluate the trained model on the 20% held-out test set and report exactly one number: the test-set coefficient of determination (R², dimensionless).",
+    "expected": 0.8893,
+    "unit": "dimensionless",
+    "checkpoint": {
+      "enabled": false,
+      "reference_conclusion": null,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Table 2"
+    }
   }
 }

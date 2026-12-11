@@ -589,5 +589,26 @@
         ]
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "For the 36 jurisdiction temperature records retrieved, keep the days from 1 January to 24 May 2020. Report the number of jurisdiction-days with a valid daily maximum temperature, counting each jurisdiction's record separately even when two jurisdictions share a station, and the number of distinct GHCN stations used across the 36 jurisdictions. Return a dictionary with the keys `jurisdiction_days_with_tmax` and `distinct_stations`.",
+    "expected": {
+      "jurisdiction_days_with_tmax": 5218,
+      "distinct_stations": 26
+    },
+    "unit": "jurisdiction-days; stations"
+  },
+  "phase_4": {
+    "user_prompt": "Pooling all jurisdiction-days from 1 January to 24 May 2020, what is the sample mean of daily maximum temperature in degrees Celsius? Also report the standard deviation and comment briefly on how much temperatures varied across jurisdictions during this period.",
+    "expected": 17.54,
+    "unit": "degC",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Table 2",
+      "reference_conclusion": "Daily maximum temperature in the 36-jurisdiction panel averaged about 17.5 C over January to late May 2020 and varied widely across jurisdictions, which is why it enters the domestic violence models as a control."
+    }
   }
 }

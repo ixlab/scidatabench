@@ -46,5 +46,32 @@
         ]
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "For each of the two stations retrieved (Kunming and Longzhou), keep the complete years, meaning years with at least 330 days that have a precipitation value (PRCP is stored in tenths of a millimetre). Using those years, report the calendar month with the highest mean monthly precipitation and the percentage of total precipitation that falls from May to September. Return a dictionary keyed by GHCN station ID whose values have the keys `wettest_month` (1 to 12) and `may_sep_share_pct`.",
+    "expected": {
+      "CHM00056778": {
+        "wettest_month": 7,
+        "may_sep_share_pct": 80.2
+      },
+      "CHM00059417": {
+        "wettest_month": 6,
+        "may_sep_share_pct": 73.9
+      }
+    },
+    "unit": "month; %"
+  },
+  "phase_4": {
+    "user_prompt": "Using the same complete-year rule, what is the mean annual precipitation in millimetres at Longzhou (GHCN station CHM00059417), the station representative of the karst region around the cave site? Also report the station's mean annual air temperature, computed as the mean of (TMAX + TMIN)/2.",
+    "expected": 1320,
+    "unit": "mm/year",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "The cave region has a monsoonal climate whose wet season from May to September contributes about three quarters of the annual rainfall (about 1,320 mm per year), with a mean annual air temperature of about 23 C."
+    }
   }
 }

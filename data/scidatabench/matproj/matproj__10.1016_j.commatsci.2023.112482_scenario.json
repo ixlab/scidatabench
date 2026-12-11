@@ -26,5 +26,27 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the Materials Project records retrieved for the three Ta2O5 structures, report their densities in g/cm3 sorted in ascending order, as a list.",
+    "expected": [
+      6.83,
+      7.57,
+      7.81
+    ],
+    "unit": "g/cm3"
+  },
+  "phase_4": {
+    "user_prompt": "What band gap, in eV, does Materials Project report for the lowest-density of these structures? Comment briefly on how the band gaps of the three structures compare.",
+    "expected": 2.59,
+    "unit": "eV",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Table 2",
+      "reference_conclusion": "The three Materials Project Ta2O5 entries differ widely, from a PBE gap of about 2.6 eV for the lowest-density structure (about 6.8 g/cm3) to almost no gap for the densest, and all are below the GW gap of the newly predicted gamma phase (about 3.4 eV)."
+    }
   }
 }

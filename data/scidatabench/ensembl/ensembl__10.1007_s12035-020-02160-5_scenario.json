@@ -1,19 +1,17 @@
 {
   "source_doi": "10.1007/s12035-020-02160-5",
-  "research_question": "To characterize the transcript structure of zebrafish cacna1da and determine its sequence homology and orthology with zebrafish cacna1db and human CACNA1D.",
+  "research_question": "To characterize the transcript structure of zebrafish cacna1da and determine its sequence homology and orthology with human CACNA1D.",
   "phase_1": {
-    "user_prompt": "We are studying a zebrafish model carrying a mutation in the voltage-gated calcium channel subunit alpha 1-D. In zebrafish, this gene is duplicated. We need to identify the exact Ensembl gene identifiers for these two zebrafish duplicated genes, as well as the human ortholog(s) we will use to calculate amino acid sequence homology.",
+    "user_prompt": "We are studying a zebrafish model carrying a mutation in the voltage-gated calcium channel subunit alpha 1-D. In zebrafish this gene is duplicated, and we focus on the paralogue cacna1da. We need the exact Ensembl gene identifier of zebrafish cacna1da and of its human orthologue, which we will use to calculate amino acid sequence homology.",
     "expected": {
       "gene_ids": [
         "ENSDARG00000102773",
-        "ENSDARG00000075917",
-        "ENSG00000157388",
-        "ENSG00000142609"
+        "ENSG00000157388"
       ]
     }
   },
   "phase_2": {
-    "user_prompt": "Given the identified Ensembl gene IDs for the zebrafish and human calcium channel genes, retrieve the transcript and exon structures for the primary zebrafish gene (cacna1da). Additionally, retrieve the orthology alignments and homology percentages between the zebrafish genes and their human counterparts.",
+    "user_prompt": "Given the identified Ensembl gene IDs, retrieve the transcript and exon structures of zebrafish cacna1da, and the orthology alignment and homology percentages between zebrafish cacna1da and its human orthologue.",
     "expected": [
       {
         "module": "ensembl_rest",
@@ -33,26 +31,28 @@
           "type": "orthologues",
           "sequence": "protein"
         }
-      },
-      {
-        "module": "ensembl_rest",
-        "function": "lookup_id",
-        "kwargs": {
-          "id": "ENSDARG00000075917",
-          "expand": 1
-        }
-      },
-      {
-        "module": "ensembl_rest",
-        "function": "homology_id",
-        "kwargs": {
-          "species": "danio_rerio",
-          "id": "ENSDARG00000075917",
-          "target_species": "homo_sapiens",
-          "type": "orthologues",
-          "sequence": "protein"
-        }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the retrieved gene record of zebrafish cacna1da, report the number of exons in each of its transcripts as a dictionary keyed by transcript display name.",
+    "expected": {
+      "cacna1da-202": 47,
+      "cacna1da-201": 48
+    },
+    "unit": "exons"
+  },
+  "phase_4": {
+    "user_prompt": "From the retrieved orthology record, what is the percent amino-acid identity of zebrafish Cacna1da to its human orthologue CACNA1D, taken as the percentage of the zebrafish protein's residues that are identical in the alignment (the source-side identity)? Comment briefly on what the exon structure and the identity suggest about conservation of the channel.",
+    "expected": 77,
+    "unit": "%",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "Zebrafish cacna1da has two transcripts with 47 and 48 exons, and its protein is about 77% identical to human CACNA1D, supporting cacna1da as a conserved orthologue of the human L-type calcium channel gene."
+    }
   }
 }

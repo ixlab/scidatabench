@@ -26,5 +26,27 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "From the county table retrieved, drop Puerto Rico (state code 72). Report the number of counties and county equivalents, the total number of workers 16 years and over (B08301_001E) and the total number who worked from home (B08301_021E), as a dictionary with the keys `counties`, `total_workers` and `worked_from_home`.",
+    "expected": {
+      "counties": 3142,
+      "total_workers": 152735781,
+      "worked_from_home": 7898576
+    },
+    "unit": "counties; workers"
+  },
+  "phase_4": {
+    "user_prompt": "What is the pooled national share, in percent, of workers who walked to work (B08301_019E) among workers who did not work from home? Compute it as the sum of walkers over all counties divided by the sum of total workers minus workers who worked from home, times 100, excluding Puerto Rico. Comment briefly on how this pooled share differs from the median of the county-level shares.",
+    "expected": 2.81,
+    "unit": "%",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "Walking is a small share of commutes nationally, about 2.8% of workers who did not work from home in 2015 to 2019, and most counties fall below the pooled national value."
+    }
   }
 }

@@ -24,5 +24,23 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "Using the float profiles retrieved in the previous step, select the float's last profile before the cyclone passed (22 December 2011) and its first profile after the cyclone (1 January 2012), keeping only good-quality measurements (quality flag 1) in the upper 100 dbar. Characterize the pre-storm stratification: in the 22 December 2011 profile, what is the maximum temperature in the upper 100 dbar minus the temperature at the shallowest measurement, in °C? A positive value indicates a subsurface temperature inversion.",
+    "expected": 1.658,
+    "unit": "°C"
+  },
+  "phase_4": {
+    "user_prompt": "Using the pre-storm (22 December 2011) and post-storm (1 January 2012) profiles selected in the previous step, quantify how the near-surface layer responded to the cyclone: compute the post-storm minus pre-storm temperature at the shallowest good-quality measurement of each profile, in °C. Also describe how the upper-ocean temperature and salinity structure changed between the two profiles (stratification, the subsurface inversion, and the depth of the thermocline and halocline).",
+    "expected": 0.45,
+    "unit": "°C",
+    "checkpoint": {
+      "enabled": true,
+      "reference_conclusion": "Before the cyclone the upper ocean had a cool, fresh surface layer above warmer, saltier subsurface water, with a strong thermocline and halocline just below about 20 m (a temperature inversion). Cyclone-induced vertical mixing removed this stratification over roughly the upper 50–70 m, deepened the thermocline and halocline from about 20 m to 60 m, and brought the warm, saline subsurface water to the surface, so the near-surface layer warmed by about 0.45 °C and became saltier by about 0.93 PSU.",
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Figure 4a"
+    }
   }
 }

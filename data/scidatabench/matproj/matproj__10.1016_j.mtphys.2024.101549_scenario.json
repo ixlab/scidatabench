@@ -38,5 +38,28 @@
         }
       }
     ]
+  },
+  "phase_3": {
+    "user_prompt": "For each of the four materials retrieved, compute the speed of sound from the VRH bulk modulus B, the VRH shear modulus G and the density rho in the retrieved data. Use v_l = sqrt((B + 4G/3)/rho), v_t = sqrt(G/rho) and v_s = [(1/3)(1/v_l^3 + 2/v_t^3)]^(-1/3), working in SI units. Return v_s in m/s as a dictionary keyed by the reduced formula.",
+    "expected": {
+      "SiC": 8374.9,
+      "AlBN2": 8070.5,
+      "Cs2Se": 1368.2,
+      "AgCl": 1222.3
+    },
+    "unit": "m/s"
+  },
+  "phase_4": {
+    "user_prompt": "Estimate the lattice thermal conductivity of SiC at 300 K as kappa_L = G * v_s * V^(1/3) * exp(-gamma) / (N * T^delta), where G is the VRH shear modulus, v_s the speed of sound from the previous step, V the unit-cell volume, N the number of atoms in the cell, T = 300 K, delta = 1 and the Grueneisen parameter gamma = 0.66. Work in SI units and report kappa_L in W m^-1 K^-1. Comment briefly on how SiC compares with the other three materials when the same formula is applied with gamma = 0.94 (AlBN2), 1.41 (Cs2Se) and 2.61 (AgCl).",
+    "expected": 369.53,
+    "unit": "W/(m K)",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": null,
+      "reference_conclusion": "SiC has by far the highest lattice thermal conductivity of the four materials (about 370 W m^-1 K^-1), followed by AlBN2 (about 147), while Cs2Se and AgCl are ultralow (about 1 W m^-1 K^-1 or less), consistent with their soft lattices and large Grueneisen parameters."
+    }
   }
 }
