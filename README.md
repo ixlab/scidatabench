@@ -75,14 +75,14 @@ Run one scenario through phases 1 and 2:
 python scripts/run_eval.py \
     --model gemini-3-flash-preview \
     --run-id quickstart \
-    --scenario usgs/10.1002_hyp.13669_scenario \
+    --scenario usgs/usgs_030 \
     --phases 1,2 --no-sandbox
 ```
 
 The agent's answer and full trace for each phase land in
 
 ```
-results/runs/quickstart/per_scenario/usgs/10.1002_hyp.13669_scenario/
+results/runs/quickstart/per_scenario/usgs/usgs_030/
     phase_1.json    # "binary_pass": true or false
     phase_2.json    # the API calls the agent wrote
 ```

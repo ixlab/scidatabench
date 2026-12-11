@@ -1,0 +1,87 @@
+{
+ "scenario_file": "natureserve_002.json",
+ "platform": "natureserve",
+ "package_versions": {
+  "argopy": "1.4.0",
+  "intake_esgf": "2026.6.4",
+  "pyinaturalist": "?",
+  "astroquery": "0.4.11",
+  "pyobis": "1.6.1",
+  "pangaeapy": "?",
+  "obspy": "1.5.0",
+  "pandas": "2.3.3",
+  "requests": "2.33.1"
+ },
+ "calls": [
+  {
+   "idx": 0,
+   "module": "natureserve",
+   "function": "speciesSearch",
+   "kwargs": {
+    "criteriaType": "species",
+    "locationCriteria": [
+     {
+      "paramType": "nation",
+      "nation": "US"
+     },
+     {
+      "paramType": "nation",
+      "nation": "CA"
+     }
+    ],
+    "locationOptions": {
+     "origin": "onlyNatives"
+    },
+    "classificationOptions": {
+     "includeInfraspecies": false
+    },
+    "speciesTaxonomyCriteria": [
+     {
+      "paramType": "informalTaxonomy",
+      "informalTaxonomy": "Bumble Bees"
+     },
+     {
+      "paramType": "informalTaxonomy",
+      "informalTaxonomy": "Carpenter Bees"
+     },
+     {
+      "paramType": "informalTaxonomy",
+      "informalTaxonomy": "Digger Bees"
+     },
+     {
+      "paramType": "informalTaxonomy",
+      "informalTaxonomy": "Leafcutter Bees"
+     },
+     {
+      "paramType": "informalTaxonomy",
+      "informalTaxonomy": "Mason Bees"
+     },
+     {
+      "paramType": "informalTaxonomy",
+      "informalTaxonomy": "Squash Bees"
+     },
+     {
+      "paramType": "informalTaxonomy",
+      "informalTaxonomy": "Striped Sweat Bees"
+     },
+     {
+      "paramType": "informalTaxonomy",
+      "informalTaxonomy": "Sweat Bees (in part)"
+     },
+     {
+      "paramType": "informalTaxonomy",
+      "informalTaxonomy": "Wool-carder Bees"
+     }
+    ]
+   },
+   "status": "success",
+   "downloaded_at": "2026-12-11T02:37:29.772513+00:00",
+   "rows": 475,
+   "format": "parquet",
+   "total_available": 475,
+   "endpoint": "/api/data/speciesSearch",
+   "retrieval": "export"
+  }
+ ],
+ "downloaded_at": "2026-12-11T02:37:29.772513+00:00"
+}

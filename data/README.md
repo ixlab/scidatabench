@@ -84,7 +84,7 @@ data/
 
 ### Data Instances
 
-Each scenario is one JSON file. An abbreviated example from `scidatabench/usgs/10.1002_hyp.13669_scenario.json`:
+Each scenario is one JSON file, named by an opaque id (`<platform>_<NNN>`, numbered in random order) that says nothing about its source. An abbreviated example from `scidatabench/usgs/usgs_030.json`:
 
 ```json
 {
@@ -132,7 +132,7 @@ Each scenario is one JSON file. An abbreviated example from `scidatabench/usgs/1
 
 The 145 scenarios for which no reported result could be reproduced from the gold snapshot contain only `source_doi`, `research_question`, `phase_1`, and `phase_2`. Perturbation scenarios have the same format as the four-phase scenarios; only the request of the perturbed phase differs, and for Phase 3 the gold value and unit are converted accordingly.
 
-**`papers.csv`:** `platform`, `scenario`, `doi`, `title`, `first_author`, `year`, `journal` for the source of every scenario (`doi` holds a URL for the one source without a DOI). The full list of 429 sources is also in [PAPERS.md](https://github.com/ixlab/scidatabench/blob/main/PAPERS.md).
+**`papers.csv`:** `platform`, `scenario`, `legacy_scenario`, `doi`, `title`, `first_author`, `year`, `journal` for the source of every scenario (`doi` holds a URL for the one source without a DOI). `legacy_scenario` is the file name the scenario had in release 1.0.0, for matching earlier results. The full list of 429 sources is also in [PAPERS.md](https://github.com/ixlab/scidatabench/blob/main/PAPERS.md).
 
 ### Data Splits
 

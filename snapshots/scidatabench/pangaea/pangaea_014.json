@@ -1,0 +1,46 @@
+{
+ "scenario_file": "pangaea_014.json",
+ "platform": "pangaea",
+ "package_versions": {
+  "argopy": "1.4.0",
+  "intake_esgf": "2026.6.4",
+  "pyinaturalist": "?",
+  "astroquery": "0.4.11",
+  "pyobis": "1.6.1",
+  "pangaeapy": "?",
+  "obspy": "1.5.0",
+  "pandas": "2.3.3",
+  "requests": "2.33.1"
+ },
+ "calls": [
+  {
+   "idx": 0,
+   "module": "pangaeapy",
+   "function": "PanDataSet",
+   "kwargs": {
+    "id": "10.1594/PANGAEA.984342"
+   },
+   "status": "success",
+   "downloaded_at": "2026-11-28T05:18:50.608765+00:00",
+   "rows": 172,
+   "format": "parquet",
+   "dataset_title": "Temperate deciduous shrub and tree in situ spring phenology 2023 - 2025",
+   "is_collection": false
+  },
+  {
+   "idx": 1,
+   "module": "pangaeapy",
+   "function": "PanDataSet",
+   "kwargs": {
+    "id": "10.1594/PANGAEA.967456"
+   },
+   "status": "success",
+   "downloaded_at": "2026-11-28T05:18:51.727557+00:00",
+   "rows": 321,
+   "format": "parquet",
+   "dataset_title": "Temperate deciduous shrub and tree In situ spring  phenology 2017, 2018, 2020, 2021. Downer Woods, Milwaukee, Wisconsin,",
+   "is_collection": false
+  }
+ ],
+ "downloaded_at": "2026-11-28T05:18:51.727557+00:00"
+}

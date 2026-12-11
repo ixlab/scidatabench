@@ -23,7 +23,7 @@
 | VizieR | `vizier/` | 10 | 1 |
 | **Total** | | **429** | **284** |
 
-Each scenario is one JSON file, `<platform>/<scenario>.json`. `papers.csv` lists the source of every scenario.
+Each scenario is one JSON file, `<platform>/<id>.json`, named by an opaque id (for example `usgs_042`) that says nothing about its source. `papers.csv` maps every id to its source and to the file name it had in release 1.0.0 (`legacy_scenario`).
 
 ## Scenario fields
 

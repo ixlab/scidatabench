@@ -1,0 +1,144 @@
+{
+ "scenario_file": "noaa_ghcn_001.json",
+ "platform": "noaa_ghcn",
+ "package_versions": {
+  "argopy": "1.4.0",
+  "intake_esgf": "2026.6.4",
+  "pyinaturalist": "?",
+  "astroquery": "0.4.11",
+  "pyobis": "1.6.1",
+  "pangaeapy": "?",
+  "obspy": "1.5.0",
+  "pandas": "2.3.3",
+  "requests": "2.33.1"
+ },
+ "calls": [
+  {
+   "idx": 0,
+   "module": "noaa_ncei",
+   "function": "access_data",
+   "kwargs": {
+    "dataset": "daily-summaries",
+    "stations": "CAN07014290,CAN07020840,CAN07021840,CAN07022320,CAN07022720,CAN07023075,CAN07023240,CAN07024440,CAN07025745,CAN07026040,CAN07026734,CAN07026836",
+    "startDate": "1976-01-01",
+    "endDate": "2005-12-31",
+    "dataTypes": "PRCP",
+    "format": "json"
+   },
+   "status": "success",
+   "downloaded_at": "2026-11-28T05:48:48.995100+00:00",
+   "rows": 128817,
+   "format": "parquet",
+   "station": "CAN07014290,CAN07020840,CAN07021840,CAN07022320,CAN07022720,CAN07023075,CAN07023240,CAN07024440,CAN07025745,CAN07026040,CAN07026734,CAN07026836"
+  },
+  {
+   "idx": 1,
+   "module": "noaa_ncei",
+   "function": "access_data",
+   "kwargs": {
+    "dataset": "daily-summaries",
+    "stations": "CAN07026916,CAN07027520,CAN07027540,CAN07028292,CAN07028680,USC00270681,USC00271647,USC00272023,USC00273415,USC00273530,USC00273850,USC00274329",
+    "startDate": "1976-01-01",
+    "endDate": "2005-12-31",
+    "dataTypes": "PRCP",
+    "format": "json"
+   },
+   "status": "success",
+   "downloaded_at": "2026-11-28T05:48:50.970147+00:00",
+   "rows": 122932,
+   "format": "parquet",
+   "station": "CAN07026916,CAN07027520,CAN07027540,CAN07028292,CAN07028680,USC00270681,USC00271647,USC00272023,USC00273415,USC00273530,USC00273850,USC00274329"
+  },
+  {
+   "idx": 2,
+   "module": "noaa_ncei",
+   "function": "access_data",
+   "kwargs": {
+    "dataset": "daily-summaries",
+    "stations": "USC00274480,USC00274556,USC00275500,USC00275629,USC00275868,USC00276234,USC00276945,USC00278612,USC00301401,USC00301708,USC00301966,USC00302554",
+    "startDate": "1976-01-01",
+    "endDate": "2005-12-31",
+    "dataTypes": "PRCP",
+    "format": "json"
+   },
+   "status": "success",
+   "downloaded_at": "2026-11-28T05:48:53.079424+00:00",
+   "rows": 122449,
+   "format": "parquet",
+   "station": "USC00274480,USC00274556,USC00275500,USC00275629,USC00275868,USC00276234,USC00276945,USC00278612,USC00301401,USC00301708,USC00301966,USC00302554"
+  },
+  {
+   "idx": 3,
+   "module": "noaa_ncei",
+   "function": "access_data",
+   "kwargs": {
+    "dataset": "daily-summaries",
+    "stations": "USC00302574,USC00303284,USC00303970,USC00304102,USC00304555,USC00304996,USC00305714,USC00305925,USC00306538,USC00306957,USC00309389,USC00430661",
+    "startDate": "1976-01-01",
+    "endDate": "2005-12-31",
+    "dataTypes": "PRCP",
+    "format": "json"
+   },
+   "status": "success",
+   "downloaded_at": "2026-11-28T05:48:55.164889+00:00",
+   "rows": 122933,
+   "format": "parquet",
+   "station": "USC00302574,USC00303284,USC00303970,USC00304102,USC00304555,USC00304996,USC00305714,USC00305925,USC00306538,USC00306957,USC00309389,USC00430661"
+  },
+  {
+   "idx": 4,
+   "module": "noaa_ncei",
+   "function": "access_data",
+   "kwargs": {
+    "dataset": "daily-summaries",
+    "stations": "USC00431213,USC00431243,USC00431360,USC00431433,USC00431580,USC00432769,USC00433341,USC00434747,USC00435416,USC00435542,USC00436335,USC00436893",
+    "startDate": "1976-01-01",
+    "endDate": "2005-12-31",
+    "dataTypes": "PRCP",
+    "format": "json"
+   },
+   "status": "success",
+   "downloaded_at": "2026-11-28T05:48:57.428605+00:00",
+   "rows": 125454,
+   "format": "parquet",
+   "station": "USC00431213,USC00431243,USC00431360,USC00431433,USC00431580,USC00432769,USC00433341,USC00434747,USC00435416,USC00435542,USC00436335,USC00436893"
+  },
+  {
+   "idx": 5,
+   "module": "noaa_ncei",
+   "function": "access_data",
+   "kwargs": {
+    "dataset": "daily-summaries",
+    "stations": "USC00436995,USC00437032,USC00437054,USC00437098,USC00437607,USC00437612,USC00437646,USC00438556,USC00439099,USW00014742,USW00014745,USW00014750",
+    "startDate": "1976-01-01",
+    "endDate": "2005-12-31",
+    "dataTypes": "PRCP",
+    "format": "json"
+   },
+   "status": "success",
+   "downloaded_at": "2026-11-28T05:48:59.620725+00:00",
+   "rows": 121378,
+   "format": "parquet",
+   "station": "USC00436995,USC00437032,USC00437054,USC00437098,USC00437607,USC00437612,USC00437646,USC00438556,USC00439099,USW00014742,USW00014745,USW00014750"
+  },
+  {
+   "idx": 6,
+   "module": "noaa_ncei",
+   "function": "access_data",
+   "kwargs": {
+    "dataset": "daily-summaries",
+    "stations": "USW00014755,USW00094705,USW00094765",
+    "startDate": "1976-01-01",
+    "endDate": "2005-12-31",
+    "dataTypes": "PRCP",
+    "format": "json"
+   },
+   "status": "success",
+   "downloaded_at": "2026-11-28T05:49:00.271909+00:00",
+   "rows": 29967,
+   "format": "parquet",
+   "station": "USW00014755,USW00094705,USW00094765"
+  }
+ ],
+ "downloaded_at": "2026-11-28T05:49:00.271909+00:00"
+}
