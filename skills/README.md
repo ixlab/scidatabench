@@ -1,7 +1,8 @@
 # Onboarding skills
 
 Platform guides written by the onboarding agent (`scripts/run_onboarding.py`)
-for the eleven SciDataBench-Onboard platforms.
+for the eleven platforms of the paper's onboarding experiment (CMIP6 has
+since been dropped from the dataset).
 
 ```
 <author model>/<acquisition method>/

@@ -1,16 +1,101 @@
 # Source Papers
 
-Every scenario in both sets is built from a different published paper whose
-analysis uses only one platform's API, so the paper's reported result is the
-ground truth. This page lists all 455 papers: 245 behind SciDataBench and 210
-behind SciDataBench-Onboard. The same lists are in `data/*/papers.csv`.
+Every scenario is built from a different published source whose analysis
+uses only one platform's API, so the reported result is the ground truth.
+This page lists all 429 sources (428 papers and one report), grouped by
+platform. The same list is in `data/scidatabench/papers.csv`.
 
-- [SciDataBench](#scidatabench) — 245 papers: [EPA AQS](#epa-aqs) (11), [GBIF](#gbif) (51), [NEON](#neon) (23), [USGS Water Data](#usgs-water-data) (160)
-- [SciDataBench-Onboard](#scidatabench-onboard) — 210 papers: [American Community Survey](#american-community-survey) (22), [Argo](#argo) (15), [CMIP6](#cmip6) (29), [Ensembl](#ensembl) (30), [iNaturalist](#inaturalist) (16), [Materials Project](#materials-project) (27), [NOAA GHCN](#noaa-ghcn) (25), [OBIS](#obis) (13), [PANGAEA](#pangaea) (16), [USGS Earthquake Catalog](#usgs-earthquake-catalog) (7), [VizieR](#vizier) (10)
+[American Community Survey](#american-community-survey) (22), [Argo](#argo) (15), [Ensembl](#ensembl) (30), [EPA AQS](#epa-aqs) (11), [GBIF](#gbif) (51), [iNaturalist](#inaturalist) (16), [Materials Project](#materials-project) (27), [NatureServe Explorer](#natureserve-explorer) (3), [NEON](#neon) (23), [NOAA GHCN](#noaa-ghcn) (25), [OBIS](#obis) (13), [PANGAEA](#pangaea) (16), [USGS Earthquake Catalog](#usgs-earthquake-catalog) (7), [USGS Water Data](#usgs-water-data) (160), [VizieR](#vizier) (10)
 
-## SciDataBench
+## American Community Survey
 
-### EPA AQS
+22 papers.
+
+| Year | Title | First author | Venue | DOI |
+|---:|---|---|---|---|
+| 2023 | Association between passively collected walking and bicycling data and purposefully collected active commuting survey data—United States, 2019 | Graycie W. Soto | Health & Place | [10.1016/j.healthplace.2023.103002](https://doi.org/10.1016/j.healthplace.2023.103002) |
+| 2023 | Boil water alerts and their impact on the unexcused absence rate in public schools in Jackson, Mississippi | Myungjin Kim | Nature Water | [10.1038/s44221-023-00062-z](https://doi.org/10.1038/s44221-023-00062-z) |
+| 2023 | American Community Survey (ACS) Data Uncertainty and the Analysis of Segregation Dynamics | Ran Wei | Population Research and Policy Review | [10.1007/s11113-023-09754-6](https://doi.org/10.1007/s11113-023-09754-6) |
+| 2022 | Commute distance and jobs-housing fit | Evelyn Blumenberg | Transportation | [10.1007/s11116-022-10264-1](https://doi.org/10.1007/s11116-022-10264-1) |
+| 2022 | A Method for Measuring Coupled Individual and Social Vulnerability to Environmental Hazards | Joe Tuccillo | Annals of the American Association of Geographers | [10.1080/24694452.2021.1989283](https://doi.org/10.1080/24694452.2021.1989283) |
+| 2022 | Neighborhood Racial and Economic Privilege and Timing of Pubertal Onset in Girls | Julia Acker | Journal of Adolescent Health | [10.1016/j.jadohealth.2022.10.013](https://doi.org/10.1016/j.jadohealth.2022.10.013) |
+| 2022 | Structural racism is associated with adverse postnatal outcomes among Black preterm infants | Kayla L. Karvonen | Pediatric Research | [10.1038/s41390-022-02445-6](https://doi.org/10.1038/s41390-022-02445-6) |
+| 2022 | Neighborhood segregation and cognitive change: Multi‐Ethnic Study of Atherosclerosis | Lilah M. Besser | Alzheimer s & Dementia | [10.1002/alz.12705](https://doi.org/10.1002/alz.12705) |
+| 2022 | Socioeconomic biases in urban mixing patterns of US metropolitan areas | Rafiazka Millanida Hilman | EPJ Data Science | [10.1140/epjds/s13688-022-00341-x](https://doi.org/10.1140/epjds/s13688-022-00341-x) |
+| 2021 | The Impact of Socioeconomic Status on the Clinical Outcomes of COVID-19; a Retrospective Cohort Study | C. C. Little | Journal of Community Health | [10.1007/s10900-020-00944-3](https://doi.org/10.1007/s10900-020-00944-3) |
+| 2021 | Impact of Race and Socioeconomic Status on Outcomes in Patients Hospitalized with COVID-19 | Daniel Quan | Journal of General Internal Medicine | [10.1007/s11606-020-06527-1](https://doi.org/10.1007/s11606-020-06527-1) |
+| 2021 | Geographic disparities in violent crime during the COVID-19 lockdown in Miami-Dade County, Florida, 2018–2020 | Imelda K. Moise | Journal of Experimental Criminology | [10.1007/s11292-021-09474-x](https://doi.org/10.1007/s11292-021-09474-x) |
+| 2021 | Small area estimation of socioeconomic indicators for sampled and unsampled domains | Jan Pablo Burgard | AStA Advances in Statistical Analysis | [10.1007/s10182-021-00426-4](https://doi.org/10.1007/s10182-021-00426-4) |
+| 2021 | Neighborhood Poverty and Incident Heart Failure: an Analysis of Electronic Health Records from 2005 to 2018 | Leah Rethy | Journal of General Internal Medicine | [10.1007/s11606-021-06785-7](https://doi.org/10.1007/s11606-021-06785-7) |
+| 2021 | Multi-Level Socioenvironmental Contributors to Childhood Asthma in New York City: a Cluster Analysis | Sana Khan | Journal of Urban Health | [10.1007/s11524-021-00582-7](https://doi.org/10.1007/s11524-021-00582-7) |
+| 2021 | Neighborhood characteristics associated with COVID-19 burden—the modifying effect of age | Xueying Zhang | Journal of Exposure Science & Environmental Epidemiology | [10.1038/s41370-021-00329-1](https://doi.org/10.1038/s41370-021-00329-1) |
+| 2021 | The relationship between air pollutants and maternal socioeconomic factors on preterm birth in California urban counties | Zesemayat K. Mekonnen | Journal of Exposure Science & Environmental Epidemiology | [10.1038/s41370-021-00323-7](https://doi.org/10.1038/s41370-021-00323-7) |
+| 2020 | Association Between State-Level Income Inequality and COVID-19 Cases and Mortality in the USA | Carlos Irwin A. Oronce | Journal of General Internal Medicine | [10.1007/s11606-020-05971-3](https://doi.org/10.1007/s11606-020-05971-3) |
+| 2020 | Addressing Food Insecurity through a Health Equity Lens: a Case Study of Large Urban School Districts during the COVID-19 Pandemic | Gabriella M. McLoughlin | Journal of Urban Health | [10.1007/s11524-020-00476-0](https://doi.org/10.1007/s11524-020-00476-0) |
+| 2020 | Rental Housing Spot Markets: How Online Information Exchanges Can Supplement Transacted-Rents Data | Geoff Boeing | Journal of Planning Education and Research | [10.1177/0739456x20904435](https://doi.org/10.1177/0739456x20904435) |
+| 2020 | Who’s ditching the bus? | Simon Berrebi | Transportation Research Part A Policy and Practice | [10.1016/j.tra.2020.02.016](https://doi.org/10.1016/j.tra.2020.02.016) |
+| 2019 | Disparities in rooftop photovoltaics deployment in the United States by race and ethnicity | Deborah A. Sunter | Nature Sustainability | [10.1038/s41893-018-0204-z](https://doi.org/10.1038/s41893-018-0204-z) |
+
+## Argo
+
+15 papers.
+
+| Year | Title | First author | Venue | DOI |
+|---:|---|---|---|---|
+| 2026 | BGC-Argo float reveals shifts in nitrogen-carbon cycling in an oxygen-deficient zone | Mariana B. Bif | Communications Earth & Environment | [10.1038/s43247-026-03410-5](https://doi.org/10.1038/s43247-026-03410-5) |
+| 2025 | Marine heatwaves are shaping the vertical structure of phytoplankton in the global ocean | Xueying Ma | Communications Earth & Environment | [10.1038/s43247-025-02718-y](https://doi.org/10.1038/s43247-025-02718-y) |
+| 2024 | Efficient biological carbon export to the mesopelagic ocean induced by submesoscale fronts | Mingxian Guo | Nature Communications | [10.1038/s41467-024-44846-7](https://doi.org/10.1038/s41467-024-44846-7) |
+| 2022 | Glider observations of thermohaline staircases in the tropical North Atlantic using an automated classifier | Callum Rollo | Geoscientific instrumentation, methods and data systems | [10.5194/gi-11-359-2022](https://doi.org/10.5194/gi-11-359-2022) |
+| 2022 | Process-Oriented Estimation of Chlorophyll-a Vertical Profile in the Mediterranean Sea Using MODIS and Oceanographic Float Products | Xiaojuan Li | Frontiers in Marine Science | [10.3389/fmars.2022.933680](https://doi.org/10.3389/fmars.2022.933680) |
+| 2021 | Double-diffusive mixing makes a small contribution to the global ocean circulation | Carine G. van der Boog | Communications Earth & Environment | [10.1038/s43247-021-00113-x](https://doi.org/10.1038/s43247-021-00113-x) |
+| 2021 | 2019‒2020 Australian bushfire air particulate pollution and impact on the South Pacific Ocean | Mengyu Li | Scientific Reports | [10.1038/s41598-021-91547-y](https://doi.org/10.1038/s41598-021-91547-y) |
+| 2020 | Percampuran Turbulen Di Tenggara Samudera Hindia Saat Siklon Tropis Marcus Menggunakan Data ARGO Float | Muhammad Hafidz Ibnu Khaldun | Journal of Marine and Aquatic Sciences | [10.24843/jmas.2020.v06.i02.p17](https://doi.org/10.24843/jmas.2020.v06.i02.p17) |
+| 2020 | Remote assessment of the fate of phytoplankton in the Southern Ocean sea-ice zone | Sébastien Moreau | Nature Communications | [10.1038/s41467-020-16931-0](https://doi.org/10.1038/s41467-020-16931-0) |
+| 2019 | On the Steadiness and Instability of the Intermediate Western Boundary Current between 24° and 18°S | Dante C. Napolitano | Journal of Physical Oceanography | [10.1175/jpo-d-19-0011.1](https://doi.org/10.1175/jpo-d-19-0011.1) |
+| 2018 | Iron from a submarine source impacts the productive layer of the Western Tropical South Pacific (WTSP) | Cécile Guieu | Scientific Reports | [10.1038/s41598-018-27407-z](https://doi.org/10.1038/s41598-018-27407-z) |
+| 2018 | Continuous Flow of Upper Labrador Sea Water around Cape Hatteras | Magdalena Andres | Scientific Reports | [10.1038/s41598-018-22758-z](https://doi.org/10.1038/s41598-018-22758-z) |
+| 2018 | BoBBLE: Ocean–Atmosphere Interaction and Its Impact on the South Asian Monsoon | P. N. Vinayachandran | Bulletin of the American Meteorological Society | [10.1175/bams-d-16-0230.1](https://doi.org/10.1175/bams-d-16-0230.1) |
+| 2018 | Observed Warming of Sea Surface Temperature in Response to Tropical Cyclone Thane in the Bay of Bengal | Simi Mathew | Current Science | [10.18520/cs/v114/i07/1407-1413](https://doi.org/10.18520/cs/v114/i07/1407-1413) |
+| 2018 | Coastal upwelling events along the southern coast of Java during the 2008 positive Indian Ocean Dipole | Takanori Horii | Journal of Oceanography | [10.1007/s10872-018-0475-z](https://doi.org/10.1007/s10872-018-0475-z) |
+
+## Ensembl
+
+30 papers.
+
+| Year | Title | First author | Venue | DOI |
+|---:|---|---|---|---|
+| 2024 | Genomics 2 Proteins portal: a resource and discovery tool for linking genetic screening outputs to protein sequences and structures | Seulki Kwon | Nature Methods | [10.1038/s41592-024-02409-0](https://doi.org/10.1038/s41592-024-02409-0) |
+| 2023 | High-density lipoprotein regulates angiogenesis by long non-coding RNA HDRACA | Zhi-Wei Mo | Signal Transduction and Targeted Therapy | [10.1038/s41392-023-01558-6](https://doi.org/10.1038/s41392-023-01558-6) |
+| 2022 | Domain Evolution of Vertebrate Blood Coagulation Cascade Proteins | Abdulbaki Çoban | Journal of Molecular Evolution | [10.1007/s00239-022-10071-3](https://doi.org/10.1007/s00239-022-10071-3) |
+| 2022 | MEX3A promotes the malignant progression of ovarian cancer by regulating intron retention in TIMELESS | Fangfang Li | Cell Death and Disease | [10.1038/s41419-022-05000-7](https://doi.org/10.1038/s41419-022-05000-7) |
+| 2022 | Pharmacogenomics deliberations of 2-deoxy-d-glucose in the treatment of COVID-19 disease: an in silico approach | Navya B. Prabhu | 3 Biotech | [10.1007/s13205-022-03363-4](https://doi.org/10.1007/s13205-022-03363-4) |
+| 2022 | Immunogenetic losses co-occurred with seahorse male pregnancy and mutation in tlx1 accompanied functional asplenia | Yali Liu | Nature Communications | [10.1038/s41467-022-35338-7](https://doi.org/10.1038/s41467-022-35338-7) |
+| 2021 | Conceptualization of functional single nucleotide polymorphisms of polycystic ovarian syndrome genes: an in silico approach | B. N. Balakrishna Prabhu | Journal of Endocrinological Investigation | [10.1007/s40618-021-01498-4](https://doi.org/10.1007/s40618-021-01498-4) |
+| 2021 | Unravelling similarities and differences in the role of circular and linear PVT1 in cancer and human disease | Debora Traversa | British Journal of Cancer | [10.1038/s41416-021-01584-7](https://doi.org/10.1038/s41416-021-01584-7) |
+| 2021 | FAM83A and FAM83A‑AS1 both play oncogenic roles in lung adenocarcinoma | Gaoming Wang | Oncology Letters | [10.3892/ol.2021.12558](https://doi.org/10.3892/ol.2021.12558) |
+| 2021 | Expression and Prognostic Value of MCM Family Genes in Osteosarcoma | Jian Zhou | Frontiers in Molecular Biosciences | [10.3389/fmolb.2021.668402](https://doi.org/10.3389/fmolb.2021.668402) |
+| 2021 | A chromosome-level genome of Astyanax mexicanus surface fish for comparing population-specific genetic differences contributing to trait evolution | Wesley C. Warren | Nature Communications | [10.1038/s41467-021-21733-z](https://doi.org/10.1038/s41467-021-21733-z) |
+| 2020 | SIRT7: an influence factor in healthy aging and the development of age-dependent myeloid stem-cell disorders | Alexander Kaiser | Leukemia | [10.1038/s41375-020-0803-3](https://doi.org/10.1038/s41375-020-0803-3) |
+| 2020 | Phenotype expansion of heterozygous FOXC1 pathogenic variants toward involvement of congenital anomalies of the kidneys and urinary tract (CAKUT) | Chen‐Han Wilfred Wu | Genetics in Medicine | [10.1038/s41436-020-0844-z](https://doi.org/10.1038/s41436-020-0844-z) |
+| 2020 | Associações entre polimorfismos genéticos da enzima álcool desidrogenase e o transtorno por uso de álcool | Jonas Michel Wolf | Clinical & Biomedical Research | [10.22491/2357-9730.97531](https://doi.org/10.22491/2357-9730.97531) |
+| 2020 | Evolutionary-driven C-MYC gene expression in mammalian fibroblasts | Marcelo Tigre Moura | Scientific Reports | [10.1038/s41598-020-67391-x](https://doi.org/10.1038/s41598-020-67391-x) |
+| 2020 | Zebrafish Larvae Carrying a Splice Variant Mutation in cacna1d: A New Model for Schizophrenia-Like Behaviours? | Nancy Saana Banono | Molecular Neurobiology | [10.1007/s12035-020-02160-5](https://doi.org/10.1007/s12035-020-02160-5) |
+| 2020 | CRISPR/Cas9-mediated knock-in of alligator cathelicidin gene in a non-coding region of channel catfish genome | Rhoda Mae C. Simora | Scientific Reports | [10.1038/s41598-020-79409-5](https://doi.org/10.1038/s41598-020-79409-5) |
+| 2019 | Bivariate genome-wide association analyses of the broad depression phenotype combined with major depressive disorder, bipolar disorder or schizophrenia reveal eight novel genetic loci for depression | Azmeraw T. Amare | Molecular Psychiatry | [10.1038/s41380-018-0336-6](https://doi.org/10.1038/s41380-018-0336-6) |
+| 2019 | The Austrian biodatabase for chronic myelomonocytic leukemia (ABCMML) | Klaus Geißler | Wiener klinische Wochenschrift | [10.1007/s00508-019-1526-1](https://doi.org/10.1007/s00508-019-1526-1) |
+| 2019 | Synchronous inhibition of mTOR and VEGF/NRP1 axis impedes tumor growth and metastasis in renal cancer | Krishnendu Pal | npj Precision Oncology | [10.1038/s41698-019-0105-2](https://doi.org/10.1038/s41698-019-0105-2) |
+| 2019 | SNRPB promotes the tumorigenic potential of NSCLC in part by regulating RAB26 | Nianli Liu | Cell Death and Disease | [10.1038/s41419-019-1929-y](https://doi.org/10.1038/s41419-019-1929-y) |
+| 2019 | E2F1 mediates the downregulation of POLD1 in replicative senescence | Shichao Gao | Cellular and Molecular Life Sciences | [10.1007/s00018-019-03070-z](https://doi.org/10.1007/s00018-019-03070-z) |
+| 2018 | Dual biomarkers long non-coding RNA GAS5 and microRNA-34a co-expression signature in common solid tumors | Eman A. Toraih | PLoS ONE | [10.1371/journal.pone.0198231](https://doi.org/10.1371/journal.pone.0198231) |
+| 2018 | A genome-wide association study in the Japanese population identifies the 12q24 locus for habitual coffee consumption: The J-MICC Study | Hiroko Nakagawa‐Senda | Scientific Reports | [10.1038/s41598-018-19914-w](https://doi.org/10.1038/s41598-018-19914-w) |
+| 2018 | Sixteen diverse laboratory mouse reference genomes define strain-specific haplotypes and novel functional loci | Jingtao Lilue | Nature Genetics | [10.1038/s41588-018-0223-8](https://doi.org/10.1038/s41588-018-0223-8) |
+| 2018 | Aminode: Identification of Evolutionary Constraints in the Human Proteome | Kevin T. Chang | Scientific Reports | [10.1038/s41598-018-19744-w](https://doi.org/10.1038/s41598-018-19744-w) |
+| 2018 | ADIPOR1 is essential for vision and its RPE expression is lost in the Mfrprd6 mouse | Valentin M. Sluch | Scientific Reports | [10.1038/s41598-018-32579-9](https://doi.org/10.1038/s41598-018-32579-9) |
+| 2018 | Evidences for a New Role of miR-214 in Chondrogenesis | Vânia Palma Roberto | Scientific Reports | [10.1038/s41598-018-21735-w](https://doi.org/10.1038/s41598-018-21735-w) |
+| 2018 | DNA Methylation of T1R1 Gene in the Vegetarian Adaptation of Grass Carp Ctenopharyngodon idella | Wenjing Cai | Scientific Reports | [10.1038/s41598-018-25121-4](https://doi.org/10.1038/s41598-018-25121-4) |
+| 2018 | Effects of SCFA on the DNA methylation pattern of adiponectin and resistin in high-fat-diet-induced obese male mice | Yuanyuan Lu | British Journal Of Nutrition | [10.1017/s0007114518001526](https://doi.org/10.1017/s0007114518001526) |
+
+## EPA AQS
 
 11 papers.
 
@@ -28,7 +113,7 @@ behind SciDataBench-Onboard. The same lists are in `data/*/papers.csv`.
 | 2017 | Air pollution at Rochester, NY: Long-term trends and multivariate analysis of upwind SO2 source impacts | Fereshteh Emami | The Science of The Total Environment | [10.1016/j.scitotenv.2017.09.026](https://doi.org/10.1016/j.scitotenv.2017.09.026) |
 | 2016 | The Main Composition of PM2.5 in Three Middle American Cities | Jian Li | — | [10.2991/icseee-16.2016.132](https://doi.org/10.2991/icseee-16.2016.132) |
 
-### GBIF
+## GBIF
 
 51 papers.
 
@@ -86,7 +171,74 @@ behind SciDataBench-Onboard. The same lists are in `data/*/papers.csv`.
 | 2019 | New records of Orchidaceae Juss. for the state from Hidalgo, Mexico | Carlos Alberto Hernández-Orta | Check List | [10.15560/15.5.827](https://doi.org/10.15560/15.5.827) |
 | 2017 | First record of the Fitzinger’s False Coral Snake, Oxyrhopus fitzingeri (Tschudi, 1845) (Reptilia: Dipsadidae) in Atiquipa, southwestern Peru | César R. Luque-Fernández | Check List | [10.15560/13.2.2085](https://doi.org/10.15560/13.2.2085) |
 
-### NEON
+## iNaturalist
+
+16 papers.
+
+| Year | Title | First author | Venue | DOI |
+|---:|---|---|---|---|
+| 2025 | Past and Present in the Ecological Connectivity of Protected Areas Through Land Cover and Graph-Based Metrics | Antonio Vidal-Llamas | Environmental Management | [10.1007/s00267-025-02206-1](https://doi.org/10.1007/s00267-025-02206-1) |
+| 2025 | Citizen science reveals alarming update on the invasion of the Asian mantleslug Meghimatium pictum in Brazil | Rafael M. Rosa | PLoS ONE | [10.1371/journal.pone.0330518](https://doi.org/10.1371/journal.pone.0330518) |
+| 2024 | Status of the invasion of Carpobrotus edulis in Uruguay based on citizen science records | Florencia Grattarola | Biological Invasions | [10.1007/s10530-023-03242-w](https://doi.org/10.1007/s10530-023-03242-w) |
+| 2024 | New northernmost records of the shield mantis Choeradodis rhombicollis (Latreille, 1833) (Mantidae: Choeradodinae) in Mexico | Manuel de Luna | REVISTA CHILENA DE ENTOMOLOGÍA | [10.35249/rche.50.1.24.01](https://doi.org/10.35249/rche.50.1.24.01) |
+| 2024 | Discovering urban nature: citizen science and biodiversity on a university campus | Patrícia Tiago | Urban Ecosystems | [10.1007/s11252-024-01526-0](https://doi.org/10.1007/s11252-024-01526-0) |
+| 2023 | Rapid increase in knowledge about the distribution of introduced predatory Testacella species (Gastropoda: Stylommatophora) in North America by community scientists | Bernhard Hausdorf | Biological Invasions | [10.1007/s10530-023-03071-x](https://doi.org/10.1007/s10530-023-03071-x) |
+| 2023 | The establishment of the association between the Japanese beetle (Coleoptera: Scarabaeidae) and the parasitoid <i>Istocheta aldrichi</i> (Diptera: Tachinidae) in Québec, Canada | Marie-Ève Gagnon | The Canadian Entomologist | [10.4039/tce.2023.22](https://doi.org/10.4039/tce.2023.22) |
+| 2023 | Using iNaturalist to monitor the roosting behavior of bats in Panama | Shem Unger | Mammalogy Notes | [10.47603/mano.v9n1.361](https://doi.org/10.47603/mano.v9n1.361) |
+| 2022 | Reviewing Observations for the Idaho Amphibian and Reptile iNaturalist Project For Improved Data Quality | Charles R. Peterson | Biodiversity Information Science and Standards | [10.3897/biss.6.95052](https://doi.org/10.3897/biss.6.95052) |
+| 2022 | Using the iNaturalist application to identify reports of Green Iguanas (Iguana iguana) on the mainland United States of America outside of populations in Florida | Matthew Mo | Reptiles & Amphibians | [10.17161/randa.v29i1.16269](https://doi.org/10.17161/randa.v29i1.16269) |
+| 2022 | A comparison of herbarium and citizen science phenology datasets for detecting response of flowering time to climate change in Denmark | Natalie Iwanycki Ahlstrand | International Journal of Biometeorology | [10.1007/s00484-022-02238-w](https://doi.org/10.1007/s00484-022-02238-w) |
+| 2022 | Wildlife trade and the establishment of invasive alien species in Indonesia: management, policy, and regulation of the commercial sale of songbirds | Vincent Nijman | Biological Invasions | [10.1007/s10530-022-02831-5](https://doi.org/10.1007/s10530-022-02831-5) |
+| 2021 | Integrating Natural Resources Education and Citizen Science Communication through the Use of Unmanned Aerial Systems (Drones) | David Kulhavy | International Journal of Higher Education | [10.5430/ijhe.v11n2p143](https://doi.org/10.5430/ijhe.v11n2p143) |
+| 2021 | Cavity occupancy by wild honey bees: need for evidence of ecological impacts | Manu E. Saunders | Frontiers in Ecology and the Environment | [10.1002/fee.2347](https://doi.org/10.1002/fee.2347) |
+| 2021 | Vespa orientalis, a new alien species in Romania | Mihai Zachi | Travaux du Muséum National d’Histoire Naturelle “Grigore Antipa” | [10.3897/travaux.64.e61954](https://doi.org/10.3897/travaux.64.e61954) |
+| 2021 | Elm zigzag sawfly,<i>Aproceros leucopoda</i>(Hymenoptera: Argidae), recorded for the first time in North America through community science | Véronique Martel | The Canadian Entomologist | [10.4039/tce.2021.44](https://doi.org/10.4039/tce.2021.44) |
+
+## Materials Project
+
+27 papers.
+
+| Year | Title | First author | Venue | DOI |
+|---:|---|---|---|---|
+| 2025 | A generative model for inorganic materials design | Claudio Zeni | Nature | [10.1038/s41586-025-08628-5](https://doi.org/10.1038/s41586-025-08628-5) |
+| 2025 | Transformer-generated atomic embeddings to enhance prediction accuracy of crystal properties with machine learning | Luozhijie Jin | Nature Communications | [10.1038/s41467-025-56481-x](https://doi.org/10.1038/s41467-025-56481-x) |
+| 2024 | Learning from machine learning: the case of band-gap directness in semiconductors | Elton Ogoshi | Discover Materials | [10.1007/s43939-024-00073-x](https://doi.org/10.1007/s43939-024-00073-x) |
+| 2024 | Crystal net catalog of model flat band materials | Paul M. Neves | npj Computational Materials | [10.1038/s41524-024-01220-x](https://doi.org/10.1038/s41524-024-01220-x) |
+| 2024 | Machine Learning-Driven Density Prediction for Nanomaterials | Shams Ansaf | Wasit Journal of Pure sciences | [10.31185/wjps.538](https://doi.org/10.31185/wjps.538) |
+| 2024 | An interpretable formula for lattice thermal conductivity of crystals | Xiaoying Wang | Materials Today Physics | [10.1016/j.mtphys.2024.101549](https://doi.org/10.1016/j.mtphys.2024.101549) |
+| 2024 | Dielectric tensor prediction for inorganic materials using latent information from preferred potential | Zetian Mao | npj Computational Materials | [10.1038/s41524-024-01450-z](https://doi.org/10.1038/s41524-024-01450-z) |
+| 2023 | CHGNet as a pretrained universal neural network potential for charge-informed atomistic modelling | Bowen Deng | Nature Machine Intelligence | [10.1038/s42256-023-00716-3](https://doi.org/10.1038/s42256-023-00716-3) |
+| 2023 | Thermoelectric Prediction from Material Descriptors Using Machine Learning Technique | Pakawat Sungphueng | Current Applied Science and Technology | [10.55003/cast.2023.06.23.014](https://doi.org/10.55003/cast.2023.06.23.014) |
+| 2023 | Metal hydride composition-derived parameters as machine learning features for material design and H2 storage | Sean Nations | Journal of Energy Storage | [10.1016/j.est.2023.107980](https://doi.org/10.1016/j.est.2023.107980) |
+| 2023 | Structural and electronic properties of Ta2O5 with one formula unit | Yangwu Tong | Computational Materials Science | [10.1016/j.commatsci.2023.112482](https://doi.org/10.1016/j.commatsci.2023.112482) |
+| 2022 | Determination of Gibbs Free Energy in the Compound Formation of Li-P and Li-Fe-O by Pymatgen | Anis Yuniati | Kaunia Integration and Interconnection Islam and Science | [10.14421/kaunia.3554](https://doi.org/10.14421/kaunia.3554) |
+| 2022 | Screening of bimetallic electrocatalysts for water purification with machine learning | Richard Tran | The Journal of Chemical Physics | [10.1063/5.0092948](https://doi.org/10.1063/5.0092948) |
+| 2021 | Machine Learning-Aided Materials Design Platform for Predicting the Mechanical Properties of Na-Ion Solid-State Electrolytes | Junho Jo | ACS Applied Energy Materials | [10.1021/acsaem.1c01223](https://doi.org/10.1021/acsaem.1c01223) |
+| 2021 | Machine Learning Assisted Prediction of Cathode Materials for Zn‐Ion Batteries | Linming Zhou | Advanced Theory and Simulations | [10.1002/adts.202100196](https://doi.org/10.1002/adts.202100196) |
+| 2021 | Discovery of novel Li SSE and anode coatings using interpretable machine learning and high-throughput multi-property screening | Shreyas Honrao | Scientific Reports | [10.1038/s41598-021-94275-5](https://doi.org/10.1038/s41598-021-94275-5) |
+| 2020 | Origin of Disorder Tolerance in Piezoelectric Materials and Design of Polar Systems | Handong Ling | Chemistry of Materials | [10.1021/acs.chemmater.9b04614](https://doi.org/10.1021/acs.chemmater.9b04614) |
+| 2020 | Acid-Stable Oxides for Oxygen Electrocatalysis | Zhenbin Wang | ACS Energy Letters | [10.1021/acsenergylett.0c01625](https://doi.org/10.1021/acsenergylett.0c01625) |
+| 2019 | Functional Role of Fe-Doping in Co-Based Perovskite Oxide Catalysts for Oxygen Evolution Reaction | Bae‐Jung Kim | Journal of the American Chemical Society | [10.1021/jacs.8b12101](https://doi.org/10.1021/jacs.8b12101) |
+| 2019 | Machine Learning the Voltage of Electrode Materials in Metal-Ion Batteries | Rajendra P. Joshi | ACS Applied Materials & Interfaces | [10.1021/acsami.9b04933](https://doi.org/10.1021/acsami.9b04933) |
+| 2018 | Physical descriptor for the Gibbs energy of inorganic crystalline solids and temperature-dependent materials chemistry | Christopher J. Bartel | Nature Communications | [10.1038/s41467-018-06682-4](https://doi.org/10.1038/s41467-018-06682-4) |
+| 2018 | The role of decomposition reactions in assessing first-principles predictions of solid stability | Christopher J. Bartel | npj Computational Materials | [10.1038/s41524-018-0143-2](https://doi.org/10.1038/s41524-018-0143-2) |
+| 2018 | PyCDT: A Python toolkit for modeling point defects in semiconductors and insulators | Danny Broberg | Computer Physics Communications | [10.1016/j.cpc.2018.01.004](https://doi.org/10.1016/j.cpc.2018.01.004) |
+| 2018 | Advanced sulfide solid electrolyte by core-shell structural design | Fan Wu | Nature Communications | [10.1038/s41467-018-06123-2](https://doi.org/10.1038/s41467-018-06123-2) |
+| 2018 | Matminer: An open source toolkit for materials data mining | Logan Ward | Computational Materials Science | [10.1016/j.commatsci.2018.05.018](https://doi.org/10.1016/j.commatsci.2018.05.018) |
+| 2018 | Deep neural networks for accurate predictions of crystal stability | Weike Ye | Nature Communications | [10.1038/s41467-018-06322-x](https://doi.org/10.1038/s41467-018-06322-x) |
+| 2018 | Identifying an efficient, thermally robust inorganic phosphor host via machine learning | Ya Zhuo | Nature Communications | [10.1038/s41467-018-06625-z](https://doi.org/10.1038/s41467-018-06625-z) |
+
+## NatureServe Explorer
+
+2 papers and 1 report.
+
+| Year | Title | First author | Venue | DOI |
+|---:|---|---|---|---|
+| 2026 | Data deficiency, taxonomic bias, and economic interests curtail insect and arachnid conservation in the United States | Wes Walsh | Proceedings of the National Academy of Sciences of the United States of America | [10.1073/pnas.2522779123](https://doi.org/10.1073/pnas.2522779123) |
+| 2025 | Elevated extinction risk in over one-fifth of native North American pollinators | Tara Cornelisse | Proceedings of the National Academy of Sciences of the United States of America | [10.1073/pnas.2418742122](https://doi.org/10.1073/pnas.2418742122) |
+| 2023 | Biodiversity in Focus: United States Edition | NatureServe | NatureServe report (Arlington, VA) | [www.natureserve.org/bif](https://www.natureserve.org/bif) |
+
+## NEON
 
 23 papers.
 
@@ -116,7 +268,96 @@ behind SciDataBench-Onboard. The same lists are in `data/*/papers.csv`.
 | 2021 | Evergreen Abundance Drives Ground Beetle Diversity And Density In Eastern Temperate Forests | Janey R. Lienau | Research Square | [10.21203/rs.3.rs-1132825/v1](https://doi.org/10.21203/rs.3.rs-1132825/v1) |
 | 2019 | Adlafia neoniana (Naviculaceae), a new diatom species from forest streams in Puerto Rico | Ionel Ciugulea | Plant Ecology and Evolution | [10.5091/plecevo.2019.1616](https://doi.org/10.5091/plecevo.2019.1616) |
 
-### USGS Water Data
+## NOAA GHCN
+
+25 papers.
+
+| Year | Title | First author | Venue | DOI |
+|---:|---|---|---|---|
+| 2024 | Exploring the impact of the recent global warming on extreme weather events in Central Asia using the counterfactual climate data ATTRICI v1.1 | Bijan Fallah | Climatic Change | [10.1007/s10584-024-03743-0](https://doi.org/10.1007/s10584-024-03743-0) |
+| 2024 | Climate Change Trend Using Descriptive Time Series Technique in Machine Learning: A Case of Jimma Zone, Southwestern Ethiopia | Wendafiraw Abdisa Gemmechis | International Journal of Environmental Monitoring and Analysis | [10.11648/j.ijema.20241203.12](https://doi.org/10.11648/j.ijema.20241203.12) |
+| 2023 | Exact Gaussian processes for massive datasets via non-stationary sparsity-discovering kernels | Marcus M. Noack | Scientific Reports | [10.1038/s41598-023-30062-8](https://doi.org/10.1038/s41598-023-30062-8) |
+| 2023 | Increased impact of heat domes on 2021-like heat extremes in North America under global warming | Xing Zhang | Nature Communications | [10.1038/s41467-023-37309-y](https://doi.org/10.1038/s41467-023-37309-y) |
+| 2022 | Robust bias-correction of precipitation extremes using a novel hybrid empirical quantile-mapping method | Maike Holthuijzen | Theoretical and Applied Climatology | [10.1007/s00704-022-04035-2](https://doi.org/10.1007/s00704-022-04035-2) |
+| 2022 | Trends in Quality Controlled Precipitation Indicators in the United States Midwest and Great Lakes Region | William Baule | Frontiers in Water | [10.3389/frwa.2022.817342](https://doi.org/10.3389/frwa.2022.817342) |
+| 2022 | Near-term regional climate change in East Africa | Yeon‐Woo Choi | Climate Dynamics | [10.1007/s00382-022-06591-9](https://doi.org/10.1007/s00382-022-06591-9) |
+| 2022 | Drought assessment has been outpaced by climate change: empirical arguments for a paradigm shift | Zachary Hoylman | Nature Communications | [10.1038/s41467-022-30316-5](https://doi.org/10.1038/s41467-022-30316-5) |
+| 2021 | Evaluation of precipitation indices in suites of dynamically and statistically downscaled regional climate models over Florida | Abhishekh Srivastava | Climate Dynamics | [10.1007/s00382-021-05980-w](https://doi.org/10.1007/s00382-021-05980-w) |
+| 2021 | Machine learning reveals complex effects of climatic means and weather extremes on wheat yields during different plant developmental stages | Florian Schierhorn | Climatic Change | [10.1007/s10584-021-03272-0](https://doi.org/10.1007/s10584-021-03272-0) |
+| 2021 | Penultimate deglaciation Asian monsoon response to North Atlantic circulation collapse | Jasper A. Wassenburg | Nature Geoscience | [10.1038/s41561-021-00851-9](https://doi.org/10.1038/s41561-021-00851-9) |
+| 2021 | Four distinct Northeast US heat wave circulation patterns and associated mechanisms, trends, and electric usage | Laurie Agel | npj Climate and Atmospheric Science | [10.1038/s41612-021-00186-7](https://doi.org/10.1038/s41612-021-00186-7) |
+| 2021 | Understanding model diversity in future precipitation projections for South America | Øivind Hodnebrog | Climate Dynamics | [10.1007/s00382-021-05964-w](https://doi.org/10.1007/s00382-021-05964-w) |
+| 2020 | The effects of urban development and current green infrastructure policy on future climate change resilience | Charlotte Shade | Ecology and Society | [10.5751/es-12076-250437](https://doi.org/10.5751/es-12076-250437) |
+| 2020 | Living with floating vegetation invasions | Fritz Kleinschroth | AMBIO | [10.1007/s13280-020-01360-6](https://doi.org/10.1007/s13280-020-01360-6) |
+| 2020 | COVID-19, staying at home, and domestic violence | Linchi Hsu | Review of Economics of the Household | [10.1007/s11150-020-09526-7](https://doi.org/10.1007/s11150-020-09526-7) |
+| 2019 | European maize landraces made accessible for plant breeding and genome-based studies | Armin C. Hölker | Theoretical and Applied Genetics | [10.1007/s00122-019-03428-8](https://doi.org/10.1007/s00122-019-03428-8) |
+| 2019 | Maximizing ENSO as a source of western US hydroclimate predictability | Christina M. Patricola | Climate Dynamics | [10.1007/s00382-019-05004-8](https://doi.org/10.1007/s00382-019-05004-8) |
+| 2019 | A probabilistic gridded product for daily precipitation extremes over the United States | Mark D. Risser | Climate Dynamics | [10.1007/s00382-019-04636-0](https://doi.org/10.1007/s00382-019-04636-0) |
+| 2019 | Evaluation of variability among different precipitation products in the Northern Great Plains | Xiaoyong Xu | Journal of Hydrology Regional Studies | [10.1016/j.ejrh.2019.100608](https://doi.org/10.1016/j.ejrh.2019.100608) |
+| 2018 | Superstatistical distribution of daily precipitation extremes: A worldwide assessment | Carlo De Michele | Scientific Reports | [10.1038/s41598-018-31838-z](https://doi.org/10.1038/s41598-018-31838-z) |
+| 2018 | Rainfall variability over Malawi during the late 19th century | David J. Nash | International Journal of Climatology | [10.1002/joc.5396](https://doi.org/10.1002/joc.5396) |
+| 2018 | Climate and the Global Famine of 1876–78 | Deepti Singh | Journal of Climate | [10.1175/jcli-d-18-0159.1](https://doi.org/10.1175/jcli-d-18-0159.1) |
+| 2018 | Extreme heat in India and anthropogenic climate change | Geert Jan van Oldenborgh | Natural hazards and earth system sciences | [10.5194/nhess-18-365-2018](https://doi.org/10.5194/nhess-18-365-2018) |
+| 2018 | Convective suppression before and during the United States Northern Great Plains flash drought of 2017 | Tobias Gerken | Hydrology and earth system sciences | [10.5194/hess-22-4155-2018](https://doi.org/10.5194/hess-22-4155-2018) |
+
+## OBIS
+
+13 papers.
+
+| Year | Title | First author | Venue | DOI |
+|---:|---|---|---|---|
+| 2025 | Climate-driven shifts in marine habitat explain recent declines of Japanese Chum salmon | Irene D. Alabia | Scientific Reports | [10.1038/s41598-025-26397-z](https://doi.org/10.1038/s41598-025-26397-z) |
+| 2025 | Assessment of future habitat suitability and ecological vulnerability of Collichthys at population and species level | Kaiyu Liu | BMC Ecology and Evolution | [10.1186/s12862-024-02339-7](https://doi.org/10.1186/s12862-024-02339-7) |
+| 2024 | A transoceanic journey: <i>Melanochlamys diomedea</i>'s first report in the North Atlantic | Laure de Montety | Journal of the Marine Biological Association of the United Kingdom | [10.1017/s002531542400047x](https://doi.org/10.1017/s002531542400047x) |
+| 2024 | Incorporating physiological knowledge into correlative species distribution models minimizes bias introduced by the choice of calibration area | Zhixin Zhang | Marine Life Science & Technology | [10.1007/s42995-024-00226-0](https://doi.org/10.1007/s42995-024-00226-0) |
+| 2023 | Concise review of the red macroalga dulse, Palmaria palmata (L.) Weber &amp; Mohr | Pierrick Stévant | Journal of Applied Phycology | [10.1007/s10811-022-02899-5](https://doi.org/10.1007/s10811-022-02899-5) |
+| 2023 | Modeling present and future distribution of plankton populations in a coastal upwelling zone: the copepod Calanus chilensis as a study case | Reinaldo Rivera | Scientific Reports | [10.1038/s41598-023-29541-9](https://doi.org/10.1038/s41598-023-29541-9) |
+| 2023 | The crown-of-thorns seastar species complex: knowledge on the biology and ecology of five corallivorous Acanthaster species | Sven Uthicke | Marine Biology | [10.1007/s00227-023-04355-5](https://doi.org/10.1007/s00227-023-04355-5) |
+| 2022 | Biodiversity and distribution of corals in Chile | Anna Maria Addamo | Marine Biodiversity | [10.1007/s12526-022-01271-7](https://doi.org/10.1007/s12526-022-01271-7) |
+| 2022 | First records of two large pelagic fishes in the Red Sea: wahoo (<i>Acanthocybium solandri</i>) and striped marlin (<i>Kajikia audax</i>) | Collin T. Williams | Journal of the Marine Biological Association of the United Kingdom | [10.1017/s0025315422000820](https://doi.org/10.1017/s0025315422000820) |
+| 2022 | The distribution of manta rays in the western North Atlantic Ocean off the eastern United States | Nicholas A. Farmer | Scientific Reports | [10.1038/s41598-022-10482-8](https://doi.org/10.1038/s41598-022-10482-8) |
+| 2021 | Occurrence and diet analysis of sea turtles in Korean shore | Ji‐Hee Kim | Journal of Ecology and Environment | [10.1186/s41610-021-00206-w](https://doi.org/10.1186/s41610-021-00206-w) |
+| 2021 | Environmental matching reveals non-uniform range-shift patterns in benthic marine Crustacea | Marianna V. P. Simões | Climatic Change | [10.1007/s10584-021-03240-8](https://doi.org/10.1007/s10584-021-03240-8) |
+| 2021 | Diversity of Deep-Sea Scale-Worms (Annelida, Polynoidae) in the Clarion-Clipperton Fracture Zone | Paulo Bonifácio | Frontiers in Marine Science | [10.3389/fmars.2021.656899](https://doi.org/10.3389/fmars.2021.656899) |
+
+## PANGAEA
+
+16 papers.
+
+| Year | Title | First author | Venue | DOI |
+|---:|---|---|---|---|
+| 2026 | ENSO advances spring phenology of temperate deciduous shrubs more than trees in Southeastern Wisconsin, USA | Alison Donnelly | Annals of Forest Science | [10.1186/s13595-026-01325-x](https://doi.org/10.1186/s13595-026-01325-x) |
+| 2026 | Estimating particulate organic matter flux from in-situ optics: A framework for correcting for suspended particles and incorporating depth-dependent degradation | Nasrollah Moradi | Biogeosciences | [10.5194/bg-23-2179-2026](https://doi.org/10.5194/bg-23-2179-2026) |
+| 2024 | SMOS-derived Antarctic thin sea ice thickness: data description and validation in the Weddell Sea | Lars Kaleschke | Earth system science data | [10.5194/essd-16-3149-2024](https://doi.org/10.5194/essd-16-3149-2024) |
+| 2023 | The Antarctic Ice Core Chronology 2023 (AICC2023) chronological framework and associated timescale for the European Project for Ice Coring in Antarctica (EPICA) Dome C ice core | Marie Bouchet | Climate of the past | [10.5194/cp-19-2257-2023](https://doi.org/10.5194/cp-19-2257-2023) |
+| 2023 | Long-term trends of pH and inorganic carbon in the Eastern North Atlantic: the ESTOC site | Melchor González‐Dávila | Frontiers in Marine Science | [10.3389/fmars.2023.1236214](https://doi.org/10.3389/fmars.2023.1236214) |
+| 2023 | Fluctuating sea-level and reversing Monsoon winds drive Holocene lagoon infill in Southeast Asia | Yannis Kappelmann | Scientific Reports | [10.1038/s41598-023-31976-z](https://doi.org/10.1038/s41598-023-31976-z) |
+| 2023 | A new sea ice concentration product in the polar regions derived from the FengYun-3 MWRI sensors | Ying Chen | Earth system science data | [10.5194/essd-15-3223-2023](https://doi.org/10.5194/essd-15-3223-2023) |
+| 2022 | Carbon dioxide sink in the Arctic Ocean from cross-shelf transport of dense Barents Sea water | Andreas Rogge | Nature Geoscience | [10.1038/s41561-022-01069-z](https://doi.org/10.1038/s41561-022-01069-z) |
+| 2022 | Case study of a moisture intrusion over the Arctic with the ICOsahedral Non-hydrostatic (ICON) model: resolution dependence of its representation | Hélène Bresson | Atmospheric chemistry and physics | [10.5194/acp-22-173-2022](https://doi.org/10.5194/acp-22-173-2022) |
+| 2021 | Dynamic Species Distribution Models in the Marine Realm: Predicting Year-Round Habitat Suitability of Baleen Whales in the Southern Ocean | Ahmed El‐Gabbas | Frontiers in Marine Science | [10.3389/fmars.2021.802276](https://doi.org/10.3389/fmars.2021.802276) |
+| 2020 | Impacts of an Eruption on Cold-Seep Microbial and Faunal Dynamics at a Mud Volcano | F Girard | Frontiers in Marine Science | [10.3389/fmars.2020.00241](https://doi.org/10.3389/fmars.2020.00241) |
+| 2020 | Variability in Benthic Ecosystem Functioning in Arctic Shelf and Deep-Sea Sediments: Assessments by Benthic Oxygen Uptake Rates and Environmental Drivers | Joshua Kiesel | Frontiers in Marine Science | [10.3389/fmars.2020.00426](https://doi.org/10.3389/fmars.2020.00426) |
+| 2019 | Application of Sentinel-2 MSI in Arctic Research: Evaluating the Performance of Atmospheric Correction Approaches Over Arctic Sea Ice | Marcel König | Frontiers in Earth Science | [10.3389/feart.2019.00022](https://doi.org/10.3389/feart.2019.00022) |
+| 2019 | Depth habitat of the planktonic foraminifera <i>Neogloboquadrina pachyderma</i> in the northern high latitudes explained by sea-ice and chlorophyll concentrations | Mattia Greco | Biogeosciences | [10.5194/bg-16-3425-2019](https://doi.org/10.5194/bg-16-3425-2019) |
+| 2018 | The number of past and future regenerations of iron in the oceanand its intrinsic fertilization efficiency | Benoît Pasquier | Biogeosciences | [10.5194/bg-15-7177-2018](https://doi.org/10.5194/bg-15-7177-2018) |
+| 2018 | Change in the North Atlantic circulation associated with the mid-Pleistocene transition | Gloria M. Martin-Garcia | Climate of the past | [10.5194/cp-14-1639-2018](https://doi.org/10.5194/cp-14-1639-2018) |
+
+## USGS Earthquake Catalog
+
+7 papers.
+
+| Year | Title | First author | Venue | DOI |
+|---:|---|---|---|---|
+| 2026 | Ground motion characteristics of the 2022 Mw 5.9 Keng Tung earthquake in the northern Sunda Block | Ei Mhone Nathar Myo | Earth Planets and Space | [10.1186/s40623-026-02506-8](https://doi.org/10.1186/s40623-026-02506-8) |
+| 2026 | Re-evaluation of the interseismic slip deficit rates along the Kamchatka subduction zone | Fumiaki Tomita | Earth Planets and Space | [10.1186/s40623-026-02378-y](https://doi.org/10.1186/s40623-026-02378-y) |
+| 2026 | Co-seismic Landslide Susceptibility Assessment Using a Modified Newmark Model: A Case Study of the 2016 Mw 6.7 Imphal Earthquake | Upendra Bhatt | Indian Journal of Science and Technology | [10.17485/ijst/v19i13.462](https://doi.org/10.17485/ijst/v19i13.462) |
+| 2025 | The basement fault suggestion for the 6th February 2023 Maraş earthquake based on geodetic interseismic displacements | Şenol Hakan Kutoğlu | Natural Hazards | [10.1007/s11069-025-07388-9](https://doi.org/10.1007/s11069-025-07388-9) |
+| 2023 | Sensor orientation of the TMD seismic network (Thailand) from P-wave particle motions | Patinya Pornsopin | Geoscience Letters | [10.1186/s40562-023-00278-7](https://doi.org/10.1186/s40562-023-00278-7) |
+| 2021 | Landslide detection and susceptibility mapping using geological and remote sensing data: A case study of Azad Kashmir, NW Sub-Himalayas | Muhammad Zeeshan | Acta Geodynamica et Geomaterialia | [10.13168/agg.2021.0002](https://doi.org/10.13168/agg.2021.0002) |
+| 2018 | Constraining the Source of the Mw 8.1 Chiapas, Mexico Earthquake of 8 September 2017 Using Teleseismic and Tsunami Observations | Mohammad Heidarzadeh | Pure and Applied Geophysics | [10.1007/s00024-018-1837-6](https://doi.org/10.1007/s00024-018-1837-6) |
+
+## USGS Water Data
 
 160 papers.
 
@@ -283,279 +524,7 @@ behind SciDataBench-Onboard. The same lists are in `data/*/papers.csv`.
 | 1996 | Water-quality and ground-water-level data, Bernalillo County, central New Mexico, 1995 | Dale R. Rankin | Antarctica A Keystone in a Changing World | [10.3133/ofr96578](https://doi.org/10.3133/ofr96578) |
 | 1996 | Estimation of ground-water discharge to streams in the central Savannah River basin of Georgia and South Carolina | J. Brian Atkins | — | [10.3133/wri964179](https://doi.org/10.3133/wri964179) |
 
-## SciDataBench-Onboard
-
-### American Community Survey
-
-22 papers.
-
-| Year | Title | First author | Venue | DOI |
-|---:|---|---|---|---|
-| 2023 | Association between passively collected walking and bicycling data and purposefully collected active commuting survey data—United States, 2019 | Graycie W. Soto | Health & Place | [10.1016/j.healthplace.2023.103002](https://doi.org/10.1016/j.healthplace.2023.103002) |
-| 2023 | Boil water alerts and their impact on the unexcused absence rate in public schools in Jackson, Mississippi | Myungjin Kim | Nature Water | [10.1038/s44221-023-00062-z](https://doi.org/10.1038/s44221-023-00062-z) |
-| 2023 | American Community Survey (ACS) Data Uncertainty and the Analysis of Segregation Dynamics | Ran Wei | Population Research and Policy Review | [10.1007/s11113-023-09754-6](https://doi.org/10.1007/s11113-023-09754-6) |
-| 2022 | Commute distance and jobs-housing fit | Evelyn Blumenberg | Transportation | [10.1007/s11116-022-10264-1](https://doi.org/10.1007/s11116-022-10264-1) |
-| 2022 | A Method for Measuring Coupled Individual and Social Vulnerability to Environmental Hazards | Joe Tuccillo | Annals of the American Association of Geographers | [10.1080/24694452.2021.1989283](https://doi.org/10.1080/24694452.2021.1989283) |
-| 2022 | Neighborhood Racial and Economic Privilege and Timing of Pubertal Onset in Girls | Julia Acker | Journal of Adolescent Health | [10.1016/j.jadohealth.2022.10.013](https://doi.org/10.1016/j.jadohealth.2022.10.013) |
-| 2022 | Structural racism is associated with adverse postnatal outcomes among Black preterm infants | Kayla L. Karvonen | Pediatric Research | [10.1038/s41390-022-02445-6](https://doi.org/10.1038/s41390-022-02445-6) |
-| 2022 | Neighborhood segregation and cognitive change: Multi‐Ethnic Study of Atherosclerosis | Lilah M. Besser | Alzheimer s & Dementia | [10.1002/alz.12705](https://doi.org/10.1002/alz.12705) |
-| 2022 | Socioeconomic biases in urban mixing patterns of US metropolitan areas | Rafiazka Millanida Hilman | EPJ Data Science | [10.1140/epjds/s13688-022-00341-x](https://doi.org/10.1140/epjds/s13688-022-00341-x) |
-| 2021 | The Impact of Socioeconomic Status on the Clinical Outcomes of COVID-19; a Retrospective Cohort Study | C. C. Little | Journal of Community Health | [10.1007/s10900-020-00944-3](https://doi.org/10.1007/s10900-020-00944-3) |
-| 2021 | Impact of Race and Socioeconomic Status on Outcomes in Patients Hospitalized with COVID-19 | Daniel Quan | Journal of General Internal Medicine | [10.1007/s11606-020-06527-1](https://doi.org/10.1007/s11606-020-06527-1) |
-| 2021 | Geographic disparities in violent crime during the COVID-19 lockdown in Miami-Dade County, Florida, 2018–2020 | Imelda K. Moise | Journal of Experimental Criminology | [10.1007/s11292-021-09474-x](https://doi.org/10.1007/s11292-021-09474-x) |
-| 2021 | Small area estimation of socioeconomic indicators for sampled and unsampled domains | Jan Pablo Burgard | AStA Advances in Statistical Analysis | [10.1007/s10182-021-00426-4](https://doi.org/10.1007/s10182-021-00426-4) |
-| 2021 | Neighborhood Poverty and Incident Heart Failure: an Analysis of Electronic Health Records from 2005 to 2018 | Leah Rethy | Journal of General Internal Medicine | [10.1007/s11606-021-06785-7](https://doi.org/10.1007/s11606-021-06785-7) |
-| 2021 | Multi-Level Socioenvironmental Contributors to Childhood Asthma in New York City: a Cluster Analysis | Sana Khan | Journal of Urban Health | [10.1007/s11524-021-00582-7](https://doi.org/10.1007/s11524-021-00582-7) |
-| 2021 | Neighborhood characteristics associated with COVID-19 burden—the modifying effect of age | Xueying Zhang | Journal of Exposure Science & Environmental Epidemiology | [10.1038/s41370-021-00329-1](https://doi.org/10.1038/s41370-021-00329-1) |
-| 2021 | The relationship between air pollutants and maternal socioeconomic factors on preterm birth in California urban counties | Zesemayat K. Mekonnen | Journal of Exposure Science & Environmental Epidemiology | [10.1038/s41370-021-00323-7](https://doi.org/10.1038/s41370-021-00323-7) |
-| 2020 | Association Between State-Level Income Inequality and COVID-19 Cases and Mortality in the USA | Carlos Irwin A. Oronce | Journal of General Internal Medicine | [10.1007/s11606-020-05971-3](https://doi.org/10.1007/s11606-020-05971-3) |
-| 2020 | Addressing Food Insecurity through a Health Equity Lens: a Case Study of Large Urban School Districts during the COVID-19 Pandemic | Gabriella M. McLoughlin | Journal of Urban Health | [10.1007/s11524-020-00476-0](https://doi.org/10.1007/s11524-020-00476-0) |
-| 2020 | Rental Housing Spot Markets: How Online Information Exchanges Can Supplement Transacted-Rents Data | Geoff Boeing | Journal of Planning Education and Research | [10.1177/0739456x20904435](https://doi.org/10.1177/0739456x20904435) |
-| 2020 | Who’s ditching the bus? | Simon Berrebi | Transportation Research Part A Policy and Practice | [10.1016/j.tra.2020.02.016](https://doi.org/10.1016/j.tra.2020.02.016) |
-| 2019 | Disparities in rooftop photovoltaics deployment in the United States by race and ethnicity | Deborah A. Sunter | Nature Sustainability | [10.1038/s41893-018-0204-z](https://doi.org/10.1038/s41893-018-0204-z) |
-
-### Argo
-
-15 papers.
-
-| Year | Title | First author | Venue | DOI |
-|---:|---|---|---|---|
-| 2026 | BGC-Argo float reveals shifts in nitrogen-carbon cycling in an oxygen-deficient zone | Mariana B. Bif | Communications Earth & Environment | [10.1038/s43247-026-03410-5](https://doi.org/10.1038/s43247-026-03410-5) |
-| 2025 | Marine heatwaves are shaping the vertical structure of phytoplankton in the global ocean | Xueying Ma | Communications Earth & Environment | [10.1038/s43247-025-02718-y](https://doi.org/10.1038/s43247-025-02718-y) |
-| 2024 | Efficient biological carbon export to the mesopelagic ocean induced by submesoscale fronts | Mingxian Guo | Nature Communications | [10.1038/s41467-024-44846-7](https://doi.org/10.1038/s41467-024-44846-7) |
-| 2022 | Glider observations of thermohaline staircases in the tropical North Atlantic using an automated classifier | Callum Rollo | Geoscientific instrumentation, methods and data systems | [10.5194/gi-11-359-2022](https://doi.org/10.5194/gi-11-359-2022) |
-| 2022 | Process-Oriented Estimation of Chlorophyll-a Vertical Profile in the Mediterranean Sea Using MODIS and Oceanographic Float Products | Xiaojuan Li | Frontiers in Marine Science | [10.3389/fmars.2022.933680](https://doi.org/10.3389/fmars.2022.933680) |
-| 2021 | Double-diffusive mixing makes a small contribution to the global ocean circulation | Carine G. van der Boog | Communications Earth & Environment | [10.1038/s43247-021-00113-x](https://doi.org/10.1038/s43247-021-00113-x) |
-| 2021 | 2019‒2020 Australian bushfire air particulate pollution and impact on the South Pacific Ocean | Mengyu Li | Scientific Reports | [10.1038/s41598-021-91547-y](https://doi.org/10.1038/s41598-021-91547-y) |
-| 2020 | Percampuran Turbulen Di Tenggara Samudera Hindia Saat Siklon Tropis Marcus Menggunakan Data ARGO Float | Muhammad Hafidz Ibnu Khaldun | Journal of Marine and Aquatic Sciences | [10.24843/jmas.2020.v06.i02.p17](https://doi.org/10.24843/jmas.2020.v06.i02.p17) |
-| 2020 | Remote assessment of the fate of phytoplankton in the Southern Ocean sea-ice zone | Sébastien Moreau | Nature Communications | [10.1038/s41467-020-16931-0](https://doi.org/10.1038/s41467-020-16931-0) |
-| 2019 | On the Steadiness and Instability of the Intermediate Western Boundary Current between 24° and 18°S | Dante C. Napolitano | Journal of Physical Oceanography | [10.1175/jpo-d-19-0011.1](https://doi.org/10.1175/jpo-d-19-0011.1) |
-| 2018 | Iron from a submarine source impacts the productive layer of the Western Tropical South Pacific (WTSP) | Cécile Guieu | Scientific Reports | [10.1038/s41598-018-27407-z](https://doi.org/10.1038/s41598-018-27407-z) |
-| 2018 | Continuous Flow of Upper Labrador Sea Water around Cape Hatteras | Magdalena Andres | Scientific Reports | [10.1038/s41598-018-22758-z](https://doi.org/10.1038/s41598-018-22758-z) |
-| 2018 | BoBBLE: Ocean–Atmosphere Interaction and Its Impact on the South Asian Monsoon | P. N. Vinayachandran | Bulletin of the American Meteorological Society | [10.1175/bams-d-16-0230.1](https://doi.org/10.1175/bams-d-16-0230.1) |
-| 2018 | Observed Warming of Sea Surface Temperature in Response to Tropical Cyclone Thane in the Bay of Bengal | Simi Mathew | Current Science | [10.18520/cs/v114/i07/1407-1413](https://doi.org/10.18520/cs/v114/i07/1407-1413) |
-| 2018 | Coastal upwelling events along the southern coast of Java during the 2008 positive Indian Ocean Dipole | Takanori Horii | Journal of Oceanography | [10.1007/s10872-018-0475-z](https://doi.org/10.1007/s10872-018-0475-z) |
-
-### CMIP6
-
-29 papers.
-
-| Year | Title | First author | Venue | DOI |
-|---:|---|---|---|---|
-| 2024 | Hydrological Projections under CMIP5 and CMIP6: Sources and Magnitudes of Uncertainty | Yi Wu | Bulletin of the American Meteorological Society | [10.1175/bams-d-23-0104.1](https://doi.org/10.1175/bams-d-23-0104.1) |
-| 2023 | Observationally-constrained projections of an ice-free Arctic even under a low emission scenario | Yeon‐Hee Kim | Nature Communications | [10.1038/s41467-023-38511-8](https://doi.org/10.1038/s41467-023-38511-8) |
-| 2023 | CMIP6 precipitation and temperature projections for Chile | Álvaro Salazar | Climate Dynamics | [10.1007/s00382-023-07034-9](https://doi.org/10.1007/s00382-023-07034-9) |
-| 2022 | Evidence of localised Amazon rainforest dieback in CMIP6 models | Isobel Parry | Earth System Dynamics | [10.5194/esd-13-1667-2022](https://doi.org/10.5194/esd-13-1667-2022) |
-| 2022 | Land transpiration-evaporation partitioning errors responsible for modeled summertime warm bias in the central United States | Jianzhi Dong | Nature Communications | [10.1038/s41467-021-27938-6](https://doi.org/10.1038/s41467-021-27938-6) |
-| 2022 | CMIP6 GCM ensemble members versus global surface temperatures | Nicola Scafetta | Climate Dynamics | [10.1007/s00382-022-06493-w](https://doi.org/10.1007/s00382-022-06493-w) |
-| 2022 | Advanced Testing of Low, Medium, and High ECS CMIP6 GCM Simulations Versus ERA5‐T2m | Nicola Scafetta | Geophysical Research Letters | [10.1029/2022gl097716](https://doi.org/10.1029/2022gl097716) |
-| 2022 | The Biophysical Impacts of Deforestation on Precipitation: Results from the CMIP6 Model Intercomparison | Xing Luo | Journal of Climate | [10.1175/jcli-d-21-0689.1](https://doi.org/10.1175/jcli-d-21-0689.1) |
-| 2022 | Change in Precipitation over the Tibetan Plateau Projected by Weighted CMIP6 Models | Yin Zhao | Advances in Atmospheric Sciences | [10.1007/s00376-022-1401-2](https://doi.org/10.1007/s00376-022-1401-2) |
-| 2022 | Constrained CMIP6 projections indicate less warming and a slower increase in water availability across Asia | Yuanfang Chai | Nature Communications | [10.1038/s41467-022-31782-7](https://doi.org/10.1038/s41467-022-31782-7) |
-| 2021 | Projected future daily characteristics of African precipitation based on global (CMIP5, CMIP6) and regional (CORDEX, CORDEX-CORE) climate models | Alessandro Dosio | Climate Dynamics | [10.1007/s00382-021-05859-w](https://doi.org/10.1007/s00382-021-05859-w) |
-| 2021 | Next-generation ensemble projections reveal higher climate risks for marine ecosystems | Derek P. Tittensor | Nature Climate Change | [10.1038/s41558-021-01173-9](https://doi.org/10.1038/s41558-021-01173-9) |
-| 2021 | Evidence of anthropogenic impacts on global drought frequency, duration, and intensity | Felicia Chiang | Nature Communications | [10.1038/s41467-021-22314-w](https://doi.org/10.1038/s41467-021-22314-w) |
-| 2021 | Uncertainty of ENSO-amplitude projections in CMIP5 and CMIP6 models | Goratz Beobide‐Arsuaga | Climate Dynamics | [10.1007/s00382-021-05673-4](https://doi.org/10.1007/s00382-021-05673-4) |
-| 2021 | Projected Changes in Temperature and Precipitation Over the United States, Central America, and the Caribbean in CMIP6 GCMs | Mansour Almazroui | Earth Systems and Environment | [10.1007/s41748-021-00199-5](https://doi.org/10.1007/s41748-021-00199-5) |
-| 2021 | Assessment of CMIP6 Performance and Projected Temperature and Precipitation Changes Over South America | Mansour Almazroui | Earth Systems and Environment | [10.1007/s41748-021-00233-6](https://doi.org/10.1007/s41748-021-00233-6) |
-| 2021 | New climate models reveal faster and larger increases in Arctic precipitation than previously projected | Michelle McCrystall | Nature Communications | [10.1038/s41467-021-27031-y](https://doi.org/10.1038/s41467-021-27031-y) |
-| 2021 | The Climatic Analysis of Summer Monsoon Extreme Precipitation Events over West Africa in CMIP6 Simulations | Nana Ama Browne Klutse | Earth Systems and Environment | [10.1007/s41748-021-00203-y](https://doi.org/10.1007/s41748-021-00203-y) |
-| 2020 | How will southern hemisphere subtropical anticyclones respond to global warming? Mechanisms and seasonality in CMIP5 and CMIP6 model projections | Abdullah Al Fahad | Climate Dynamics | [10.1007/s00382-020-05290-7](https://doi.org/10.1007/s00382-020-05290-7) |
-| 2020 | Progress in Simulating the Quasi‐Biennial Oscillation in CMIP Models | Jadwiga H. Richter | Journal of Geophysical Research Atmospheres | [10.1029/2019jd032362](https://doi.org/10.1029/2019jd032362) |
-| 2020 | Projections of Precipitation and Temperature over the South Asian Countries in CMIP6 | Mansour Almazroui | Earth Systems and Environment | [10.1007/s41748-020-00157-7](https://doi.org/10.1007/s41748-020-00157-7) |
-| 2020 | Projected Change in Temperature and Precipitation Over Africa from CMIP6 | Mansour Almazroui | Earth Systems and Environment | [10.1007/s41748-020-00161-x](https://doi.org/10.1007/s41748-020-00161-x) |
-| 2020 | Future Changes in Climate over the Arabian Peninsula based on CMIP6 Multimodel Simulations | Mansour Almazroui | Earth Systems and Environment | [10.1007/s41748-020-00183-5](https://doi.org/10.1007/s41748-020-00183-5) |
-| 2020 | The global energy balance as represented in CMIP6 climate models | Martin Wild | Climate Dynamics | [10.1007/s00382-020-05282-7](https://doi.org/10.1007/s00382-020-05282-7) |
-| 2020 | Model uncertainties in climate change impacts on Sahel precipitation in ensembles of CMIP5 and CMIP6 simulations | Paul‐Arthur Monerie | Climate Dynamics | [10.1007/s00382-020-05332-0](https://doi.org/10.1007/s00382-020-05332-0) |
-| 2020 | Tracking Improvement in Simulated Marine Biogeochemistry Between CMIP5 and CMIP6 | Roland Séférian | Current Climate Change Reports | [10.1007/s40641-020-00160-0](https://doi.org/10.1007/s40641-020-00160-0) |
-| 2020 | Indian Ocean Dipole in CMIP5 and CMIP6: characteristics, biases, and links to ENSO | Sebastian McKenna | Scientific Reports | [10.1038/s41598-020-68268-9](https://doi.org/10.1038/s41598-020-68268-9) |
-| 2020 | Greater Greenland Ice Sheet contribution to global sea level rise in CMIP6 | Stefan Hofer | Nature Communications | [10.1038/s41467-020-20011-8](https://doi.org/10.1038/s41467-020-20011-8) |
-| 2020 | CMIP6 Models Predict Significant 21st Century Decline of the Atlantic Meridional Overturning Circulation | Wilbert Weijer | Geophysical Research Letters | [10.1029/2019gl086075](https://doi.org/10.1029/2019gl086075) |
-
-### Ensembl
-
-30 papers.
-
-| Year | Title | First author | Venue | DOI |
-|---:|---|---|---|---|
-| 2024 | Genomics 2 Proteins portal: a resource and discovery tool for linking genetic screening outputs to protein sequences and structures | Seulki Kwon | Nature Methods | [10.1038/s41592-024-02409-0](https://doi.org/10.1038/s41592-024-02409-0) |
-| 2023 | High-density lipoprotein regulates angiogenesis by long non-coding RNA HDRACA | Zhi-Wei Mo | Signal Transduction and Targeted Therapy | [10.1038/s41392-023-01558-6](https://doi.org/10.1038/s41392-023-01558-6) |
-| 2022 | Domain Evolution of Vertebrate Blood Coagulation Cascade Proteins | Abdulbaki Çoban | Journal of Molecular Evolution | [10.1007/s00239-022-10071-3](https://doi.org/10.1007/s00239-022-10071-3) |
-| 2022 | MEX3A promotes the malignant progression of ovarian cancer by regulating intron retention in TIMELESS | Fangfang Li | Cell Death and Disease | [10.1038/s41419-022-05000-7](https://doi.org/10.1038/s41419-022-05000-7) |
-| 2022 | Pharmacogenomics deliberations of 2-deoxy-d-glucose in the treatment of COVID-19 disease: an in silico approach | Navya B. Prabhu | 3 Biotech | [10.1007/s13205-022-03363-4](https://doi.org/10.1007/s13205-022-03363-4) |
-| 2022 | Immunogenetic losses co-occurred with seahorse male pregnancy and mutation in tlx1 accompanied functional asplenia | Yali Liu | Nature Communications | [10.1038/s41467-022-35338-7](https://doi.org/10.1038/s41467-022-35338-7) |
-| 2021 | Conceptualization of functional single nucleotide polymorphisms of polycystic ovarian syndrome genes: an in silico approach | B. N. Balakrishna Prabhu | Journal of Endocrinological Investigation | [10.1007/s40618-021-01498-4](https://doi.org/10.1007/s40618-021-01498-4) |
-| 2021 | Unravelling similarities and differences in the role of circular and linear PVT1 in cancer and human disease | Debora Traversa | British Journal of Cancer | [10.1038/s41416-021-01584-7](https://doi.org/10.1038/s41416-021-01584-7) |
-| 2021 | FAM83A and FAM83A‑AS1 both play oncogenic roles in lung adenocarcinoma | Gaoming Wang | Oncology Letters | [10.3892/ol.2021.12558](https://doi.org/10.3892/ol.2021.12558) |
-| 2021 | Expression and Prognostic Value of MCM Family Genes in Osteosarcoma | Jian Zhou | Frontiers in Molecular Biosciences | [10.3389/fmolb.2021.668402](https://doi.org/10.3389/fmolb.2021.668402) |
-| 2021 | A chromosome-level genome of Astyanax mexicanus surface fish for comparing population-specific genetic differences contributing to trait evolution | Wesley C. Warren | Nature Communications | [10.1038/s41467-021-21733-z](https://doi.org/10.1038/s41467-021-21733-z) |
-| 2020 | SIRT7: an influence factor in healthy aging and the development of age-dependent myeloid stem-cell disorders | Alexander Kaiser | Leukemia | [10.1038/s41375-020-0803-3](https://doi.org/10.1038/s41375-020-0803-3) |
-| 2020 | Phenotype expansion of heterozygous FOXC1 pathogenic variants toward involvement of congenital anomalies of the kidneys and urinary tract (CAKUT) | Chen‐Han Wilfred Wu | Genetics in Medicine | [10.1038/s41436-020-0844-z](https://doi.org/10.1038/s41436-020-0844-z) |
-| 2020 | Associações entre polimorfismos genéticos da enzima álcool desidrogenase e o transtorno por uso de álcool | Jonas Michel Wolf | Clinical & Biomedical Research | [10.22491/2357-9730.97531](https://doi.org/10.22491/2357-9730.97531) |
-| 2020 | Evolutionary-driven C-MYC gene expression in mammalian fibroblasts | Marcelo Tigre Moura | Scientific Reports | [10.1038/s41598-020-67391-x](https://doi.org/10.1038/s41598-020-67391-x) |
-| 2020 | Zebrafish Larvae Carrying a Splice Variant Mutation in cacna1d: A New Model for Schizophrenia-Like Behaviours? | Nancy Saana Banono | Molecular Neurobiology | [10.1007/s12035-020-02160-5](https://doi.org/10.1007/s12035-020-02160-5) |
-| 2020 | CRISPR/Cas9-mediated knock-in of alligator cathelicidin gene in a non-coding region of channel catfish genome | Rhoda Mae C. Simora | Scientific Reports | [10.1038/s41598-020-79409-5](https://doi.org/10.1038/s41598-020-79409-5) |
-| 2019 | Bivariate genome-wide association analyses of the broad depression phenotype combined with major depressive disorder, bipolar disorder or schizophrenia reveal eight novel genetic loci for depression | Azmeraw T. Amare | Molecular Psychiatry | [10.1038/s41380-018-0336-6](https://doi.org/10.1038/s41380-018-0336-6) |
-| 2019 | The Austrian biodatabase for chronic myelomonocytic leukemia (ABCMML) | Klaus Geißler | Wiener klinische Wochenschrift | [10.1007/s00508-019-1526-1](https://doi.org/10.1007/s00508-019-1526-1) |
-| 2019 | Synchronous inhibition of mTOR and VEGF/NRP1 axis impedes tumor growth and metastasis in renal cancer | Krishnendu Pal | npj Precision Oncology | [10.1038/s41698-019-0105-2](https://doi.org/10.1038/s41698-019-0105-2) |
-| 2019 | SNRPB promotes the tumorigenic potential of NSCLC in part by regulating RAB26 | Nianli Liu | Cell Death and Disease | [10.1038/s41419-019-1929-y](https://doi.org/10.1038/s41419-019-1929-y) |
-| 2019 | E2F1 mediates the downregulation of POLD1 in replicative senescence | Shichao Gao | Cellular and Molecular Life Sciences | [10.1007/s00018-019-03070-z](https://doi.org/10.1007/s00018-019-03070-z) |
-| 2018 | Dual biomarkers long non-coding RNA GAS5 and microRNA-34a co-expression signature in common solid tumors | Eman A. Toraih | PLoS ONE | [10.1371/journal.pone.0198231](https://doi.org/10.1371/journal.pone.0198231) |
-| 2018 | A genome-wide association study in the Japanese population identifies the 12q24 locus for habitual coffee consumption: The J-MICC Study | Hiroko Nakagawa‐Senda | Scientific Reports | [10.1038/s41598-018-19914-w](https://doi.org/10.1038/s41598-018-19914-w) |
-| 2018 | Sixteen diverse laboratory mouse reference genomes define strain-specific haplotypes and novel functional loci | Jingtao Lilue | Nature Genetics | [10.1038/s41588-018-0223-8](https://doi.org/10.1038/s41588-018-0223-8) |
-| 2018 | Aminode: Identification of Evolutionary Constraints in the Human Proteome | Kevin T. Chang | Scientific Reports | [10.1038/s41598-018-19744-w](https://doi.org/10.1038/s41598-018-19744-w) |
-| 2018 | ADIPOR1 is essential for vision and its RPE expression is lost in the Mfrprd6 mouse | Valentin M. Sluch | Scientific Reports | [10.1038/s41598-018-32579-9](https://doi.org/10.1038/s41598-018-32579-9) |
-| 2018 | Evidences for a New Role of miR-214 in Chondrogenesis | Vânia Palma Roberto | Scientific Reports | [10.1038/s41598-018-21735-w](https://doi.org/10.1038/s41598-018-21735-w) |
-| 2018 | DNA Methylation of T1R1 Gene in the Vegetarian Adaptation of Grass Carp Ctenopharyngodon idella | Wenjing Cai | Scientific Reports | [10.1038/s41598-018-25121-4](https://doi.org/10.1038/s41598-018-25121-4) |
-| 2018 | Effects of SCFA on the DNA methylation pattern of adiponectin and resistin in high-fat-diet-induced obese male mice | Yuanyuan Lu | British Journal Of Nutrition | [10.1017/s0007114518001526](https://doi.org/10.1017/s0007114518001526) |
-
-### iNaturalist
-
-16 papers.
-
-| Year | Title | First author | Venue | DOI |
-|---:|---|---|---|---|
-| 2025 | Past and Present in the Ecological Connectivity of Protected Areas Through Land Cover and Graph-Based Metrics | Antonio Vidal-Llamas | Environmental Management | [10.1007/s00267-025-02206-1](https://doi.org/10.1007/s00267-025-02206-1) |
-| 2025 | Citizen science reveals alarming update on the invasion of the Asian mantleslug Meghimatium pictum in Brazil | Rafael M. Rosa | PLoS ONE | [10.1371/journal.pone.0330518](https://doi.org/10.1371/journal.pone.0330518) |
-| 2024 | Status of the invasion of Carpobrotus edulis in Uruguay based on citizen science records | Florencia Grattarola | Biological Invasions | [10.1007/s10530-023-03242-w](https://doi.org/10.1007/s10530-023-03242-w) |
-| 2024 | New northernmost records of the shield mantis Choeradodis rhombicollis (Latreille, 1833) (Mantidae: Choeradodinae) in Mexico | Manuel de Luna | REVISTA CHILENA DE ENTOMOLOGÍA | [10.35249/rche.50.1.24.01](https://doi.org/10.35249/rche.50.1.24.01) |
-| 2024 | Discovering urban nature: citizen science and biodiversity on a university campus | Patrícia Tiago | Urban Ecosystems | [10.1007/s11252-024-01526-0](https://doi.org/10.1007/s11252-024-01526-0) |
-| 2023 | Rapid increase in knowledge about the distribution of introduced predatory Testacella species (Gastropoda: Stylommatophora) in North America by community scientists | Bernhard Hausdorf | Biological Invasions | [10.1007/s10530-023-03071-x](https://doi.org/10.1007/s10530-023-03071-x) |
-| 2023 | The establishment of the association between the Japanese beetle (Coleoptera: Scarabaeidae) and the parasitoid <i>Istocheta aldrichi</i> (Diptera: Tachinidae) in Québec, Canada | Marie-Ève Gagnon | The Canadian Entomologist | [10.4039/tce.2023.22](https://doi.org/10.4039/tce.2023.22) |
-| 2023 | Using iNaturalist to monitor the roosting behavior of bats in Panama | Shem Unger | Mammalogy Notes | [10.47603/mano.v9n1.361](https://doi.org/10.47603/mano.v9n1.361) |
-| 2022 | Reviewing Observations for the Idaho Amphibian and Reptile iNaturalist Project For Improved Data Quality | Charles R. Peterson | Biodiversity Information Science and Standards | [10.3897/biss.6.95052](https://doi.org/10.3897/biss.6.95052) |
-| 2022 | Using the iNaturalist application to identify reports of Green Iguanas (Iguana iguana) on the mainland United States of America outside of populations in Florida | Matthew Mo | Reptiles & Amphibians | [10.17161/randa.v29i1.16269](https://doi.org/10.17161/randa.v29i1.16269) |
-| 2022 | A comparison of herbarium and citizen science phenology datasets for detecting response of flowering time to climate change in Denmark | Natalie Iwanycki Ahlstrand | International Journal of Biometeorology | [10.1007/s00484-022-02238-w](https://doi.org/10.1007/s00484-022-02238-w) |
-| 2022 | Wildlife trade and the establishment of invasive alien species in Indonesia: management, policy, and regulation of the commercial sale of songbirds | Vincent Nijman | Biological Invasions | [10.1007/s10530-022-02831-5](https://doi.org/10.1007/s10530-022-02831-5) |
-| 2021 | Integrating Natural Resources Education and Citizen Science Communication through the Use of Unmanned Aerial Systems (Drones) | David Kulhavy | International Journal of Higher Education | [10.5430/ijhe.v11n2p143](https://doi.org/10.5430/ijhe.v11n2p143) |
-| 2021 | Cavity occupancy by wild honey bees: need for evidence of ecological impacts | Manu E. Saunders | Frontiers in Ecology and the Environment | [10.1002/fee.2347](https://doi.org/10.1002/fee.2347) |
-| 2021 | Vespa orientalis, a new alien species in Romania | Mihai Zachi | Travaux du Muséum National d’Histoire Naturelle “Grigore Antipa” | [10.3897/travaux.64.e61954](https://doi.org/10.3897/travaux.64.e61954) |
-| 2021 | Elm zigzag sawfly,<i>Aproceros leucopoda</i>(Hymenoptera: Argidae), recorded for the first time in North America through community science | Véronique Martel | The Canadian Entomologist | [10.4039/tce.2021.44](https://doi.org/10.4039/tce.2021.44) |
-
-### Materials Project
-
-27 papers.
-
-| Year | Title | First author | Venue | DOI |
-|---:|---|---|---|---|
-| 2025 | A generative model for inorganic materials design | Claudio Zeni | Nature | [10.1038/s41586-025-08628-5](https://doi.org/10.1038/s41586-025-08628-5) |
-| 2025 | Transformer-generated atomic embeddings to enhance prediction accuracy of crystal properties with machine learning | Luozhijie Jin | Nature Communications | [10.1038/s41467-025-56481-x](https://doi.org/10.1038/s41467-025-56481-x) |
-| 2024 | Learning from machine learning: the case of band-gap directness in semiconductors | Elton Ogoshi | Discover Materials | [10.1007/s43939-024-00073-x](https://doi.org/10.1007/s43939-024-00073-x) |
-| 2024 | Crystal net catalog of model flat band materials | Paul M. Neves | npj Computational Materials | [10.1038/s41524-024-01220-x](https://doi.org/10.1038/s41524-024-01220-x) |
-| 2024 | Machine Learning-Driven Density Prediction for Nanomaterials | Shams Ansaf | Wasit Journal of Pure sciences | [10.31185/wjps.538](https://doi.org/10.31185/wjps.538) |
-| 2024 | An interpretable formula for lattice thermal conductivity of crystals | Xiaoying Wang | Materials Today Physics | [10.1016/j.mtphys.2024.101549](https://doi.org/10.1016/j.mtphys.2024.101549) |
-| 2024 | Dielectric tensor prediction for inorganic materials using latent information from preferred potential | Zetian Mao | npj Computational Materials | [10.1038/s41524-024-01450-z](https://doi.org/10.1038/s41524-024-01450-z) |
-| 2023 | CHGNet as a pretrained universal neural network potential for charge-informed atomistic modelling | Bowen Deng | Nature Machine Intelligence | [10.1038/s42256-023-00716-3](https://doi.org/10.1038/s42256-023-00716-3) |
-| 2023 | Thermoelectric Prediction from Material Descriptors Using Machine Learning Technique | Pakawat Sungphueng | Current Applied Science and Technology | [10.55003/cast.2023.06.23.014](https://doi.org/10.55003/cast.2023.06.23.014) |
-| 2023 | Metal hydride composition-derived parameters as machine learning features for material design and H2 storage | Sean Nations | Journal of Energy Storage | [10.1016/j.est.2023.107980](https://doi.org/10.1016/j.est.2023.107980) |
-| 2023 | Structural and electronic properties of Ta2O5 with one formula unit | Yangwu Tong | Computational Materials Science | [10.1016/j.commatsci.2023.112482](https://doi.org/10.1016/j.commatsci.2023.112482) |
-| 2022 | Determination of Gibbs Free Energy in the Compound Formation of Li-P and Li-Fe-O by Pymatgen | Anis Yuniati | Kaunia Integration and Interconnection Islam and Science | [10.14421/kaunia.3554](https://doi.org/10.14421/kaunia.3554) |
-| 2022 | Screening of bimetallic electrocatalysts for water purification with machine learning | Richard Tran | The Journal of Chemical Physics | [10.1063/5.0092948](https://doi.org/10.1063/5.0092948) |
-| 2021 | Machine Learning-Aided Materials Design Platform for Predicting the Mechanical Properties of Na-Ion Solid-State Electrolytes | Junho Jo | ACS Applied Energy Materials | [10.1021/acsaem.1c01223](https://doi.org/10.1021/acsaem.1c01223) |
-| 2021 | Machine Learning Assisted Prediction of Cathode Materials for Zn‐Ion Batteries | Linming Zhou | Advanced Theory and Simulations | [10.1002/adts.202100196](https://doi.org/10.1002/adts.202100196) |
-| 2021 | Discovery of novel Li SSE and anode coatings using interpretable machine learning and high-throughput multi-property screening | Shreyas Honrao | Scientific Reports | [10.1038/s41598-021-94275-5](https://doi.org/10.1038/s41598-021-94275-5) |
-| 2020 | Origin of Disorder Tolerance in Piezoelectric Materials and Design of Polar Systems | Handong Ling | Chemistry of Materials | [10.1021/acs.chemmater.9b04614](https://doi.org/10.1021/acs.chemmater.9b04614) |
-| 2020 | Acid-Stable Oxides for Oxygen Electrocatalysis | Zhenbin Wang | ACS Energy Letters | [10.1021/acsenergylett.0c01625](https://doi.org/10.1021/acsenergylett.0c01625) |
-| 2019 | Functional Role of Fe-Doping in Co-Based Perovskite Oxide Catalysts for Oxygen Evolution Reaction | Bae‐Jung Kim | Journal of the American Chemical Society | [10.1021/jacs.8b12101](https://doi.org/10.1021/jacs.8b12101) |
-| 2019 | Machine Learning the Voltage of Electrode Materials in Metal-Ion Batteries | Rajendra P. Joshi | ACS Applied Materials & Interfaces | [10.1021/acsami.9b04933](https://doi.org/10.1021/acsami.9b04933) |
-| 2018 | Physical descriptor for the Gibbs energy of inorganic crystalline solids and temperature-dependent materials chemistry | Christopher J. Bartel | Nature Communications | [10.1038/s41467-018-06682-4](https://doi.org/10.1038/s41467-018-06682-4) |
-| 2018 | The role of decomposition reactions in assessing first-principles predictions of solid stability | Christopher J. Bartel | npj Computational Materials | [10.1038/s41524-018-0143-2](https://doi.org/10.1038/s41524-018-0143-2) |
-| 2018 | PyCDT: A Python toolkit for modeling point defects in semiconductors and insulators | Danny Broberg | Computer Physics Communications | [10.1016/j.cpc.2018.01.004](https://doi.org/10.1016/j.cpc.2018.01.004) |
-| 2018 | Advanced sulfide solid electrolyte by core-shell structural design | Fan Wu | Nature Communications | [10.1038/s41467-018-06123-2](https://doi.org/10.1038/s41467-018-06123-2) |
-| 2018 | Matminer: An open source toolkit for materials data mining | Logan Ward | Computational Materials Science | [10.1016/j.commatsci.2018.05.018](https://doi.org/10.1016/j.commatsci.2018.05.018) |
-| 2018 | Deep neural networks for accurate predictions of crystal stability | Weike Ye | Nature Communications | [10.1038/s41467-018-06322-x](https://doi.org/10.1038/s41467-018-06322-x) |
-| 2018 | Identifying an efficient, thermally robust inorganic phosphor host via machine learning | Ya Zhuo | Nature Communications | [10.1038/s41467-018-06625-z](https://doi.org/10.1038/s41467-018-06625-z) |
-
-### NOAA GHCN
-
-25 papers.
-
-| Year | Title | First author | Venue | DOI |
-|---:|---|---|---|---|
-| 2024 | Exploring the impact of the recent global warming on extreme weather events in Central Asia using the counterfactual climate data ATTRICI v1.1 | Bijan Fallah | Climatic Change | [10.1007/s10584-024-03743-0](https://doi.org/10.1007/s10584-024-03743-0) |
-| 2024 | Climate Change Trend Using Descriptive Time Series Technique in Machine Learning: A Case of Jimma Zone, Southwestern Ethiopia | Wendafiraw Abdisa Gemmechis | International Journal of Environmental Monitoring and Analysis | [10.11648/j.ijema.20241203.12](https://doi.org/10.11648/j.ijema.20241203.12) |
-| 2023 | Exact Gaussian processes for massive datasets via non-stationary sparsity-discovering kernels | Marcus M. Noack | Scientific Reports | [10.1038/s41598-023-30062-8](https://doi.org/10.1038/s41598-023-30062-8) |
-| 2023 | Increased impact of heat domes on 2021-like heat extremes in North America under global warming | Xing Zhang | Nature Communications | [10.1038/s41467-023-37309-y](https://doi.org/10.1038/s41467-023-37309-y) |
-| 2022 | Robust bias-correction of precipitation extremes using a novel hybrid empirical quantile-mapping method | Maike Holthuijzen | Theoretical and Applied Climatology | [10.1007/s00704-022-04035-2](https://doi.org/10.1007/s00704-022-04035-2) |
-| 2022 | Trends in Quality Controlled Precipitation Indicators in the United States Midwest and Great Lakes Region | William Baule | Frontiers in Water | [10.3389/frwa.2022.817342](https://doi.org/10.3389/frwa.2022.817342) |
-| 2022 | Near-term regional climate change in East Africa | Yeon‐Woo Choi | Climate Dynamics | [10.1007/s00382-022-06591-9](https://doi.org/10.1007/s00382-022-06591-9) |
-| 2022 | Drought assessment has been outpaced by climate change: empirical arguments for a paradigm shift | Zachary Hoylman | Nature Communications | [10.1038/s41467-022-30316-5](https://doi.org/10.1038/s41467-022-30316-5) |
-| 2021 | Evaluation of precipitation indices in suites of dynamically and statistically downscaled regional climate models over Florida | Abhishekh Srivastava | Climate Dynamics | [10.1007/s00382-021-05980-w](https://doi.org/10.1007/s00382-021-05980-w) |
-| 2021 | Machine learning reveals complex effects of climatic means and weather extremes on wheat yields during different plant developmental stages | Florian Schierhorn | Climatic Change | [10.1007/s10584-021-03272-0](https://doi.org/10.1007/s10584-021-03272-0) |
-| 2021 | Penultimate deglaciation Asian monsoon response to North Atlantic circulation collapse | Jasper A. Wassenburg | Nature Geoscience | [10.1038/s41561-021-00851-9](https://doi.org/10.1038/s41561-021-00851-9) |
-| 2021 | Four distinct Northeast US heat wave circulation patterns and associated mechanisms, trends, and electric usage | Laurie Agel | npj Climate and Atmospheric Science | [10.1038/s41612-021-00186-7](https://doi.org/10.1038/s41612-021-00186-7) |
-| 2021 | Understanding model diversity in future precipitation projections for South America | Øivind Hodnebrog | Climate Dynamics | [10.1007/s00382-021-05964-w](https://doi.org/10.1007/s00382-021-05964-w) |
-| 2020 | The effects of urban development and current green infrastructure policy on future climate change resilience | Charlotte Shade | Ecology and Society | [10.5751/es-12076-250437](https://doi.org/10.5751/es-12076-250437) |
-| 2020 | Living with floating vegetation invasions | Fritz Kleinschroth | AMBIO | [10.1007/s13280-020-01360-6](https://doi.org/10.1007/s13280-020-01360-6) |
-| 2020 | COVID-19, staying at home, and domestic violence | Linchi Hsu | Review of Economics of the Household | [10.1007/s11150-020-09526-7](https://doi.org/10.1007/s11150-020-09526-7) |
-| 2019 | European maize landraces made accessible for plant breeding and genome-based studies | Armin C. Hölker | Theoretical and Applied Genetics | [10.1007/s00122-019-03428-8](https://doi.org/10.1007/s00122-019-03428-8) |
-| 2019 | Maximizing ENSO as a source of western US hydroclimate predictability | Christina M. Patricola | Climate Dynamics | [10.1007/s00382-019-05004-8](https://doi.org/10.1007/s00382-019-05004-8) |
-| 2019 | A probabilistic gridded product for daily precipitation extremes over the United States | Mark D. Risser | Climate Dynamics | [10.1007/s00382-019-04636-0](https://doi.org/10.1007/s00382-019-04636-0) |
-| 2019 | Evaluation of variability among different precipitation products in the Northern Great Plains | Xiaoyong Xu | Journal of Hydrology Regional Studies | [10.1016/j.ejrh.2019.100608](https://doi.org/10.1016/j.ejrh.2019.100608) |
-| 2018 | Superstatistical distribution of daily precipitation extremes: A worldwide assessment | Carlo De Michele | Scientific Reports | [10.1038/s41598-018-31838-z](https://doi.org/10.1038/s41598-018-31838-z) |
-| 2018 | Rainfall variability over Malawi during the late 19th century | David J. Nash | International Journal of Climatology | [10.1002/joc.5396](https://doi.org/10.1002/joc.5396) |
-| 2018 | Climate and the Global Famine of 1876–78 | Deepti Singh | Journal of Climate | [10.1175/jcli-d-18-0159.1](https://doi.org/10.1175/jcli-d-18-0159.1) |
-| 2018 | Extreme heat in India and anthropogenic climate change | Geert Jan van Oldenborgh | Natural hazards and earth system sciences | [10.5194/nhess-18-365-2018](https://doi.org/10.5194/nhess-18-365-2018) |
-| 2018 | Convective suppression before and during the United States Northern Great Plains flash drought of 2017 | Tobias Gerken | Hydrology and earth system sciences | [10.5194/hess-22-4155-2018](https://doi.org/10.5194/hess-22-4155-2018) |
-
-### OBIS
-
-13 papers.
-
-| Year | Title | First author | Venue | DOI |
-|---:|---|---|---|---|
-| 2025 | Climate-driven shifts in marine habitat explain recent declines of Japanese Chum salmon | Irene D. Alabia | Scientific Reports | [10.1038/s41598-025-26397-z](https://doi.org/10.1038/s41598-025-26397-z) |
-| 2025 | Assessment of future habitat suitability and ecological vulnerability of Collichthys at population and species level | Kaiyu Liu | BMC Ecology and Evolution | [10.1186/s12862-024-02339-7](https://doi.org/10.1186/s12862-024-02339-7) |
-| 2024 | A transoceanic journey: <i>Melanochlamys diomedea</i>'s first report in the North Atlantic | Laure de Montety | Journal of the Marine Biological Association of the United Kingdom | [10.1017/s002531542400047x](https://doi.org/10.1017/s002531542400047x) |
-| 2024 | Incorporating physiological knowledge into correlative species distribution models minimizes bias introduced by the choice of calibration area | Zhixin Zhang | Marine Life Science & Technology | [10.1007/s42995-024-00226-0](https://doi.org/10.1007/s42995-024-00226-0) |
-| 2023 | Concise review of the red macroalga dulse, Palmaria palmata (L.) Weber &amp; Mohr | Pierrick Stévant | Journal of Applied Phycology | [10.1007/s10811-022-02899-5](https://doi.org/10.1007/s10811-022-02899-5) |
-| 2023 | Modeling present and future distribution of plankton populations in a coastal upwelling zone: the copepod Calanus chilensis as a study case | Reinaldo Rivera | Scientific Reports | [10.1038/s41598-023-29541-9](https://doi.org/10.1038/s41598-023-29541-9) |
-| 2023 | The crown-of-thorns seastar species complex: knowledge on the biology and ecology of five corallivorous Acanthaster species | Sven Uthicke | Marine Biology | [10.1007/s00227-023-04355-5](https://doi.org/10.1007/s00227-023-04355-5) |
-| 2022 | Biodiversity and distribution of corals in Chile | Anna Maria Addamo | Marine Biodiversity | [10.1007/s12526-022-01271-7](https://doi.org/10.1007/s12526-022-01271-7) |
-| 2022 | First records of two large pelagic fishes in the Red Sea: wahoo (<i>Acanthocybium solandri</i>) and striped marlin (<i>Kajikia audax</i>) | Collin T. Williams | Journal of the Marine Biological Association of the United Kingdom | [10.1017/s0025315422000820](https://doi.org/10.1017/s0025315422000820) |
-| 2022 | The distribution of manta rays in the western North Atlantic Ocean off the eastern United States | Nicholas A. Farmer | Scientific Reports | [10.1038/s41598-022-10482-8](https://doi.org/10.1038/s41598-022-10482-8) |
-| 2021 | Occurrence and diet analysis of sea turtles in Korean shore | Ji‐Hee Kim | Journal of Ecology and Environment | [10.1186/s41610-021-00206-w](https://doi.org/10.1186/s41610-021-00206-w) |
-| 2021 | Environmental matching reveals non-uniform range-shift patterns in benthic marine Crustacea | Marianna V. P. Simões | Climatic Change | [10.1007/s10584-021-03240-8](https://doi.org/10.1007/s10584-021-03240-8) |
-| 2021 | Diversity of Deep-Sea Scale-Worms (Annelida, Polynoidae) in the Clarion-Clipperton Fracture Zone | Paulo Bonifácio | Frontiers in Marine Science | [10.3389/fmars.2021.656899](https://doi.org/10.3389/fmars.2021.656899) |
-
-### PANGAEA
-
-16 papers.
-
-| Year | Title | First author | Venue | DOI |
-|---:|---|---|---|---|
-| 2026 | ENSO advances spring phenology of temperate deciduous shrubs more than trees in Southeastern Wisconsin, USA | Alison Donnelly | Annals of Forest Science | [10.1186/s13595-026-01325-x](https://doi.org/10.1186/s13595-026-01325-x) |
-| 2026 | Estimating particulate organic matter flux from in-situ optics: A framework for correcting for suspended particles and incorporating depth-dependent degradation | Nasrollah Moradi | Biogeosciences | [10.5194/bg-23-2179-2026](https://doi.org/10.5194/bg-23-2179-2026) |
-| 2024 | SMOS-derived Antarctic thin sea ice thickness: data description and validation in the Weddell Sea | Lars Kaleschke | Earth system science data | [10.5194/essd-16-3149-2024](https://doi.org/10.5194/essd-16-3149-2024) |
-| 2023 | The Antarctic Ice Core Chronology 2023 (AICC2023) chronological framework and associated timescale for the European Project for Ice Coring in Antarctica (EPICA) Dome C ice core | Marie Bouchet | Climate of the past | [10.5194/cp-19-2257-2023](https://doi.org/10.5194/cp-19-2257-2023) |
-| 2023 | Long-term trends of pH and inorganic carbon in the Eastern North Atlantic: the ESTOC site | Melchor González‐Dávila | Frontiers in Marine Science | [10.3389/fmars.2023.1236214](https://doi.org/10.3389/fmars.2023.1236214) |
-| 2023 | Fluctuating sea-level and reversing Monsoon winds drive Holocene lagoon infill in Southeast Asia | Yannis Kappelmann | Scientific Reports | [10.1038/s41598-023-31976-z](https://doi.org/10.1038/s41598-023-31976-z) |
-| 2023 | A new sea ice concentration product in the polar regions derived from the FengYun-3 MWRI sensors | Ying Chen | Earth system science data | [10.5194/essd-15-3223-2023](https://doi.org/10.5194/essd-15-3223-2023) |
-| 2022 | Carbon dioxide sink in the Arctic Ocean from cross-shelf transport of dense Barents Sea water | Andreas Rogge | Nature Geoscience | [10.1038/s41561-022-01069-z](https://doi.org/10.1038/s41561-022-01069-z) |
-| 2022 | Case study of a moisture intrusion over the Arctic with the ICOsahedral Non-hydrostatic (ICON) model: resolution dependence of its representation | Hélène Bresson | Atmospheric chemistry and physics | [10.5194/acp-22-173-2022](https://doi.org/10.5194/acp-22-173-2022) |
-| 2021 | Dynamic Species Distribution Models in the Marine Realm: Predicting Year-Round Habitat Suitability of Baleen Whales in the Southern Ocean | Ahmed El‐Gabbas | Frontiers in Marine Science | [10.3389/fmars.2021.802276](https://doi.org/10.3389/fmars.2021.802276) |
-| 2020 | Impacts of an Eruption on Cold-Seep Microbial and Faunal Dynamics at a Mud Volcano | F Girard | Frontiers in Marine Science | [10.3389/fmars.2020.00241](https://doi.org/10.3389/fmars.2020.00241) |
-| 2020 | Variability in Benthic Ecosystem Functioning in Arctic Shelf and Deep-Sea Sediments: Assessments by Benthic Oxygen Uptake Rates and Environmental Drivers | Joshua Kiesel | Frontiers in Marine Science | [10.3389/fmars.2020.00426](https://doi.org/10.3389/fmars.2020.00426) |
-| 2019 | Application of Sentinel-2 MSI in Arctic Research: Evaluating the Performance of Atmospheric Correction Approaches Over Arctic Sea Ice | Marcel König | Frontiers in Earth Science | [10.3389/feart.2019.00022](https://doi.org/10.3389/feart.2019.00022) |
-| 2019 | Depth habitat of the planktonic foraminifera <i>Neogloboquadrina pachyderma</i> in the northern high latitudes explained by sea-ice and chlorophyll concentrations | Mattia Greco | Biogeosciences | [10.5194/bg-16-3425-2019](https://doi.org/10.5194/bg-16-3425-2019) |
-| 2018 | The number of past and future regenerations of iron in the oceanand its intrinsic fertilization efficiency | Benoît Pasquier | Biogeosciences | [10.5194/bg-15-7177-2018](https://doi.org/10.5194/bg-15-7177-2018) |
-| 2018 | Change in the North Atlantic circulation associated with the mid-Pleistocene transition | Gloria M. Martin-Garcia | Climate of the past | [10.5194/cp-14-1639-2018](https://doi.org/10.5194/cp-14-1639-2018) |
-
-### USGS Earthquake Catalog
-
-7 papers.
-
-| Year | Title | First author | Venue | DOI |
-|---:|---|---|---|---|
-| 2026 | Ground motion characteristics of the 2022 Mw 5.9 Keng Tung earthquake in the northern Sunda Block | Ei Mhone Nathar Myo | Earth Planets and Space | [10.1186/s40623-026-02506-8](https://doi.org/10.1186/s40623-026-02506-8) |
-| 2026 | Re-evaluation of the interseismic slip deficit rates along the Kamchatka subduction zone | Fumiaki Tomita | Earth Planets and Space | [10.1186/s40623-026-02378-y](https://doi.org/10.1186/s40623-026-02378-y) |
-| 2026 | Co-seismic Landslide Susceptibility Assessment Using a Modified Newmark Model: A Case Study of the 2016 Mw 6.7 Imphal Earthquake | Upendra Bhatt | Indian Journal of Science and Technology | [10.17485/ijst/v19i13.462](https://doi.org/10.17485/ijst/v19i13.462) |
-| 2025 | The basement fault suggestion for the 6th February 2023 Maraş earthquake based on geodetic interseismic displacements | Şenol Hakan Kutoğlu | Natural Hazards | [10.1007/s11069-025-07388-9](https://doi.org/10.1007/s11069-025-07388-9) |
-| 2023 | Sensor orientation of the TMD seismic network (Thailand) from P-wave particle motions | Patinya Pornsopin | Geoscience Letters | [10.1186/s40562-023-00278-7](https://doi.org/10.1186/s40562-023-00278-7) |
-| 2021 | Landslide detection and susceptibility mapping using geological and remote sensing data: A case study of Azad Kashmir, NW Sub-Himalayas | Muhammad Zeeshan | Acta Geodynamica et Geomaterialia | [10.13168/agg.2021.0002](https://doi.org/10.13168/agg.2021.0002) |
-| 2018 | Constraining the Source of the Mw 8.1 Chiapas, Mexico Earthquake of 8 September 2017 Using Teleseismic and Tsunami Observations | Mohammad Heidarzadeh | Pure and Applied Geophysics | [10.1007/s00024-018-1837-6](https://doi.org/10.1007/s00024-018-1837-6) |
-
-### VizieR
+## VizieR
 
 10 papers.
 

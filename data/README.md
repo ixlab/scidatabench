@@ -40,13 +40,12 @@ Scientific data platforms are reached through APIs that require identifiers the 
 3. **Preprocessing:** reduce the returned data to an intermediate quantity.
 4. **Research-question answering:** compute the paper's headline number.
 
-The release contains three scenario sets:
+The release contains the scenario set and its perturbations:
 
 | Set | Folder | Platforms | Phases | Scenarios |
 |---|---|---|---|---:|
-| SciDataBench | `scidatabench/` | National Ecological Observatory Network (NEON), Global Biodiversity Information Facility (GBIF), U.S. Geological Survey (USGS) Water Data, U.S. Environmental Protection Agency Air Quality System (EPA AQS) | 1 to 4 | 245 |
-| SciDataBench-Onboard | `scidatabench-onboard/` | Argo, American Community Survey (ACS), Coupled Model Intercomparison Project Phase 6 (CMIP6), Ensembl, iNaturalist, Materials Project, National Oceanic and Atmospheric Administration Global Historical Climatology Network (NOAA GHCN), Ocean Biodiversity Information System (OBIS), PANGAEA, USGS Earthquake Catalog, VizieR | 1 and 2 | 210 |
-| Perturbations | `perturbations/` | Same as SciDataBench | One phase per set | 391 |
+| SciDataBench | `scidatabench/` | National Ecological Observatory Network (NEON), Global Biodiversity Information Facility (GBIF), U.S. Geological Survey (USGS) Water Data, U.S. Environmental Protection Agency Air Quality System (EPA AQS), Argo, American Community Survey (ACS), Ensembl, iNaturalist, Materials Project, National Oceanic and Atmospheric Administration Global Historical Climatology Network (NOAA GHCN), Ocean Biodiversity Information System (OBIS), PANGAEA, USGS Earthquake Catalog, VizieR, NatureServe Explorer | 1 and 2 for all; 3 and 4 for 284 | 429 |
+| Perturbations | `perturbations/` | NEON, GBIF, USGS Water Data, EPA AQS | One phase per set | 391 |
 
 **These files do not contain observational data from the platforms.** A scenario records the request, the gold[^gold] platform identifiers, the gold API calls, and the gold numeric answers. The observational data itself is downloaded from each platform's live API when the benchmark is run (see [Gold snapshots](https://github.com/ixlab/scidatabench#gold-snapshots)) and remains under that platform's own terms.
 
@@ -67,13 +66,8 @@ The evaluation harness and graders are in the [repository](https://github.com/ix
 ```
 data/
     scidatabench/
-        # platforms: epa, gbif, neon, usgs
-        <platform>/
-            <scenario>.json
-        papers.csv
-        README.md
-    scidatabench-onboard/
-        # platforms: argo, census_acs, cmip6, ensembl, inaturalist, matproj, noaa_ghcn, obis, pangaea, usgs_eq, vizier
+        # platforms: argo, census_acs, ensembl, epa, gbif, inaturalist, matproj, natureserve,
+        #            neon, noaa_ghcn, obis, pangaea, usgs, usgs_eq, vizier
         <platform>/
             <scenario>.json
         papers.csv
@@ -121,7 +115,8 @@ Each scenario is one JSON file. An abbreviated example from `scidatabench/usgs/1
 
 | Field | Content |
 |---|---|
-| `source_doi` | DOI of the paper the scenario is built from |
+| `source_doi` | DOI of the paper the scenario is built from (null for the one source without a DOI) |
+| `source_url`, `source_citation` | URL and citation of a source without a DOI (one scenario) |
 | `research_question` | The paper's research question |
 | `phase_1.user_prompt` | Request for the platform identifiers |
 | `phase_1.expected` | Gold identifiers, one list per key of the platform's identifier schema |
@@ -135,13 +130,13 @@ Each scenario is one JSON file. An abbreviated example from `scidatabench/usgs/1
 | `phase_4.unit` | Unit of the gold value |
 | `phase_4.checkpoint` | The paper's qualitative conclusion and figure reference, where the request also asks for them; recorded but not graded |
 
-SciDataBench-Onboard scenarios contain only `source_doi`, `research_question`, `phase_1`, and `phase_2`. Perturbation scenarios have the same format as SciDataBench; only the request of the perturbed phase differs, and for Phase 3 the gold value and unit are converted accordingly.
+The 145 scenarios for which no reported result could be reproduced from the gold snapshot contain only `source_doi`, `research_question`, `phase_1`, and `phase_2`. Perturbation scenarios have the same format as the four-phase scenarios; only the request of the perturbed phase differs, and for Phase 3 the gold value and unit are converted accordingly.
 
-**`papers.csv`:** `platform`, `scenario`, `doi`, `title`, `first_author`, `year`, `journal` for the source paper of every scenario. The full list of 455 source papers is also in [PAPERS.md](https://github.com/ixlab/scidatabench/blob/main/PAPERS.md).
+**`papers.csv`:** `platform`, `scenario`, `doi`, `title`, `first_author`, `year`, `journal` for the source of every scenario (`doi` holds a URL for the one source without a DOI). The full list of 429 sources is also in [PAPERS.md](https://github.com/ixlab/scidatabench/blob/main/PAPERS.md).
 
 ### Data Splits
 
-There is no train/test split. All scenarios are intended for evaluation. The three sets above serve as separate configurations: `scidatabench` (main corpus), `scidatabench-onboard` (held-out platforms), and `perturbations` (robustness checks, with one subset per phase).
+There is no train/test split. All scenarios are intended for evaluation. The two sets above serve as separate configurations: `scidatabench` (all scenarios) and `perturbations` (robustness checks, with one subset per phase).
 
 ## Dataset Creation
 
@@ -153,17 +148,17 @@ Existing data agent benchmarks start with the data already in hand, and text-to-
 
 #### Data Collection and Processing
 
-Candidate papers were drawn from the OpenAlex bibliographic catalog by querying each platform's full name, except for GBIF, where the curated paper list published on the GBIF website was used. Two LLM agents then filtered the candidates: the first retained papers whose analysis consumes data fetched from the platform, and the second applied a seven-point rejection rubric covering document type, data accessibility, external-data dependency, platform centrality, methodological detail, the existence of a reproducible quantitative result, and scope. Of 5,005 candidates for the main corpus, 642 passed the first filter and 362 the second. Each surviving paper yields one scenario. SciDataBench-Onboard was built with the same pipeline on eleven further platforms.
+Candidate papers were drawn from the OpenAlex bibliographic catalog by querying each platform's full name, except for GBIF, where the curated paper list published on the GBIF website was used. Two LLM agents then filtered the candidates: the first retained papers whose analysis consumes data fetched from the platform, and the second applied a seven-point rejection rubric covering document type, data accessibility, external-data dependency, platform centrality, methodological detail, the existence of a reproducible quantitative result, and scope. Of 5,005 candidates for NEON, GBIF, USGS Water Data and EPA AQS, 642 passed the first filter and 362 the second. Each surviving paper yields one scenario. The scenarios on ten further platforms were built with the same pipeline; an eleventh platform, CMIP6, was later dropped because its gold calls return catalogue listings rather than the climate data. The three NatureServe Explorer scenarios come from sources, found in a literature search for analyses of NatureServe conservation status ranks, whose species sets the API alone defines.
 
 #### Who are the source data producers?
 
-The research questions and target results come from the authors of the 455 source papers listed in `papers.csv` and PAPERS.md. The platform identifiers and API calls refer to data published by the platforms themselves (for example, NEON, operated by Battelle for the U.S. National Science Foundation; GBIF; the U.S. Geological Survey; and the U.S. Environmental Protection Agency). Source papers are not redistributed in this dataset; scenarios reference them by DOI.
+The research questions and target results come from the authors of the 429 sources listed in `papers.csv` and PAPERS.md. The platform identifiers and API calls refer to data published by the platforms themselves (for example, NEON, operated by Battelle for the U.S. National Science Foundation; GBIF; the U.S. Geological Survey; and the U.S. Environmental Protection Agency). Source papers are not redistributed in this dataset; scenarios reference them by DOI (or by URL for the one source without a DOI).
 
 ### Annotations
 
 #### Annotation process
 
-Scenario requests and gold values were generated from each paper and then validated by an author against three checks: every Phase 1 identifier appears in the source paper, the Phase 2 gold calls execute against the live API, and each Phase 3 and Phase 4 value is either stated in the paper or is the deterministic output of an author-executed computation on the data the gold calls return. Scenarios that failed a check, or that could not be graded on all of their phases, were removed (32% of generated scenarios), leaving 245 in the main corpus. Perturbation sets rewrite one surface feature of the request per phase while holding the task fixed, and the gold value is recomputed wherever a rewrite changes it.
+Scenario requests and gold values were generated from each paper and then validated by an author against three checks: every Phase 1 identifier appears in the source paper, the Phase 2 gold calls execute against the live API, and each Phase 3 and Phase 4 value is either stated in the paper or is the deterministic output of an author-executed computation on the data the gold calls return. Scenarios that failed a check, or that could not be graded on all of their phases, were removed (32% of generated scenarios), leaving 245 scenarios on NEON, GBIF, USGS Water Data and EPA AQS. Phases 3 and 4 were later added to 36 scenarios on the other platforms, and the three NatureServe Explorer scenarios were added with all four phases; each was kept only if the source's reported value was reproduced from the gold snapshot within the 5% tolerance. Perturbation sets rewrite one surface feature of the request per phase while holding the task fixed, and the gold value is recomputed wherever a rewrite changes it.
 
 #### Who are the annotators?
 
@@ -179,8 +174,8 @@ The platforms are live services whose holdings change over time: records are add
 
 ### Bias, Risks, and Limitations
 
-- **Platform imbalance:** USGS contributes 160 of the 245 main-corpus scenarios.
-- **Domain coverage:** the main corpus is centered on ecological and environmental science; SciDataBench-Onboard extends to oceanography, genomics, astronomy, materials science, climate model output, and demographic statistics, but covers only Phases 1 and 2.
+- **Platform imbalance:** USGS Water Data contributes 160 of the 429 scenarios and 160 of the 284 that have all four phases.
+- **Domain coverage:** the NEON, GBIF, USGS Water Data and EPA AQS scenarios center on ecological and environmental science. The other platforms extend to oceanography, genomics, astronomy, materials science, demographic statistics, and conservation status, but only 39 of their 184 scenarios have Phases 3 and 4.
 - **Request phrasing:** requests and phase boundaries reflect the authors' reading of each paper and may differ from how a domain scientist would phrase them.
 - **Ground truth:** gold values follow the published papers and inherit any errors in them.
 - **Language:** all requests are in English.
@@ -202,7 +197,7 @@ This license covers the benchmark files only. **Data downloaded from the platfor
 | USGS Water Data | https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits |
 | EPA AQS | https://www.epa.gov/aqs |
 
-The platforms in SciDataBench-Onboard each have their own terms; see each platform's website.
+The other platforms each have their own terms; see each platform's website.
 
 The code in the repository (`harness/`, `grading/`, `executor/`, `scripts/`) is licensed separately under MIT.
 

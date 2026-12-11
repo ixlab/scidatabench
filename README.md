@@ -25,22 +25,21 @@ the same four phases:
 3. **Process the data** into an intermediate number.
 4. **Answer the research question** with the paper's headline number.
 
-Every scenario comes from a different published paper — **455 papers** in
-all, listed in [PAPERS.md](PAPERS.md). There are two scenario sets:
+Every scenario comes from a different published source, **429** in all
+(428 papers and one report), listed in [PAPERS.md](PAPERS.md). The scenarios
+cover fifteen platforms:
 
-- **SciDataBench** — 245 scenarios from **245 papers** on the National
-  Ecological Observatory Network (NEON), the Global Biodiversity Information
-  Facility (GBIF), the U.S. Geological Survey (USGS) Water Data, and the U.S.
-  Environmental Protection Agency Air Quality System (EPA AQS), all four
-  phases (see the full list in the [PAPERS file](PAPERS.md#scidatabench)).
-- **SciDataBench-Onboard** — 210 scenarios from **210 papers** on eleven
-  other platforms (Argo, American Community Survey (ACS), Coupled Model
-  Intercomparison Project Phase 6 (CMIP6), Ensembl, iNaturalist, Materials
-  Project, National Oceanic and Atmospheric Administration Global Historical
-  Climatology Network (NOAA GHCN), Ocean Biodiversity Information System
-  (OBIS), PANGAEA, USGS Earthquake Catalog, VizieR), phases 1 and 2
-  (see the full list in the
-  [PAPERS file](PAPERS.md#scidatabench-onboard)).
+| Platforms | Scenarios | With phases 3 and 4 |
+|---|---:|---:|
+| National Ecological Observatory Network (NEON), Global Biodiversity Information Facility (GBIF), U.S. Geological Survey (USGS) Water Data, U.S. Environmental Protection Agency Air Quality System (EPA AQS) | 245 | 245 |
+| Argo, American Community Survey (ACS), Ensembl, iNaturalist, Materials Project, National Oceanic and Atmospheric Administration Global Historical Climatology Network (NOAA GHCN), Ocean Biodiversity Information System (OBIS), PANGAEA, USGS Earthquake Catalog, VizieR | 181 | 36 |
+| NatureServe Explorer | 3 | 3 |
+| **Total** | **429** | **284** |
+
+Every scenario has phases 1 and 2. Phases 3 and 4 are included where the
+source's reported result could be reproduced from the data the gold API calls
+return. The ten platforms of the second row are the ones the paper uses to
+study onboarding onto an unfamiliar platform.
 
 The scenario files and their fields are described in the
 [dataset card](data/README.md).
@@ -117,14 +116,7 @@ Useful options:
 | `--no-resume` | redo phases that already have a result |
 
 Runs resume by default: rerunning the same `--run-id` skips finished phases.
-
-To try SciDataBench-Onboard instead:
-
-```bash
-python scripts/run_eval.py --model gemini-3-flash-preview --run-id my_onboard_run \
-    --bench-root data/scidatabench-onboard \
-    --gold-root gold/scidatabench-onboard --phases 1,2
-```
+A scenario without phases 3 and 4 runs only phases 1 and 2.
 
 ## Grading phase 2
 
@@ -137,8 +129,7 @@ python scripts/grade_phase2.py  --run-id my_run
 ```
 
 `grade_phase2.py` prints a pass rate per platform and writes a
-`phase_2.exec.json` next to each `phase_2.json`. For SciDataBench-Onboard, add
-`--gold-root gold/scidatabench-onboard` to `grade_phase2.py`.
+`phase_2.exec.json` next to each `phase_2.json`.
 
 Executing the calls needs the platforms' credentials:
 
@@ -149,6 +140,8 @@ Executing the calls needs the platforms' credentials:
 | `AQS_USER`, `AQS_KEY` | EPA AQS |
 | `CENSUS_API_KEY` | American Community Survey |
 | `MP_API_KEY` | Materials Project |
+
+NatureServe Explorer needs no key.
 
 ## Reading the results
 
@@ -174,8 +167,6 @@ graded against it. Download it from the live APIs:
 
 ```bash
 python scripts/build_gold.py --bench-root data/scidatabench --out gold/scidatabench
-python scripts/build_gold.py --bench-root data/scidatabench-onboard \
-    --out gold/scidatabench-onboard
 ```
 
 The platforms keep adding records, so data downloaded today can hold more
@@ -199,12 +190,14 @@ Use `--api-key-env MY_KEY_VAR` if the endpoint needs a key.
 
 ## Giving the agent a platform guide
 
-`skills/` holds short guides to each SciDataBench-Onboard platform, written by
-an onboarding agent. Pass one to the task agent with `--skill`:
+`skills/` holds short guides to the platforms of the paper's onboarding
+experiment, written by an onboarding agent. They also cover CMIP6, which has
+since been dropped from the dataset. Pass one to the task agent with
+`--skill`:
 
 ```bash
 python scripts/run_eval.py --model gemini-3-flash-preview --run-id with_guide \
-    --bench-root data/scidatabench-onboard --gold-root gold/scidatabench-onboard \
+    --platform argo,census_acs,ensembl,inaturalist,matproj,noaa_ghcn,obis,pangaea,usgs_eq,vizier \
     --phases 1,2 --skill skills/gemini-3.7-flash/exec
 ```
 
@@ -221,9 +214,9 @@ instead of calling the platform's client (set `TAVILY_API_KEY` or
 
 ## Rephrased requests
 
-`data/perturbations/` holds rewritten versions of the SciDataBench requests —
-same task, different wording — to check whether an agent's result depends on
-the exact phrasing:
+`data/perturbations/` holds rewritten versions of the NEON, GBIF, USGS Water
+Data and EPA AQS requests (same task, different wording), to check whether an
+agent's result depends on the exact phrasing:
 
 ```bash
 python scripts/run_eval.py --model gemini-3-flash-preview --run-id reworded \
@@ -244,8 +237,8 @@ needs `bwrap` installed and an existing, unused directory as the parent of
 ```
 data/          the scenarios (one JSON file each), lists of their source
                papers, and the dataset card
-PAPERS.md      the 455 source papers, with DOIs
-skills/        platform guides for SciDataBench-Onboard
+PAPERS.md      the 429 sources, with DOIs
+skills/        platform guides for the onboarding experiment
 harness/       the task agent: prompts, tools, runner
 grading/       graders for all four phases
 executor/      runs API calls for phase 2 and for the gold snapshot
