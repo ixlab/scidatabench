@@ -1,0 +1,202 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>SciDataBench overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#fffaf0}
+.wrap{width:1640px}
+svg text{font-family:"Space Grotesk",sans-serif;fill:#111111;font-feature-settings:"tnum" 1}
+svg .mono{font-family:"JetBrains Mono",monospace}
+svg .muted{fill:#4a4a4a}
+</style></head>
+<body><div class="wrap"><svg id="s" width="1640" height="925" viewBox="0 0 1640 925" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script>
+/* ---------- theme (neo-brutalist) ---------- */
+const TH = {
+  bg: '#fffaf0', surface: '#ffffff', card: '#ffffff', cardStroke: '#111111',
+  ink: '#111111', muted: '#4a4a4a', stroke: '#111111', rule: '#111111',
+  blue: '#c7d2fe', blueD: '#4f46e5', head: '#818cf8',
+  yel: '#fde047', yelD: '#c2410c', grnD: '#15803d',
+  mainF: '#c7d2fe', mainS: '#111111', onbF: '#fde68a', onbS: '#111111',
+  badgeText: '#ffffff', r: 8, sw: 2.4, shadow: 6, cardSW: 2.6,
+};
+const svg = document.getElementById('s');
+const NS = 'http://www.w3.org/2000/svg';
+const INK = TH.stroke, BLUE = TH.blue, BLUE_D = TH.blueD, YEL = TH.yel, YEL_D = TH.yelD, GRN_D = TH.grnD;
+
+/* ---------- drawing helpers ---------- */
+function el(tag, a) { const n = document.createElementNS(NS, tag); for (const k in a) if (a[k] !== undefined) n.setAttribute(k, a[k]); svg.appendChild(n); return n; }
+function st(op = {}) {
+  return { fill: op.fill || 'none', stroke: op.stroke === 'none' ? 'none' : (op.stroke || INK), 'stroke-width': op.strokeWidth || TH.sw,
+    'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': op.dash ? op.dash.join(' ') : undefined };
+}
+function T(x, y, s, size = 22, opt = {}) {
+  const t = el('text', { x, y, 'font-size': size, 'text-anchor': opt.anchor, 'font-weight': opt.weight ? 600 : undefined, class: opt.cls });
+  if (opt.fill) t.style.fill = opt.fill;
+  t.textContent = s; return t;
+}
+function R(x, y, w, h, op = {}) {
+  if (op.shadow) el('rect', { x: x + TH.shadow, y: y + TH.shadow, width: w, height: h, rx: Math.min(op.rx ?? 8, TH.r), fill: TH.stroke });
+  return el('rect', Object.assign({ x, y, width: w, height: h, rx: Math.min(op.rx ?? 8, TH.r + 2) }, st(op)));
+}
+const L = (x1, y1, x2, y2, op = {}) => el('line', Object.assign({ x1, y1, x2, y2 }, st(op)));
+const E = (x, y, w, h, op = {}) => el('ellipse', Object.assign({ cx: x, cy: y, rx: w / 2, ry: h / 2 }, st(op)));
+const P = (d, op = {}) => el('path', Object.assign({ d }, st(op)));
+const Poly = (pts, op = {}) => el('polygon', Object.assign({ points: pts.map(p => p.join(',')).join(' ') }, st(op)));
+
+/* arrow inside a block: thin dashed shaft + small solid head, muted colour */
+function arrow(x1, y1, x2, y2, bend = 0) {
+  const c = TH.muted, mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - bend;
+  const a = Math.atan2(y2 - my, x2 - mx), k = 9;
+  const ex = x2 - 6 * Math.cos(a), ey = y2 - 6 * Math.sin(a);
+  P(`M ${x1} ${y1} Q ${mx} ${my} ${ex} ${ey}`, { stroke: c, strokeWidth: 2.2, dash: [5, 4] });
+  Poly([[x2, y2], [x2 - k * Math.cos(a - 0.5), y2 - k * Math.sin(a - 0.5)], [x2 - k * Math.cos(a + 0.5), y2 - k * Math.sin(a + 0.5)]], { fill: c, stroke: c, strokeWidth: 1 });
+}
+/* arrow between phases: short solid ink stroke with a filled head */
+function stepArrow(x1, x2, y) {
+  L(x1, y, x2 - 8, y, { stroke: TH.stroke, strokeWidth: 2.6 });
+  Poly([[x2, y], [x2 - 10, y - 7], [x2 - 10, y + 7]], { fill: TH.stroke, stroke: TH.stroke, strokeWidth: 1.2 });
+}
+function check(x, y) { P(`M ${x} ${y} L ${x + 7} ${y + 8} L ${x + 20} ${y - 8}`, { stroke: GRN_D, strokeWidth: 2.8 }); }
+
+/* ---------- background ---------- */
+el('rect', { width: 1640, height: 925, fill: TH.bg });
+
+/* ---------- title ---------- */
+T(60, 82, 'SciDataBench', 53, { weight: 700 });
+T(62, 126, 'Can a language agent get the right data out of a real scientific data API?', 24, { cls: 'muted' });
+
+/* ---------- source paper ---------- */
+const px = 60, py = 182, pw = 240, ph = 300;
+Poly([[px + 6, py + 6], [px + pw - 28, py + 6], [px + pw + 6, py + 40], [px + pw + 6, py + ph + 6], [px + 6, py + ph + 6]], { fill: TH.stroke, stroke: 'none' });
+Poly([[px, py], [px + pw - 34, py], [px + pw, py + 34], [px + pw, py + ph], [px, py + ph]], { fill: TH.surface });
+P(`M ${px + pw - 34} ${py} L ${px + pw - 34} ${py + 34} L ${px + pw} ${py + 34}`);
+T(px + 20, py + 42, 'Published paper', 20, { weight: 700 });
+T(px + 20, py + 74, '“Do Discoderus beetles', 17);
+T(px + 20, py + 100, 'fluctuate in abundance', 17);
+T(px + 20, py + 126, 'in the Sonoran Desert?”', 17);
+[156, 176, 196].forEach((dy, i) => L(px + 20, py + dy, px + pw - 22 - i * 30, py + dy, { stroke: TH.rule, strokeWidth: 2 }));
+R(px + 14, py + 222, pw - 28, 46, { fill: YEL, stroke: 'none', rx: 6 });
+T(px + 22, py + 252, 'Reported: R² = 0.91', 19, { weight: 700 });
+T(px + pw / 2, py + ph + 38, 'one paper = one scenario', 18, { anchor: 'middle', cls: 'muted' });
+T(px + pw / 2, py + ph + 66, 'its result is the answer key', 18, { anchor: 'middle', fill: YEL_D, weight: 700 });
+
+/* ---------- four phases ---------- */
+const X0 = 362, CW = 276, GAP = 34, TOP = 182, CH = 300;
+const cx = i => X0 + i * (CW + GAP);
+const phases = [
+  ['1', 'Find identifiers', 'data product + site', 'F1 ≥ 0.9 per key'],
+  ['2', 'Retrieve the data', '12,053 rows', 'records match gold'],
+  ['3', 'Preprocess', '9047 individuals', 'within 5%'],
+  ['4', 'Get the answer', '', 'matches paper ± 5%'],
+];
+phases.forEach(([n, title, out, pass], i) => {
+  const x = cx(i);
+  R(x, TOP, CW, CH, { fill: TH.card, stroke: TH.cardStroke, strokeWidth: TH.cardSW, rx: 16, shadow: true });
+  E(x + 32, TOP + 34, 30, 30, { fill: BLUE_D, stroke: 'none' });
+  T(x + 32, TOP + 40.5, n, 17, { anchor: 'middle', weight: 700, fill: TH.badgeText });
+  T(x + 58, TOP + 41, title, 21, { weight: 700 });
+  T(x + CW / 2, TOP + 238, out, 17, { anchor: 'middle', cls: 'mono' });
+  check(x + 24, TOP + 272);
+  T(x + 52, TOP + 279, pass, 21);
+});
+[0, 1, 2].forEach(i => stepArrow(cx(i) + CW + 10, cx(i + 1) - 3, TOP + 140));
+
+/* illustration 1: identifier tags + magnifier */
+(function () {
+  const x = cx(0), y = TOP + 70;
+  Poly([[x + 18, y + 20], [x + 172, y + 20], [x + 192, y + 40], [x + 172, y + 60], [x + 18, y + 60]], { fill: BLUE });
+  E(x + 32, y + 40, 9, 9);
+  T(x + 44, y + 46, 'DP1.10022.001', 14, { cls: 'mono' });
+  Poly([[x + 60, y + 82], [x + 140, y + 82], [x + 160, y + 102], [x + 140, y + 122], [x + 60, y + 122]], { fill: BLUE });
+  E(x + 76, y + 102, 10, 10);
+  T(x + 90, y + 109, 'SRER', 15, { cls: 'mono' });
+  E(x + 222, y + 96, 62, 62, { strokeWidth: 2.4 });
+  L(x + 244, y + 119, x + 262, y + 140, { strokeWidth: 4 });
+})();
+
+/* illustration 2: live API -> table */
+(function () {
+  const x = cx(1), y = TOP + 70;
+  R(x + 22, y + 34, 78, 70, { fill: TH.surface });
+  T(x + 61, y + 66, 'live', 15, { anchor: 'middle' });
+  T(x + 61, y + 88, 'API', 17, { anchor: 'middle', weight: 700 });
+  arrow(x + 106, y + 69, x + 140, y + 69, 4);
+  R(x + 148, y + 14, 106, 112, { fill: BLUE });
+  R(x + 148, y + 14, 106, 26, { fill: TH.head, stroke: 'none', rx: 0 });
+  R(x + 148, y + 14, 106, 112, { stroke: INK, rx: 6 });
+  L(x + 148, y + 40, x + 254, y + 40); L(x + 148, y + 68, x + 254, y + 68); L(x + 148, y + 96, x + 254, y + 96);
+  L(x + 184, y + 14, x + 184, y + 126); L(x + 220, y + 14, x + 220, y + 126);
+})();
+
+/* illustration 3: tables -> funnel -> one number */
+(function () {
+  const x = cx(2), y = TOP + 64;
+  R(x + 34, y + 22, 64, 44, { fill: BLUE });
+  R(x + 44, y + 12, 64, 44, { fill: TH.surface });
+  R(x + 54, y + 2, 64, 44, { fill: BLUE });
+  arrow(x + 124, y + 34, x + 150, y + 56, -6);
+  Poly([[x + 150, y + 56], [x + 250, y + 56], [x + 212, y + 100], [x + 188, y + 100]], { fill: YEL });
+  R(x + 188, y + 100, 24, 22, { fill: YEL });
+  E(x + 200, y + 136, 10, 10, { fill: INK });
+})();
+
+/* illustration 4: scatter + regression line, gold value highlighted like the paper's result */
+R(cx(3) + 78, TOP + 216, 120, 32, { fill: YEL, stroke: 'none', rx: 6 });
+T(cx(3) + CW / 2, TOP + 238, 'R² = 0.91', 17, { cls: 'mono', anchor: 'middle' });
+(function () {
+  const x = cx(3), y = TOP + 70;
+  L(x + 60, y + 10, x + 60, y + 128, { strokeWidth: 1.8 });
+  L(x + 60, y + 128, x + 236, y + 128, { strokeWidth: 1.8 });
+  [[80, 112], [104, 100], [122, 94], [146, 76], [168, 70], [190, 48], [214, 34], [134, 88], [178, 58]].forEach(([dx, dy]) =>
+    E(x + dx, y + dy, 11, 11, { fill: BLUE_D, stroke: TH.card, strokeWidth: 1.5 }));
+  L(x + 70, y + 120, x + 228, y + 24, { stroke: YEL_D, strokeWidth: 2.6 });
+})();
+
+/* ---------- where each phase runs ---------- */
+const BY = TOP + CH + 30;
+function brace(x1, x2, y, label) {
+  const m = (x1 + x2) / 2;
+  P(`M ${x1} ${y} Q ${x1} ${y + 14} ${x1 + 14} ${y + 14} L ${m - 12} ${y + 14} Q ${m} ${y + 14} ${m} ${y + 26} Q ${m} ${y + 14} ${m + 12} ${y + 14} L ${x2 - 14} ${y + 14} Q ${x2} ${y + 14} ${x2} ${y}`,
+    { stroke: TH.rule, strokeWidth: 1.8 });
+  T(m, y + 56, label, 21, { anchor: 'middle', cls: 'muted' });
+}
+brace(cx(0) + 8, cx(1) + CW - 8, BY, 'calls the live platform API');
+brace(cx(2) + 8, cx(3) + CW - 8, BY, 'works on a gold snapshot of the data');
+T(820, BY + 96, 'Each phase starts from the gold answer of the phase before it, so every failure is pinned to one phase.', 18, { anchor: 'middle', cls: 'muted' });
+
+/* ---------- two scenario sets ---------- */
+const SY = BY + 140;
+L(60, SY - 22, 1580, SY - 22, { stroke: TH.rule, strokeWidth: 1.5 });
+T(60, SY + 30, 'Two scenario sets', 22, { weight: 700 });
+T(60, SY + 62, 'same workflow,', 18, { cls: 'muted' });
+T(60, SY + 88, 'different coverage', 18, { cls: 'muted' });
+
+R(cx(0), SY, cx(3) + CW - cx(0), 72, { fill: TH.mainF, stroke: TH.mainS, strokeWidth: TH.cardSW, rx: 14, shadow: true });
+T(cx(0) + 26, SY + 45, 'SciDataBench · 245 scenarios', 22, { weight: 700 });
+T(cx(3) + CW - 22, SY + 45, 'NEON · GBIF · USGS · EPA AQS · phases 1–4', 18, { anchor: 'end' });
+
+const OY = SY + 96;
+R(cx(0), OY, cx(1) + CW - cx(0), 118, { fill: TH.onbF, stroke: TH.onbS, strokeWidth: TH.cardSW, rx: 14, shadow: true });
+T(cx(0) + 26, OY + 42, 'SciDataBench‑Onboard · 210 scenarios', 22, { weight: 700 });
+T(cx(0) + 26, OY + 72, '11 more platforms · phases 1–2', 18);
+T(cx(0) + 26, OY + 98, 'Argo, CMIP6, Ensembl, iNaturalist, OBIS, VizieR, …', 16, { cls: 'muted' });
+
+/* onboarding sketch */
+const fx = cx(2) + 6, fy = OY + 6;
+T(fx, fy + 18, 'Onboarding a new platform', 19, { weight: 700, fill: YEL_D });
+R(fx, fy + 38, 168, 52, { fill: TH.surface });
+T(fx + 84, fy + 70, 'onboarding agent', 16, { anchor: 'middle' });
+arrow(fx + 172, fy + 64, fx + 196, fy + 64, 4);
+Poly([[fx + 200, fy + 32], [fx + 278, fy + 32], [fx + 296, fy + 50], [fx + 296, fy + 98], [fx + 200, fy + 98]], { fill: YEL });
+T(fx + 246, fy + 70, 'skill.md', 15, { anchor: 'middle', cls: 'mono' });
+arrow(fx + 302, fy + 64, fx + 334, fy + 64, 4);
+R(fx + 340, fy + 38, 130, 52, { fill: TH.surface });
+T(fx + 405, fy + 70, 'task agent', 16, { anchor: 'middle' });
+T(fx + 480, fy + 70, '× every', 16, { cls: 'muted' });
+T(fx + 480, fy + 92, 'request', 16, { cls: 'muted' });
+T(fx, fy + 132, 'Write down the platform’s conventions once, reuse them on every request.', 17, { cls: 'muted' });
+</script>
+</body></html>
