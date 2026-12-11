@@ -225,12 +225,17 @@ python scripts/run_eval.py --model gemini-3-flash-preview --run-id reworded \
 
 ## Sandbox
 
-By default `run_eval.py` runs the agent inside a
-[bubblewrap](https://github.com/containers/bubblewrap) sandbox, so the agent's
-code cannot read the answers from the scenario files or the gold snapshot. It
-needs `bwrap` installed and an existing, unused directory as the parent of
-`SCIDATABENCH_SEALED_ROOT` (default `/srv/scidatabench-sealed`). Use
-`--no-sandbox` to skip it, for example when trying things out.
+By default `run_eval.py` runs inside a
+[bubblewrap](https://github.com/containers/bubblewrap) sandbox, and the
+agent's `run_python` and `run_bash` run in a separate process with its own,
+narrower view: the Python environment, the current scenario's gold data
+(phases 3 and 4, read-only) and a directory for the phase's output files.
+Scenario files, other scenarios' data, earlier records and the harness source
+are not there, whatever the agent runs, and the model's API keys are not in
+its environment. It needs `bwrap` installed and an existing, unused directory
+as the parent of `SCIDATABENCH_SEALED_ROOT` (default
+`/srv/scidatabench-sealed`). Use `--no-sandbox` to skip it, for example when
+trying things out; the agent's process then has no such isolation.
 
 ## What's in the repository
 

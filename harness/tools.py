@@ -10,8 +10,16 @@ Onboarding agent (scripts/run_onboarding.py)
     web_search, fetch_url   read a platform's documentation (`search`)
     run_python              import and probe the client (`exec`)
 
-`run_python` keeps a persistent namespace that is reset per scenario and
-phase by `reset_python_namespace(cache_root)`. `run_bash` is stateless.
+For the task agent both tools run in a child process started per phase by
+`start_agent_process` (harness/agent_process.py). Under the run_eval sandbox
+that process sees only the Python environment, the scenario's CACHE_ROOT
+(phases 3 and 4) and the phase's agent directory, so nothing the agent runs
+can reach scenario files, other scenarios' gold or other runs' records. The
+REPL namespace persists within the phase; `run_bash` is stateless.
+
+Without a running agent process (the onboarding agent) `run_python` executes
+in this process, in a namespace reset by `reset_python_namespace`, under the
+audit hook below.
 """
 from __future__ import annotations
 
@@ -30,6 +38,8 @@ from typing import Any
 
 import pandas as pd
 from langchain_core.tools import tool
+
+from . import agent_process as _agent_process
 
 
 _py_namespace: dict[str, Any] = {}
@@ -104,8 +114,38 @@ def _prime_namespace(ns: dict, cache_root: Path | str | None) -> None:
 
 
 def reset_python_namespace(cache_root: Path | str | None) -> None:
-    """Reset the run_python REPL and prime it for one scenario and phase."""
+    """Reset the in-process run_python REPL (used when no agent process runs)."""
     _prime_namespace(_py_namespace, cache_root)
+
+
+# The task agent's process for the current phase (see agent_process.py), or
+# None, in which case the tools run in this process.
+_agent_proc: "_agent_process.AgentProcess | None" = None
+
+# Platform keys the agent's process receives in its environment without being
+# pre-bound as REPL names (the Census and Materials Project APIs need them).
+_EXTRA_ENV_VARS = ("CENSUS_API_KEY", "MP_API_KEY")
+
+
+def start_agent_process(*, cache_root: Path | str | None = None,
+                        agent_dir: Path | str | None = None,
+                        offline: bool = False) -> None:
+    """Start the phase's agent process; run_python / run_bash go to it."""
+    global _agent_proc
+    stop_agent_process()
+    proc = _agent_process.AgentProcess(
+        cache_root=str(cache_root) if cache_root else None,
+        agent_dir=str(agent_dir) if agent_dir else None,
+        offline=offline, cred_vars=_CRED_ENV_VARS, extra_env=_EXTRA_ENV_VARS)
+    proc.start()
+    _agent_proc = proc
+
+
+def stop_agent_process() -> None:
+    global _agent_proc
+    if _agent_proc is not None:
+        _agent_proc.close()
+        _agent_proc = None
 
 
 _BASH_OUTPUT_CAP = 20_000
@@ -181,6 +221,8 @@ def run_bash(command: str, timeout_s: int = 60) -> str:
         JSON `{stdout, stderr, returncode, timed_out, cwd}`. Output streams
         are truncated at 20000 chars each.
     """
+    if _agent_proc is not None:
+        return _agent_proc.bash(command, timeout_s)
     return _bash_exec(command, timeout_s, _py_namespace.get("CACHE_ROOT"))
 
 
@@ -197,6 +239,12 @@ def run_bash(command: str, timeout_s: int = 60) -> str:
 # once installed — refuses filesystem and subprocess events that touch the
 # sealed root, but only while agent code is on the stack. The runner reads the
 # same paths freely, because the flag is set only around exec of agent code.
+#
+# The hook sees Python-level events only: a shell, `os.system` or a C-level
+# reader (pyarrow) walks past it, and in the paper's runs an agent read
+# scenario files through `run_bash`. The task agent's tools therefore run in a
+# separate process with its own mount namespace (agent_process.py); this hook
+# now guards only the in-process REPL of the onboarding agent.
 # ---------------------------------------------------------------------------
 
 _SEALED_ROOT = os.environ.get("SCIDATABENCH_SEALED_ROOT") or ""
@@ -410,6 +458,8 @@ def run_python(code: str) -> str:
     Returns:
         JSON with `stdout`, `last_expression`, `error`.
     """
+    if _agent_proc is not None:
+        return _agent_proc.python(code)
     return _python_exec(code, _py_namespace)
 
 
@@ -419,8 +469,9 @@ def run_python(code: str) -> str:
 # These let an agent read a platform's public documentation instead of
 # guessing from the package alone. They are deliberately not given to a task
 # agent: one that can see the scenario could search for the source paper,
-# and scenarios are named by DOI. The onboarding agent never sees a scenario
-# — it is told only the platform name — so that leak is not available to it.
+# whose findings the request describes. The onboarding agent never sees a
+# scenario — it is told only the platform name — so that leak is not
+# available to it.
 #
 # Every fetched URL is recorded in `_RESEARCH_URL_LOG` so a run can be
 # audited after the fact.

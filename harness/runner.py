@@ -40,9 +40,48 @@ def run_one_phase(*, scenario: dict, platform: str, scenario_stem: str,
                   recursion_limit: int = 80,
                   phase1_mode: str = "default",
                   skill_dir: str | None = None) -> records.PhaseRecord:
-    """Run a single phase with a freshly built agent and a clean REPL."""
-    etools.reset_python_namespace(cache_root)
+    """Run a single phase with a freshly built agent in a fresh agent process.
 
+    The agent's tools run in their own process (harness/agent_process.py).
+    Phases 3 and 4 get the scenario's CACHE_ROOT read-only and a writable
+    `agent_files/phase_<N>/` directory for their outputs; phases 1 and 2 get
+    neither, since nothing has been downloaded yet. The agent directory is
+    kept apart from the phase records so a re-run cannot read an earlier
+    record of the same scenario.
+    """
+    sees_data = phase in (3, 4)
+    agent_dir = (Path(output_dir) / "agent_files" / f"phase_{phase}"
+                 if sees_data else None)
+    if agent_dir is not None:
+        agent_dir.mkdir(parents=True, exist_ok=True)
+    offline = phase == 1 and phase1_mode == "offline"
+    tools = etools.tools_for_run(phase, phase1_mode)
+    etools.reset_python_namespace(cache_root if sees_data else None)
+    # Arm the network block for `offline`, and disarm it otherwise, so a
+    # process that runs several phases cannot leak the flag between them.
+    etools.set_offline(offline)
+    if tools:
+        etools.start_agent_process(cache_root=cache_root if sees_data else None,
+                                   agent_dir=agent_dir, offline=offline)
+    try:
+        return _run_phase(
+            scenario=scenario, platform=platform, scenario_stem=scenario_stem,
+            phase=phase, model_id=model_id, cache_root=cache_root,
+            output_dir=agent_dir if agent_dir is not None else output_dir,
+            tools=tools, provider=provider, base_url=base_url,
+            api_key_env=api_key_env, thinking_budget=thinking_budget,
+            recursion_limit=recursion_limit, phase1_mode=phase1_mode,
+            skill_dir=skill_dir)
+    finally:
+        etools.stop_agent_process()
+
+
+def _run_phase(*, scenario: dict, platform: str, scenario_stem: str,
+               phase: int, model_id: str, cache_root: Path, output_dir: Path,
+               tools: list, provider: str, base_url: str | None,
+               api_key_env: str | None, thinking_budget: int | None,
+               recursion_limit: int, phase1_mode: str,
+               skill_dir: str | None) -> records.PhaseRecord:
     model = eagent.build_model(
         model_id=model_id,
         provider=provider,
@@ -50,11 +89,7 @@ def run_one_phase(*, scenario: dict, platform: str, scenario_stem: str,
         api_key_env=api_key_env,
         thinking_budget=thinking_budget,
     )
-    agent_runnable = eagent.build_agent(
-        model, tools=etools.tools_for_run(phase, phase1_mode))
-    # Arm the network block for `offline`, and disarm it otherwise, so a
-    # process that runs several phases cannot leak the flag between them.
-    etools.set_offline(phase == 1 and phase1_mode == "offline")
+    agent_runnable = eagent.build_agent(model, tools=tools)
 
     msgs = history.build_history(
         scenario=scenario,

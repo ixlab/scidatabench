@@ -89,10 +89,11 @@ def _maybe_reexec_in_sandbox() -> None:
     eventually go and read it. Everything that carries an answer — scenario
     files, gold snapshots, other runs' records, skills of other conditions —
     is therefore relocated under SEALED and masked at its original path. The
-    runner is pointed at the sealed copies by rewriting its own arguments;
-    the agent, which only knows the original paths, finds empty directories.
-    `harness/tools.py` adds an audit hook that refuses the sealed root, and
-    the harness source, to agent code.
+    runner is pointed at the sealed copies by rewriting its own arguments.
+    The agent's tools do not run in this process: each phase starts a child
+    in its own, narrower bwrap namespace (harness/agent_process.py) in which
+    the sealed root and the repository are empty except for the scenario's
+    CACHE_ROOT and the phase's own output directory.
 
     HOME is blanked except for the Python environment and this repository,
     since other copies of a benchmark are easy to leave lying around there.
