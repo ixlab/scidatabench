@@ -1,0 +1,53 @@
+{
+ "scenario_file": "natureserve__bif-united-states-2023_scenario.json",
+ "platform": "natureserve",
+ "package_versions": {
+  "argopy": "1.4.0",
+  "intake_esgf": "2026.6.4",
+  "pyinaturalist": "?",
+  "astroquery": "0.4.11",
+  "pyobis": "1.6.1",
+  "pangaeapy": "?",
+  "obspy": "1.5.0",
+  "pandas": "2.3.3",
+  "requests": "2.33.1"
+ },
+ "calls": [
+  {
+   "idx": 0,
+   "module": "natureserve",
+   "function": "speciesSearch",
+   "kwargs": {
+    "criteriaType": "species",
+    "locationCriteria": [
+     {
+      "paramType": "nation",
+      "nation": "US"
+     }
+    ],
+    "locationOptions": {
+     "origin": "onlyNatives"
+    },
+    "classificationOptions": {
+     "includeInfraspecies": false,
+     "includeProvisional": false,
+     "includeNonstandard": false
+    },
+    "speciesTaxonomyCriteria": [
+     {
+      "paramType": "informalTaxonomy",
+      "informalTaxonomy": "Freshwater Snails"
+     }
+    ]
+   },
+   "status": "success",
+   "downloaded_at": "2026-12-11T02:37:42.725287+00:00",
+   "rows": 710,
+   "format": "parquet",
+   "total_available": 710,
+   "endpoint": "/api/data/speciesSearch",
+   "retrieval": "export"
+  }
+ ],
+ "downloaded_at": "2026-12-11T02:37:42.725287+00:00"
+}

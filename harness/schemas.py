@@ -49,6 +49,8 @@ PHASE1_KEYS: dict[str, list[str]] = {
     "pangaea":     ["dataset_ids", "parameters"],
     "usgs_eq":     ["event_ids"],
     "vizier":      ["catalogs", "target_names"],
+    "natureserve": ["informal_taxa", "scientific_taxa", "nations",
+                    "global_ranks", "usesa_codes"],
 }
 
 
@@ -58,21 +60,23 @@ PHASE1_KEYS: dict[str, list[str]] = {
 # that namespace is ours, not a package.
 #
 # "rest" is a benchmark convention, NOT a claim that no Python client exists.
-# All four REST platforms do have one:
+# Four of the REST platforms do have one:
 #     census_acs  `census` 0.8.27      (datamade; works)
 #     ensembl     `ensembl-rest` 0.3.4 (single-author, last release 2023)
 #     matproj     `mp-api` 0.46.4      (official)
 #     noaa_ghcn   `meteostat` 2.1.4    (cannot resolve GHCN-Daily station ids,
 #                                       which is why the gold was rewritten to
 #                                       NCEI — see scripts/rewrite_noaa_ghcn_gold.py)
+# NatureServe Explorer has none (its only client is the R package natserv).
 # The gold and the cache were materialised over HTTP, so grading addresses
 # these platforms the same way. The prompts must therefore describe the
 # request namespace without asserting anything false about the ecosystem.
 PHASE2_INTERFACE: dict[str, str] = {
-    "census_acs": "rest",
-    "ensembl":    "rest",
-    "matproj":    "rest",
-    "noaa_ghcn":  "rest",
+    "census_acs":  "rest",
+    "ensembl":     "rest",
+    "matproj":     "rest",
+    "noaa_ghcn":   "rest",
+    "natureserve": "rest",
 }
 
 
@@ -97,6 +101,7 @@ PHASE2_PACKAGE: dict[str, str] = {
     "ensembl":     "Ensembl REST API",
     "matproj":     "Materials Project REST API",
     "noaa_ghcn":   "NOAA NCEI Access API",
+    "natureserve": "NatureServe Explorer API",
 }
 
 
@@ -172,6 +177,22 @@ REST_INTERFACE_SPEC: dict[str, str] = {
         "  - `format`    : `json`\n"
         "Queries are addressed by station id — resolve place names to GHCN "
         "station ids first."
+    ),
+    "natureserve": (
+        "## Request format — NatureServe Explorer API\n"
+        "Declare each request as one envelope entry with "
+        "`\"module\": \"natureserve\"` and `function` set to one of these "
+        "endpoint names:\n"
+        "  - `speciesSearch`    : POST /api/data/speciesSearch\n"
+        "  - `ecosystemsSearch` : POST /api/data/ecosystemsSearch\n"
+        "  - `search`           : POST /api/data/search (combined)\n"
+        "  - `taxon`            : GET /api/data/taxon/{uniqueId}; kwargs "
+        "`uniqueId` (e.g. `ELEMENT_GLOBAL.2.100000`)\n"
+        "For the three searches, `kwargs` is the search criteria object "
+        "exactly as the API documents it (`criteriaType`, `textCriteria`, "
+        "`statusCriteria`, `locationCriteria`, `locationOptions`, "
+        "`classificationOptions`, `speciesTaxonomyCriteria`, ...). Leave out "
+        "`pagingOptions`: every page of the result set is retrieved."
     ),
 }
 
@@ -267,6 +288,13 @@ PHASE1_VALUE_HINT: dict[str, dict[str, str]] = {
     "vizier": {
         "catalogs":        "<VizieR catalogue id, e.g. B/psr/psr>",
         "target_names":    "<target name, e.g. J0835-4510>",
+    },
+    "natureserve": {
+        "informal_taxa":   "<NatureServe informal taxonomy category, e.g. Mammals>",
+        "scientific_taxa": "<scientific taxon name used in a taxonomy search, e.g. Aves>",
+        "nations":         "<NatureServe nation code, e.g. MX>",
+        "global_ranks":    "<rounded global conservation status rank code, e.g. G4>",
+        "usesa_codes":     "<US Endangered Species Act status code, e.g. PT>",
     },
 }
 
@@ -366,6 +394,7 @@ _REST_ENVELOPE_HINT: dict[str, tuple[str, str]] = {
     "ensembl":    ("ensembl_rest", "<endpoint name>"),
     "matproj":    ("mp_api",       "<endpoint path, e.g. materials/summary>"),
     "noaa_ghcn":  ("noaa_ncei",    "access_data"),
+    "natureserve": ("natureserve", "<endpoint name, e.g. speciesSearch>"),
 }
 
 

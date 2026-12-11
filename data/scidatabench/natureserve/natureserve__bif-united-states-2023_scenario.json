@@ -1,0 +1,78 @@
+{
+  "source_doi": null,
+  "source_url": "https://www.natureserve.org/bif",
+  "source_citation": "NatureServe. 2023. Biodiversity in Focus: United States Edition. NatureServe: Arlington, VA.",
+  "research_question": "How many species and ecosystems in the United States are at risk, and which groups of species are most at risk?",
+  "phase_1": {
+    "user_prompt": "We want to know how imperiled the native freshwater snails of the United States are, using NatureServe conservation status ranks as in NatureServe's report Biodiversity in Focus: United States Edition. Please identify the NatureServe informal taxonomy category for freshwater snails, the NatureServe nation code for the United States, and the global conservation status rank codes that make up the at-risk category (Possibly Extinct, Critically Imperiled, Imperiled or Vulnerable).",
+    "expected": {
+      "informal_taxa": [
+        "Freshwater Snails"
+      ],
+      "scientific_taxa": [],
+      "nations": [
+        "US"
+      ],
+      "global_ranks": [
+        "GH",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "usesa_codes": []
+    }
+  },
+  "phase_2": {
+    "user_prompt": "Retrieve from NatureServe Explorer every freshwater snail species that is native to the United States, including Alaska and Hawaii, with its global conservation status rank. Following the report, include only full species in NatureServe's standard taxonomy, so leave out subspecies and taxa whose taxonomy is provisional or nonstandard, and include species at every rank.",
+    "expected": [
+      {
+        "module": "natureserve",
+        "function": "speciesSearch",
+        "kwargs": {
+          "criteriaType": "species",
+          "locationCriteria": [
+            {
+              "paramType": "nation",
+              "nation": "US"
+            }
+          ],
+          "locationOptions": {
+            "origin": "onlyNatives"
+          },
+          "classificationOptions": {
+            "includeInfraspecies": false,
+            "includeProvisional": false,
+            "includeNonstandard": false
+          },
+          "speciesTaxonomyCriteria": [
+            {
+              "paramType": "informalTaxonomy",
+              "informalTaxonomy": "Freshwater Snails"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "phase_3": {
+    "user_prompt": "Apply the report's remaining inclusion rule and drop species whose rounded global rank is Presumed Extinct (GX) or Not Applicable (GNA). How many freshwater snail species remain, and how many of them are Unrankable (GU) or not yet ranked (GNR)? Return a dictionary with the keys `species` and `unrankable_or_not_ranked`.",
+    "expected": {
+      "species": 661,
+      "unrankable_or_not_ranked": 56
+    },
+    "unit": "species"
+  },
+  "phase_4": {
+    "user_prompt": "Compute the report's best estimate of the share of these species at risk of extinction. Divide the number of species ranked Possibly Extinct, Critically Imperiled, Imperiled or Vulnerable by the number of species assessed, leaving species that are Unrankable or not yet ranked out of the denominator. What percentage of native US freshwater snail species are at risk? Comment briefly on what this means for the conservation of freshwater species.",
+    "expected": 75,
+    "unit": "%",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Figure 2",
+      "reference_conclusion": "Freshwater snails have the highest share of at-risk species of any animal group assessed in the United States, a best estimate of 75% of 660 native species; species associated with fresh water (snails, mussels, crayfish, amphibians and many aquatic insects) are the most at risk, which points to conservation strategies that protect freshwater ecosystems."
+    }
+  }
+}

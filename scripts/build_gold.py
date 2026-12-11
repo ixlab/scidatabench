@@ -147,6 +147,8 @@ def main() -> None:
                     default=dh.INAT_MAX_ROWS_DEFAULT)
     ap.add_argument("--pangaea-max-rows", type=int,
                     default=dh.PANGAEA_MAX_ROWS_DEFAULT)
+    ap.add_argument("--natureserve-max-rows", type=int,
+                    default=dh.NATURESERVE_MAX_ROWS_DEFAULT)
     args = ap.parse_args()
 
     bench = pathlib.Path(args.bench_root).resolve()
@@ -155,7 +157,8 @@ def main() -> None:
             "redo_empty": args.redo_empty,
             "obis_max_rows": args.obis_max_rows,
             "inat_max_rows": args.inat_max_rows,
-            "pangaea_max_rows": args.pangaea_max_rows}
+            "pangaea_max_rows": args.pangaea_max_rows,
+            "natureserve_max_rows": args.natureserve_max_rows}
 
     known = sorted(p.name for p in bench.iterdir() if p.is_dir())
     if args.scenario:

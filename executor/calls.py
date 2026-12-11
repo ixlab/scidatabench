@@ -52,6 +52,7 @@ DEFAULT_OPTS = {
     "obis_max_rows": dh.OBIS_MAX_ROWS_DEFAULT,
     "inat_max_rows": dh.INAT_MAX_ROWS_DEFAULT,
     "pangaea_max_rows": dh.PANGAEA_MAX_ROWS_DEFAULT,
+    "natureserve_max_rows": dh.NATURESERVE_MAX_ROWS_DEFAULT,
 }
 
 # Calls that configure a client rather than retrieve data. They carry no
@@ -173,11 +174,14 @@ PLATFORM_SURFACE: dict[str, dict] = {
                     # branch needed no change here.)
                     "functions": {"query_region", "query_constraints",
                                   "query_object", "get_catalogs"}},
+    # REST like ensembl: h_natureserve validates the endpoint name itself.
+    "natureserve": {"modules": ("natureserve",), "functions": None},
 }
 
 # Platforms reached over HTTP: there is no module to import, so a call the
 # handler rejects cannot be rescued by generic dispatch either.
-REST_PLATFORMS = frozenset({"census_acs", "ensembl", "matproj", "noaa_ghcn"})
+REST_PLATFORMS = frozenset({"census_acs", "ensembl", "matproj", "noaa_ghcn",
+                            "natureserve"})
 
 # `h_obis` filters kwargs down to the OBIS query vocabulary, so a misspelled
 # parameter is silently dropped and the query widens instead of failing.

@@ -26,6 +26,7 @@ truncated.
 
 Credentials are read from the environment: NEON_TOKEN, API_USGS_PAT (or
 API_USGS_PAT1..4, rotated), AQS_USER and AQS_KEY, CENSUS_API_KEY, MP_API_KEY.
+NatureServe Explorer needs none.
 """
 from __future__ import annotations
 
@@ -730,6 +731,130 @@ def h_vizier(kw, fn, d, idx, opts):
                    rows=total, columns=cols, tables=outs, n_tables=len(outs))
 
 
+# NatureServe Explorer (https://explorer.natureserve.org/api-docs/). No key is
+# needed and there is no Python client, so calls are addressed like the other
+# REST platforms: `function` is the endpoint name and the kwargs of a search
+# are the API's search criteria object, verbatim.
+#
+# A search returns at most 100 records per page. For a species search the
+# handler asks the export service (POST /api/export/taxonSearch, summary_json)
+# for the same criteria instead, which returns the whole set in one job with
+# the same record fields: on a 475-record query both paths gave the same ids
+# and identical values, the search adding only the constant `recordType`. The
+# export count is checked against the search's `totalResults`, and the handler
+# pages the search endpoint whenever the export fails or disagrees. Records
+# are sorted by elementGlobalId so the payload does not depend on the path.
+NATURESERVE_MAX_ROWS_DEFAULT = 200_000
+_NS_BASE = "https://explorer.natureserve.org"
+_NS_HEADERS = {"Content-Type": "application/json", "Accept": "application/json"}
+_NS_PAGE = 100                                   # documented maximum
+_NS_SEARCH = {                                   # function -> (path, criteriaType)
+    "speciesSearch":    ("/api/data/speciesSearch", "species"),
+    "search":           ("/api/data/search", "combined"),
+    "ecosystemsSearch": ("/api/data/ecosystemsSearch", "ecosystems"),
+}
+
+
+def _ns_post(path: str, body: dict) -> dict:
+    def go():
+        r = requests.post(_NS_BASE + path, json=body, headers=_NS_HEADERS,
+                          timeout=180)
+        r.raise_for_status()
+        return r.json()
+    return retry(go, what=f"natureserve {path}")
+
+
+def _ns_get(url: str):
+    def go():
+        r = requests.get(url if url.startswith("http") else _NS_BASE + url,
+                         headers=_NS_HEADERS, timeout=600)
+        r.raise_for_status()
+        return r.json()
+    return retry(go, what="natureserve GET")
+
+
+def _ns_export(criteria: dict, poll: float = 3.0, timeout: float = 1800) -> list:
+    job = _ns_post("/api/export/taxonSearch",
+                   {"criteria": criteria, "exportFormat": "summary_json",
+                    "exportLanguage": "en"})
+    jid, t0 = job["jobId"], time.time()
+    while True:
+        st = _ns_get(f"/api/job/{jid}")
+        state = st.get("state")
+        if state == "Finished":
+            url = (st.get("data") or {}).get("url")
+            if not url:
+                raise RuntimeError(f"export job {jid} finished without a url")
+            return _ns_get(url)
+        if state in ("Failed", "Error", "Cancelled"):
+            raise RuntimeError(f"export job {jid} {state}")
+        if time.time() - t0 > timeout:
+            raise TimeoutError(f"export job {jid} still {state} after {timeout}s")
+        time.sleep(poll)
+
+
+def _ns_page_all(path: str, criteria: dict) -> list:
+    out, page = [], 0
+    while True:
+        j = _ns_post(path, dict(criteria, pagingOptions={
+            "page": page, "recordsPerPage": _NS_PAGE}))
+        out.extend(j.get("results") or [])
+        page += 1
+        if page >= int((j.get("resultsSummary") or {}).get("totalPages") or 0):
+            return out
+        time.sleep(0.2)
+
+
+def h_natureserve(kw, fn, d, idx, opts):
+    f = str(fn or "").strip().strip("/").rsplit("/", 1)[-1]
+    if f == "taxonSearch":                       # the export path, same criteria
+        f = "speciesSearch"
+    if f in _NS_SEARCH:
+        path, ctype = _NS_SEARCH[f]
+        criteria = {k: v for k, v in (kw or {}).items() if k != "pagingOptions"}
+        criteria.setdefault("criteriaType", ctype)
+        probe = _ns_post(path, dict(criteria, pagingOptions={"page": 0,
+                                                             "recordsPerPage": 1}))
+        total = int((probe.get("resultsSummary") or {}).get("totalResults") or 0)
+        cap = opts.get("natureserve_max_rows", NATURESERVE_MAX_ROWS_DEFAULT)
+        if total > cap:
+            return _result("", "none", None, rows=0, total_available=total,
+                           status_override="skipped_too_large",
+                           note=f"{total:,} > natureserve_max_rows {cap:,}")
+        recs, how = None, "paged"
+        if criteria.get("criteriaType") == "species" and total > _NS_PAGE:
+            try:
+                recs, how = _ns_export(criteria), "export"
+                if len(recs) != total:
+                    log(f"      natureserve export returned {len(recs)} of "
+                        f"{total}; paging instead")
+                    recs = None
+            except Exception as e:
+                log(f"      natureserve export failed ({type(e).__name__}); "
+                    f"paging instead")
+                recs = None
+        if recs is None:
+            recs, how = _ns_page_all(path, criteria), "paged"
+        recs = sorted(recs, key=lambda r: (r.get("elementGlobalId") is None,
+                                           r.get("elementGlobalId") or 0))
+        for r in recs:
+            r.pop("recordType", None)            # search-only, constant
+        df = pd.json_normalize(recs) if recs else pd.DataFrame()
+        name, fmt = save_df(df, d / f"call_{idx:02d}.parquet")
+        return _result(name, fmt, df, total_available=total, endpoint=path,
+                       retrieval=how)
+    if f == "taxon":
+        uid = (kw or {}).get("uniqueId") or (kw or {}).get("id")
+        if not uid:
+            raise TypeError("natureserve taxon requires kwarg 'uniqueId'")
+        payload = _ns_get(f"/api/data/taxon/{uid}")
+        out = d / f"call_{idx:02d}.json"
+        out.write_text(json.dumps(payload, indent=2))
+        return _result(out.name, "json", None, rows=1,
+                       endpoint=f"/api/data/taxon/{uid}")
+    raise ValueError(f"unsupported natureserve function: {fn}")
+
+
 # ---------------------------------------------------------------------------
 # The four original platforms (benchmark.combined)
 #
@@ -1229,7 +1354,7 @@ HANDLERS = {
     "census_acs": h_census_acs, "inaturalist": h_inaturalist,
     "matproj": h_matproj, "noaa_ghcn": h_noaa_ghcn,
     "obis": h_obis, "pangaea": h_pangaea, "usgs_eq": h_usgs_eq,
-    "vizier": h_vizier,
+    "vizier": h_vizier, "natureserve": h_natureserve,
 }
 
 

@@ -280,6 +280,15 @@ REGISTRY: dict[str, PlatformSpec] = {
                             "db_type", "object_type", "display_name",
                             "canonical_transcript", "logic_name", "source"}),
     ),
+    "natureserve": PlatformSpec(
+        # One row per taxon record. The status fields are compared; the
+        # nested per-nation distribution (`nations`, JSON text) is not.
+        key=(("elementGlobalId",), ("uniqueId",)),
+        value_cols=("roundedGRank", "gRank", "classificationStatus",
+                    "speciesGlobal.usesaCode", "speciesGlobal.infraspecies"),
+        volatile=frozenset({"lastModified", "nsxUrl"}),
+        note="taxon records keyed on the NatureServe element id",
+    ),
 }
 
 

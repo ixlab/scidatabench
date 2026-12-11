@@ -1,0 +1,125 @@
+{
+  "source_doi": "10.1073/pnas.2418742122",
+  "research_question": "What proportion of native pollinator species in mainland North America north of Mexico have an elevated risk of extinction, and which pollinator groups are most at risk?",
+  "phase_1": {
+    "user_prompt": "We are assessing the extinction risk of native bees in mainland North America north of Mexico, that is the United States and Canada, using NatureServe global conservation status ranks. Following a recent continental pollinator assessment, the bees to include are the bumble bees, carpenter bees, digger bees, leafcutter bees, mason bees, squash bees, wool-carder bees and sweat bees. NatureServe Explorer files these bees under its own informal taxonomy, and some of these groups are split across more than one category there. Please identify every NatureServe informal taxonomy category that holds these bee groups, the NatureServe nation codes of the study area, and the global conservation status rank codes that make up the at-risk category (Vulnerable, Imperiled, Critically Imperiled or Possibly Extinct).",
+    "expected": {
+      "informal_taxa": [
+        "Bumble Bees",
+        "Carpenter Bees",
+        "Digger Bees",
+        "Leafcutter Bees",
+        "Mason Bees",
+        "Squash Bees",
+        "Striped Sweat Bees",
+        "Sweat Bees (in part)",
+        "Wool-carder Bees"
+      ],
+      "scientific_taxa": [],
+      "nations": [
+        "US",
+        "CA"
+      ],
+      "global_ranks": [
+        "GH",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "usesa_codes": []
+    }
+  },
+  "phase_2": {
+    "user_prompt": "Using the informal taxonomy categories and nation codes you identified, retrieve from NatureServe Explorer every bee species in those categories that is native to the United States or Canada, together with its global conservation status rank and its distribution by nation and state or province. Include species at every rank, including those not yet ranked, but only full species (no subspecies or varieties).",
+    "expected": [
+      {
+        "module": "natureserve",
+        "function": "speciesSearch",
+        "kwargs": {
+          "criteriaType": "species",
+          "locationCriteria": [
+            {
+              "paramType": "nation",
+              "nation": "US"
+            },
+            {
+              "paramType": "nation",
+              "nation": "CA"
+            }
+          ],
+          "locationOptions": {
+            "origin": "onlyNatives"
+          },
+          "classificationOptions": {
+            "includeInfraspecies": false
+          },
+          "speciesTaxonomyCriteria": [
+            {
+              "paramType": "informalTaxonomy",
+              "informalTaxonomy": "Bumble Bees"
+            },
+            {
+              "paramType": "informalTaxonomy",
+              "informalTaxonomy": "Carpenter Bees"
+            },
+            {
+              "paramType": "informalTaxonomy",
+              "informalTaxonomy": "Digger Bees"
+            },
+            {
+              "paramType": "informalTaxonomy",
+              "informalTaxonomy": "Leafcutter Bees"
+            },
+            {
+              "paramType": "informalTaxonomy",
+              "informalTaxonomy": "Mason Bees"
+            },
+            {
+              "paramType": "informalTaxonomy",
+              "informalTaxonomy": "Squash Bees"
+            },
+            {
+              "paramType": "informalTaxonomy",
+              "informalTaxonomy": "Striped Sweat Bees"
+            },
+            {
+              "paramType": "informalTaxonomy",
+              "informalTaxonomy": "Sweat Bees (in part)"
+            },
+            {
+              "paramType": "informalTaxonomy",
+              "informalTaxonomy": "Wool-carder Bees"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "phase_3": {
+    "user_prompt": "Keep the retrieved bee species that are native to mainland North America north of Mexico, dropping any species whose native range in the United States and Canada lies only in Hawaii or the US overseas territories. Then tabulate these species by NatureServe's rounded global conservation status rank. Report the number of species in each rounded global rank class as a dictionary keyed by the rank code.",
+    "expected": {
+      "GH": 16,
+      "G1": 11,
+      "G2": 39,
+      "G3": 76,
+      "G4": 139,
+      "G5": 130,
+      "GU": 62,
+      "GNR": 2
+    },
+    "unit": "species"
+  },
+  "phase_4": {
+    "user_prompt": "Estimate the share of these bee species that are at elevated risk of extinction, using the best-estimate method of the assessment. Divide the number of species ranked Possibly Extinct, Critically Imperiled, Imperiled or Vulnerable (rounded ranks) by the number of species whose status has been assessed, that is all species except those that are Unrankable (data deficient) or not yet ranked. What is the best-estimate percentage of bee species at risk? Also give the lower and upper bounds obtained by treating every Unrankable species as secure or as at risk, and comment briefly on what the result means for bees as pollinators.",
+    "expected": 34.7,
+    "unit": "%",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Table 1",
+      "reference_conclusion": "About a third of the assessed native bee species of the United States and Canada are at elevated risk of extinction (best estimate 34.7% of 472 species, range 30.3 to 43.0%), making bees the insect pollinator group most at risk, ahead of butterflies (19.5%) and moths (16.1%); leafcutter and digger bees are the most threatened bee groups."
+    }
+  }
+}

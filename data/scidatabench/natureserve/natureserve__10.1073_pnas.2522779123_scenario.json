@@ -1,0 +1,82 @@
+{
+  "source_doi": "10.1073/pnas.2522779123",
+  "research_question": "To what extent are insects and arachnids in the United States that are at risk of extinction protected under federal and state endangered species laws, and what factors limit those protections?",
+  "phase_1": {
+    "user_prompt": "We are examining how well the US Endangered Species Act protects insects and arachnids that NatureServe considers at risk throughout their range. In NatureServe Explorer, please identify the scientific taxonomy names, at the class level, for insects and for arachnids, the NatureServe nation code for the United States, the global conservation status rank codes of taxa that are Critically Imperiled, Imperiled or Vulnerable range wide, and the US Endangered Species Act status codes that NatureServe uses for taxa listed as Endangered or Threatened.",
+    "expected": {
+      "informal_taxa": [],
+      "scientific_taxa": [
+        "Insecta",
+        "Arachnida"
+      ],
+      "nations": [
+        "US"
+      ],
+      "global_ranks": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "usesa_codes": [
+        "E",
+        "T"
+      ]
+    }
+  },
+  "phase_2": {
+    "user_prompt": "Using those identifiers, retrieve the full set of insect and arachnid taxa that NatureServe records in the United States, including Hawaii, with their range-wide (global) conservation status ranks and US Endangered Species Act status. Include subspecies, because the Act treats subspecies as separate entities, and include every taxon regardless of origin or rank. The at-risk taxa will be selected from this set in the next step.",
+    "expected": [
+      {
+        "module": "natureserve",
+        "function": "speciesSearch",
+        "kwargs": {
+          "criteriaType": "species",
+          "locationCriteria": [
+            {
+              "paramType": "nation",
+              "nation": "US"
+            }
+          ],
+          "classificationOptions": {
+            "includeInfraspecies": true
+          },
+          "speciesTaxonomyCriteria": [
+            {
+              "paramType": "scientificTaxonomy",
+              "level": "CLASS",
+              "scientificTaxonomy": "Insecta",
+              "kingdom": "Animalia"
+            },
+            {
+              "paramType": "scientificTaxonomy",
+              "level": "CLASS",
+              "scientificTaxonomy": "Arachnida",
+              "kingdom": "Animalia"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "phase_3": {
+    "user_prompt": "Using NatureServe's rounded range-wide (global) rank of each taxon, species and subspecies alike, count the insect and arachnid taxa that are at risk range wide, meaning Critically Imperiled, Imperiled or Vulnerable. Report the total number of taxa retrieved and the number at risk range wide, as a dictionary with the keys `taxa` and `at_risk`.",
+    "expected": {
+      "taxa": 27121,
+      "at_risk": 3718
+    },
+    "unit": "taxa"
+  },
+  "phase_4": {
+    "user_prompt": "Among the insect and arachnid taxa at risk range wide, what percentage are protected nationwide under the federal Endangered Species Act, that is, currently listed as Endangered or Threatened? Comment briefly on what this implies about federal protection for at-risk insects and arachnids.",
+    "expected": 2.5,
+    "unit": "%",
+    "checkpoint": {
+      "enabled": true,
+      "requires_visual_evaluation": false,
+      "expected_visual_filename": null,
+      "visual_description": null,
+      "paper_figure_reference": "Figure 3",
+      "reference_conclusion": "Only 2.5% of the 3,717 insect and arachnid taxa at risk range wide in the United States are protected nationwide under the federal Endangered Species Act, compared with 27.7% of range-wide at-risk US birds, so almost all at-risk insects and arachnids lack federal protection."
+    }
+  }
+}
