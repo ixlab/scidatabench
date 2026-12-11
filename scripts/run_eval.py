@@ -15,7 +15,7 @@ python scripts/run_eval.py --model gemini-3.7-flash --run-id g37_p1 \
 
 # The onboarding platforms with an onboarding skill (paper, Section 4)
 python scripts/run_eval.py --model gemini-3-flash-preview --run-id g3_skill \
-    --platform argo,census_acs,cmip6,ensembl,inaturalist,matproj,noaa_ghcn,obis,pangaea,usgs_eq,vizier \
+    --platform argo,census_acs,ensembl,inaturalist,matproj,noaa_ghcn,obis,pangaea,usgs_eq,vizier \
     --phases 1,2 --skill skills/gemini-3.7-flash/exec
 
 # Tool ablation on Phase 1 (paper, Table 4)
