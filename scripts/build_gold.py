@@ -85,7 +85,10 @@ def process_scenario(platform: str, fp: pathlib.Path, out_root: pathlib.Path,
         entry = {"idx": idx, "module": call.get("module"), "function": fn, "kwargs": kw}
         t0 = time.time()
         try:
-            res = dh.HANDLERS[platform](kw, fn, d, idx, opts)
+            # The declared module is part of the call (`pyaqsapi.bystate` vs
+            # `pyaqsapi.bysite`), as in executor/calls.py.
+            res = dh.HANDLERS[platform](kw, fn, d, idx,
+                                        {**opts, "_module": call.get("module")})
             entry["status"] = res.pop("status_override", "success")
             entry.update(res)
             entry["downloaded_at"] = _dt.datetime.now(_dt.timezone.utc).isoformat()

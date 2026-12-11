@@ -1100,12 +1100,34 @@ def h_epa(kw, fn, d, idx, opts):
     for k in ("bdate", "edate", "cbdate", "cedate"):
         if kw.get(k) is not None:
             kw[k] = _aqs_date(kw[k])
-    df = _unwrap_frame(retry(lambda: getattr(mod, name)(**kw),
-                             what=f"epa {name}"))
-    if not isinstance(df, pd.DataFrame):
-        df = pd.json_normalize(getattr(df, "data", df))
+    def _fetch(k):
+        out = _unwrap_frame(retry(lambda: getattr(mod, name)(**k),
+                                  what=f"epa {name}"))
+        if not isinstance(out, pd.DataFrame):
+            out = pd.json_normalize(getattr(out, "data", out))
+        return out
+
+    # pyaqsapi 1.0.2 splits a multi-year range into one request per year but
+    # sends them all through ONE AQSAPI_V2 object that stores each response
+    # on itself and returns `self`. The list it concatenates therefore holds N
+    # references to the last year's data: 2009-2013 comes back as 2013 five
+    # times. Split the range here so pyaqsapi only ever sees a single year.
+    b, e = kw.get("bdate"), kw.get("edate")
+    if b is not None and e is not None and b.year < e.year:
+        import datetime as _d
+        parts = []
+        for y in range(b.year, e.year + 1):
+            k = dict(kw, bdate=max(b, _d.date(y, 1, 1)),
+                     edate=min(e, _d.date(y, 12, 31)))
+            parts.append(_fetch(k))
+        parts = [p for p in parts if p is not None and not p.empty]
+        df = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+        res_extra = {"aqs_year_split": e.year - b.year + 1}
+    else:
+        df = _fetch(kw)
+        res_extra = {}
     out, fmt = save_df(df, d / f"call_{idx:02d}.parquet")
-    return _result(out, fmt, df, aqs_function=f"{mod_name}.{name}")
+    return _result(out, fmt, df, aqs_function=f"{mod_name}.{name}", **res_extra)
 
 
 # Metadata shipped inside every NEON zip. They describe the product rather
