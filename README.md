@@ -11,7 +11,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23748379.svg)](https://doi.org/10.5281/zenodo.23748379)
 
 
-![SciDataBench overview: each scenario comes from a published paper whose reported result is the answer key, and walks an agent through four phases (find identifiers, retrieve the data, preprocess, get the answer). Two scenario sets: SciDataBench with 245 scenarios and SciDataBench-Onboard with 210.](assets/overview.png)
+![SciDataBench overview: each scenario comes from a published paper whose reported result is the answer key, and walks an agent through four phases (find identifiers, retrieve the data, preprocess, get the answer). One scenario set: 429 scenarios on 15 platforms, all with phases 1 and 2 and 284 also with phases 3 and 4.](assets/overview.png)
 
 Can a language agent get the right data out of a real scientific data API?
 

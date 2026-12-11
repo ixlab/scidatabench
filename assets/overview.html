@@ -1,4 +1,13 @@
 <!doctype html>
+<!--
+  Source of assets/overview.png: the script below builds an SVG, rendered at
+  2x into a 1640x930 viewport. From the repository root:
+    google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=2 \
+      --window-size=1640,930 --virtual-time-budget=15000 \
+      --screenshot=assets/overview.png "file://$PWD/assets/overview.html"
+  Add --no-sandbox where Chrome's own sandbox cannot start. The fonts come
+  from Google Fonts, so rendering needs network access.
+-->
 <html><head><meta charset="utf-8">
 <title>SciDataBench overview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,22 +176,28 @@ brace(cx(0) + 8, cx(1) + CW - 8, BY, 'calls the live platform API');
 brace(cx(2) + 8, cx(3) + CW - 8, BY, 'works on a gold snapshot of the data');
 T(820, BY + 96, 'Each phase starts from the gold answer of the phase before it, so every failure is pinned to one phase.', 18, { anchor: 'middle', cls: 'muted' });
 
-/* ---------- two scenario sets ---------- */
+/* ---------- one scenario set, phase coverage aligned with the phases above ---------- */
 const SY = BY + 140;
 L(60, SY - 22, 1580, SY - 22, { stroke: TH.rule, strokeWidth: 1.5 });
-T(60, SY + 30, 'Two scenario sets', 22, { weight: 700 });
-T(60, SY + 62, 'same workflow,', 18, { cls: 'muted' });
-T(60, SY + 88, 'different coverage', 18, { cls: 'muted' });
+T(60, SY + 36, 'One scenario set', 22, { weight: 700 });
+T(60, SY + 66, '429 scenarios', 18, { cls: 'muted' });
 
-R(cx(0), SY, cx(3) + CW - cx(0), 72, { fill: TH.mainF, stroke: TH.mainS, strokeWidth: TH.cardSW, rx: 14, shadow: true });
-T(cx(0) + 26, SY + 45, 'SciDataBench · 245 scenarios', 22, { weight: 700 });
-T(cx(3) + CW - 22, SY + 45, 'NEON · GBIF · USGS · EPA AQS · phases 1–4', 18, { anchor: 'end' });
+const HW = cx(1) + CW - cx(0), CVH = 84;   /* two phase columns wide */
+R(cx(0), SY, HW, CVH, { fill: TH.mainF, stroke: TH.mainS, strokeWidth: TH.cardSW, rx: 14, shadow: true });
+T(cx(0) + 26, SY + 38, 'Phases 1–2 · 429 scenarios', 22, { weight: 700 });
+T(cx(0) + 26, SY + 66, 'every scenario has these two phases', 16, { cls: 'muted' });
+R(cx(2), SY, HW, CVH, { fill: TH.mainF, stroke: TH.mainS, strokeWidth: TH.cardSW, rx: 14, shadow: true });
+T(cx(2) + 26, SY + 38, 'Phases 3–4 · 284 scenarios', 22, { weight: 700 });
+T(cx(2) + 26, SY + 66, 'where the paper’s result can be reproduced from the snapshot', 16, { cls: 'muted' });
 
-const OY = SY + 96;
-R(cx(0), OY, cx(1) + CW - cx(0), 118, { fill: TH.onbF, stroke: TH.onbS, strokeWidth: TH.cardSW, rx: 14, shadow: true });
-T(cx(0) + 26, OY + 42, 'SciDataBench‑Onboard · 210 scenarios', 22, { weight: 700 });
-T(cx(0) + 26, OY + 72, '11 more platforms · phases 1–2', 18);
-T(cx(0) + 26, OY + 98, 'Argo, CMIP6, Ensembl, iNaturalist, OBIS, VizieR, …', 16, { cls: 'muted' });
+const OY = SY + CVH + 24;
+T(60, OY + 36, '15 platforms', 22, { weight: 700 });
+T(60, OY + 66, 'from ecology', 18, { cls: 'muted' });
+T(60, OY + 92, 'to astronomy', 18, { cls: 'muted' });
+R(cx(0), OY, HW, 112, { fill: TH.onbF, stroke: TH.onbS, strokeWidth: TH.cardSW, rx: 14, shadow: true });
+T(cx(0) + 26, OY + 36, 'NEON · GBIF · USGS Water Data · EPA AQS · NatureServe', 17);
+T(cx(0) + 26, OY + 66, 'Argo · OBIS · PANGAEA · NOAA GHCN · iNaturalist · Census ACS', 17);
+T(cx(0) + 26, OY + 96, 'Ensembl · Materials Project · VizieR · USGS Earthquakes', 17);
 
 /* onboarding sketch */
 const fx = cx(2) + 6, fy = OY + 6;
