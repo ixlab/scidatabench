@@ -151,6 +151,12 @@ def run_scenario(*, scenario_path: Path, platform: str,
                "phases": {}}
 
     for ph in phases:
+        # Not every scenario defines all four phases: Phases 3 and 4 exist
+        # only where the source paper's result could be reproduced from the
+        # gold snapshot. A phase the scenario does not define is not run.
+        if not scenario.get(f"phase_{ph}"):
+            summary["phases"][ph] = {"status": "not defined"}
+            continue
         out_path = scen_out_dir / f"phase_{ph}.json"
         if resume and out_path.exists():
             try:

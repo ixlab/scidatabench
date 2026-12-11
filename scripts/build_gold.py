@@ -18,8 +18,8 @@ can be stopped and restarted freely.
 Usage
     python scripts/build_gold.py --bench-root data/scidatabench \
         --out gold/scidatabench
-    python scripts/build_gold.py --bench-root data/scidatabench-onboard \
-        --out gold/scidatabench-onboard --platform obis,pangaea
+    python scripts/build_gold.py --bench-root data/scidatabench \
+        --out gold/scidatabench --platform obis,pangaea
 """
 from __future__ import annotations
 

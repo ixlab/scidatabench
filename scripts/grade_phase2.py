@@ -15,8 +15,7 @@ per-platform summary.
 
 Usage
     python scripts/grade_phase2.py --run-id g37_base
-    python scripts/grade_phase2.py --run-id g3_skill \
-        --gold-root gold/scidatabench-onboard --platform argo --verbose
+    python scripts/grade_phase2.py --run-id g3_skill --platform argo --verbose
     python scripts/grade_phase2.py --run-id ... --no-write
 """
 from __future__ import annotations
